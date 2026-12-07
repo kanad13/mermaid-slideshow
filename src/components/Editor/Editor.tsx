@@ -185,7 +185,7 @@ This privacy policy may be updated from time to time. The latest version will al
                           <h3 class="font-semibold mb-2">Contact</h3>
                           <p>For questions, issues, or feedback regarding this website, please use:</p>
                           <p class="mt-2">
-                            <a href="https://github.com/kanad13/mermaid-slides/issues" 
+                            <a href="https://github.com/kanad13/mermaid-slideshow/issues" 
                                target="_blank" 
                                rel="noopener noreferrer"
                                class="text-blue-600 hover:underline">
@@ -200,11 +200,11 @@ This privacy policy may be updated from time to time. The latest version will al
                         <div>
                           <h3 class="font-semibold mb-2">Repository</h3>
                           <p>
-                            <a href="https://github.com/kanad13/mermaid-slides" 
+                            <a href="https://github.com/kanad13/mermaid-slideshow" 
                                target="_blank" 
                                rel="noopener noreferrer"
                                class="text-blue-600 hover:underline">
-                              https://github.com/kanad13/mermaid-slides
+                              https://github.com/kanad13/mermaid-slideshow
                             </a>
                           </p>
                         </div>

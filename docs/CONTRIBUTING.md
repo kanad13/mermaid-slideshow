@@ -5,8 +5,8 @@
 Use the Node version in `.nvmrc` or a later one allowed by `package.json`.
 
 ```bash
-git clone https://github.com/kanad13/mermaid-slides.git
-cd mermaid-slides
+git clone https://github.com/kanad13/mermaid-slideshow.git
+cd mermaid-slideshow
 npm ci
 npm run dev
 ```
@@ -38,26 +38,26 @@ source files.
 - Put reusable stateful behavior in hooks and pure transformations in utilities.
 - Keep props, hook returns, exports, and configuration surfaces as narrow as current callers need.
 - Do not add speculative abstractions, compatibility layers, caches, or extension points.
-- Strict TypeScript must cover every TypeScript source and test file.
+- Keep every TypeScript source and test file under strict TypeScript.
 - Narrow `unknown` at boundaries; do not use `any` to bypass a design problem.
 - Remove a replaced implementation rather than retaining parallel paths.
 
 ## React, DOM, and CSS
 
 - Use functional components and hooks.
-- Effects clean up timers, listeners, pending work, and temporary DOM nodes.
-- Async effects cancel or ignore stale results.
+- Clean up timers, listeners, pending work, and temporary DOM nodes in effects.
+- Cancel or ignore stale results in async effects.
 - Prefer observable events and state to timing guesses.
 - Render user-controlled values through React text/attributes or explicit DOM properties, never by
   interpolating them into markup strings.
 - Mermaid-produced SVG is the only markup allowed in a Mermaid render container.
-- New or changed controls are keyboard-operable, labelled, and expose meaningful state.
+- Make new or changed controls keyboard-operable and labeled, and expose their state.
 - Prefer layout constraints to pixel arithmetic based on assumed viewport or header sizes.
 - Handle flex shrinking explicitly with `min-width: 0` or `min-height: 0` when required.
 
 ## Errors, names, and comments
 
-- A failed slide must not prevent remaining slides from rendering or printing.
+- Keep a failed slide from stopping the remaining slides from rendering, printing, or exporting.
 - Show useful, bounded error states without exposing raw markup.
 - Do not swallow unexpected errors to keep execution or tests green.
 - Names describe what code does. Comments explain a non-obvious reason, invariant, browser behavior,
@@ -79,7 +79,7 @@ source files.
   instead of repeating numbers.
 - Use the lockfile and `npm ci` in automation.
 - Pin CI actions to commit SHAs and keep the release tag in a comment.
-- Audit, test, and build both web and offline artefacts after dependency changes.
+- Audit, test, and build the web, offline, and Docker artifacts after dependency changes.
 - Remove a dependency in the same change that removes its last use.
 
 ## Documentation model
@@ -109,11 +109,11 @@ Documentation rules:
   may state the minimum subset required to operate that distribution safely.
 - Link to the owning document when context is needed elsewhere.
 - Avoid volatile counts of tests, hooks, components, checks, or files.
-- Every local link and heading anchor resolves.
+- Make every local link and heading anchor resolve.
 - Every Markdown document is reachable from an owning document, exposed by GitHub as an issue entry
   point, or explicitly marked with `<!-- documentation-integrity: optional -->` as internal
   reference material.
-- Every documented npm command exists in `package.json`.
+- Document only npm commands that exist in `package.json`.
 - Delete obsolete docs, examples, comments, commands, and references with the change that replaces
   them.
 - Add a `CHANGELOG.md` entry under `Unreleased` for each user-visible change.
@@ -124,9 +124,10 @@ Documentation rules:
 
 - Use `rg` before and after renaming or deleting a symbol, file, command, heading, or feature.
 - Run the documentation validator after documentation, command, or path changes.
-- Run Knip for unused files, exports, dependencies, and unresolved imports once it is configured.
+- Run Knip (`npm run test:dead-code`) for unused files, exports, dependencies, and unresolved imports.
 - Configure real dynamic entry points explicitly; do not silence broad unused-code patterns.
-- Reject sync-conflict copies and duplicate numbered source files in repository validation.
+- Keep sync-conflict copies (such as `file 2.ts`) out of the repository; `npm run test:hygiene`
+  rejects them.
 - A replacement is incomplete while the replaced code or documentation remains reachable.
 
 ## Commits

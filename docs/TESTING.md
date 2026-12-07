@@ -15,8 +15,8 @@ The repository runs two test layers and a set of static and repository checks:
 | Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links                              |
 
 The unit setup mocks Mermaid and returns a trivial SVG, so only the browser layer proves rendering,
-real layout, print output, and downloads. Firefox and WebKit release smoke tests and CSP checks are
-not configured yet.
+real layout, print output, and downloads. Firefox, WebKit, Windows launcher, and CSP checks do not
+exist yet; [WORKPLAN.md](WORKPLAN.md) tracks them.
 
 ## Evidence by change type
 
@@ -46,7 +46,7 @@ For a bug or feature:
 2. Run it against the current implementation and observe the expected failure.
 3. Implement the behavior.
 4. Run the focused test and applicable gate.
-5. Record the failing and passing commands in the commit or work-plan notes.
+5. Record the failing and passing commands in the commit message.
 
 A behavior-preserving refactor starts with tests covering the behavior being preserved. If those tests
 do not exist, add them first; a refactor does not need an artificial failure after coverage exists.
@@ -100,35 +100,40 @@ file input, aborts every request that leaves the serving origin, records page er
 test that raised one. Export tests stub `window.print` to record how many slides were still loading
 when printing started, then generate the PDF with Chromium's print engine.
 
-Each browser assertion has been checked by breaking the behavior it protects: loose Mermaid
-security, string-built image markup, printing before slides settle, and HTML labels in PowerPoint
-pictures each make a test fail.
+Each browser assertion fails when the behavior it protects breaks. Loose Mermaid security,
+string-built image markup, printing before slides settle, and HTML labels in PowerPoint pictures each
+make a test fail.
 
 ## Browser and visual policy
 
-- Chromium is required for browser tests on every pull request.
-- Firefox and WebKit run focused navigation, rendering, image, and theme smoke tests before release.
-- Use fixed desktop viewports, including `1280×800` and one narrow viewport near the supported desktop
-  boundary.
-- Prefer semantic and geometric assertions to screenshots.
-- Use screenshots for clipping, overlap, diagram appearance, theme, and rendered PDF pages.
-- Create and compare snapshots in the same pinned CI environment.
-- Review every snapshot change; never update snapshots only to make CI pass.
+- **Browsers:**
+  - Chromium runs the browser suite on every push and pull request.
+  - Firefox and WebKit are not configured; add them as release smoke projects before relying on them.
+- **Viewport:**
+  - Tests use a fixed `1280×800` desktop viewport.
+- **Assertions:**
+  - Prefer semantic and geometric assertions to screenshots.
+  - The suite has no screenshot baselines.
+  - Create any future baseline in the pinned CI environment, and review every change to it; never
+    update a baseline only to make CI pass.
 
 ## Coverage policy
 
-- `test:coverage` includes every runtime TypeScript source file, including untested files. Tests,
-  test setup, declarations, and type-only modules are excluded because they are not production
-  runtime behavior.
-- The measured all-source baseline is 79.16% statements, 81.86% branches, 73.25% functions, and
-  79.16% lines; these values are enforced as global thresholds.
-- Thresholds may stay level or increase; lowering one requires an explicit reason.
-- New behavior is tested directly even when aggregate coverage passes.
-- Browser-only behavior stays in browser tests rather than being distorted for unit coverage.
+- **Scope:**
+  - `test:coverage` includes every runtime TypeScript source file, including untested files.
+  - Tests, test setup, declarations, and type-only modules are excluded, because they are not
+    production runtime behavior.
+- **Thresholds:**
+  - [`config/vite.config.js`](../config/vite.config.js) holds the enforced global thresholds, and
+    `tests/coverage-config.mjs` keeps them from dropping silently.
+  - Thresholds stay level or rise; lowering one requires an explicit reason in the commit.
+- **Direct tests:**
+  - Test new behavior directly, even when aggregate coverage passes.
+  - Keep browser-only behavior in browser tests instead of distorting it for unit coverage.
 
 ## Command contract
 
-The currently configured foundation command surface includes:
+These commands exist in `package.json`:
 
 ```text
 npm run typecheck          strict TypeScript
@@ -136,6 +141,7 @@ npm run test:unit          Vitest once
 npm run test:coverage      Vitest once with enforced V8 thresholds
 npm run test:commands      package-script contracts
 npm run test:fixtures      shared-deck and bundled-asset contracts
+npm run test:hygiene       no sync-conflict copies such as `file 2.ts`
 npm run test:server        offline Node and Python launchers over real HTTP
 npm run test:browser       Playwright against both production builds (build first)
 npm run test:docker        Playwright against the Docker image (needs Docker)
@@ -146,10 +152,8 @@ npm run build:all          web and offline builds
 npm run validate:all       every configured check, both builds, then browser tests
 ```
 
-`validate:all` runs every configured local gate and creates generated artefacts before validating
+`validate:all` runs every configured local gate and creates generated artifacts before validating
 them. It works after `npm ci` once Chromium and Poppler are installed.
-
-The remaining foundation work adds fast-check, full-validation, and release-validation commands.
 
 `test:workflows` requires actionlint on `PATH`; CI installs the version pinned in the workflow. Use
 the actionlint installation method for the local platform before running the command.
@@ -164,7 +168,7 @@ Before presenting a completed concern:
 4. Search for stale references after renames, deletions, command changes, or documentation moves.
 5. Run documentation and unused-code validation when available.
 6. Build and exercise each affected distribution channel.
-7. Record skipped platforms, browsers, artefacts, or manual checks.
+7. Record skipped platforms, browsers, artifacts, or manual checks.
 
 After user approval and before another concern begins, re-run checks invalidated by later edits and
 confirm the accepted concern is committed with a clean tree.
@@ -173,12 +177,13 @@ confirm the accepted concern is committed with a clean tree.
 
 Before creating a version tag:
 
-- run `validate:release`;
-- run the Windows offline-launcher smoke job;
-- run Firefox and WebKit smoke projects;
-- run dependency audit;
-- independently review the release diff;
-- open a generated `.pptx` in PowerPoint, Keynote, and Google Slides, and record the result.
+1. Run `npm run validate:all` and `npm run test:docker` on the Node version in `.nvmrc`.
+2. Run `npm audit --omit=dev`, and confirm it lists only the items accepted in
+   [DECISIONS.md](DECISIONS.md#ideas-not-built).
+3. Review the complete release diff independently.
+4. Open a generated `.pptx` in PowerPoint, Keynote, and Google Slides, and record the result.
+5. Start the offline package on Windows by hand, and open a deck in Firefox and Safari, until
+   automated jobs cover them.
 
 After publication, open the live app, verify the release checksum and extracted offline package, and
 pull and run the versioned Docker image. Record any channel not checked.

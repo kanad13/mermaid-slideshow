@@ -17,7 +17,7 @@ export const SettingsPanel = ({
   const [isOpen, setIsOpen] = useState(false);
 
   const handleAbout = () => {
-    window.open('https://github.com/kanad13/mermaid-slides', '_blank', 'noopener,noreferrer');
+    window.open('https://github.com/kanad13/mermaid-slideshow', '_blank', 'noopener,noreferrer');
   };
 
   return (

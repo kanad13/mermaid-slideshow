@@ -41,7 +41,7 @@ export const Instructions = () => {
       <div className="text-center">
         <p className="text-sm text-gray-600">
           For more help, visit the <a
-            href="https://github.com/kanad13/mermaid-slides"
+            href="https://github.com/kanad13/mermaid-slideshow"
             target="_blank"
             rel="noopener noreferrer"
             className="underline text-blue-600 hover:opacity-80"

@@ -27,6 +27,7 @@ test('canonical commands use the configured unit and build tools', () => {
         'node --test tests/knip-config.mjs && knip --config config/knip.json',
     );
     assert.equal(scripts['test:fixtures'], 'node --test tests/fixture-deck.mjs');
+    assert.equal(scripts['test:hygiene'], 'node --test tests/repository-hygiene.mjs');
     assert.equal(scripts['test:server'], 'node --test tests/offline-server.mjs');
     assert.equal(
         scripts['test:browser'],
@@ -47,6 +48,7 @@ test('validate:all runs every configured gate and builds before artifact and bro
         'npm run test:unit',
         'npm run test:coverage',
         'npm run test:commands',
+        'npm run test:hygiene',
         'npm run test:fixtures',
         'npm run test:server',
         'npm run test:docs',

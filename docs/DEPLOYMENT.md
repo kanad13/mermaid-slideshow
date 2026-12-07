@@ -43,13 +43,17 @@ published port on this computer.
 ## Validation and publishing workflow
 
 `.github/workflows/deploy.yml` validates every branch push and pull request, including pushes to
-`master`. These runs use the Node version in `.nvmrc`, install from the lockfile, install Chromium
-and Poppler, and invoke `npm run validate:all`. That command runs strict TypeScript, lint, unit,
-coverage, command-contract, fixture, offline-server, documentation-integrity, and workflow gates,
-checks for unused code and dependencies, builds the web and offline distributions, runs
-compatibility checks, and then runs browser and export tests against both builds. A failed run
-uploads the browser test evidence. Branch and pull-request runs do not upload release artefacts or
-reach a publishing job.
+`master`:
+
+- **Environment:**
+  - The job uses the Node version in `.nvmrc` and installs from the lockfile.
+  - The job installs Chromium, Poppler, and actionlint.
+- **Checks:**
+  - The job runs `npm run validate:all`, then `npm run test:docker`.
+  - [TESTING.md](TESTING.md#command-contract) lists what each command covers.
+  - A failed run uploads `test-results/` as browser test evidence.
+- **Boundary:**
+  - Branch and pull-request runs never upload release artifacts or reach a publishing job.
 
 Publishing starts only for a pushed `v*` tag. Before any channel can publish, the workflow checks
 that:
@@ -74,7 +78,7 @@ Before publication:
 1. choose an unused semantic version;
 2. update `package.json` and its lockfile together;
 3. run the release gate defined in [TESTING.md](TESTING.md#release-evidence);
-4. review the complete diff and generated web/offline artefacts;
+4. review the complete diff and generated web/offline artifacts;
 5. merge the reviewed release commit into `master`;
 6. confirm Docker credentials and Pages configuration;
 7. obtain explicit approval to publish;
@@ -95,7 +99,7 @@ After the workflow completes:
 
 ## Offline and container safety
 
-The bundled launchers are convenience static-file servers, not public web servers. Their current
-network behavior and precautions are documented in
-[`public/offline-template/README.md`](../public/offline-template/README.md). Do not expose them to an
-untrusted network.
+The bundled launchers are convenience static-file servers, not public web servers. They listen on
+`127.0.0.1` unless `--host` says otherwise, and the Docker image runs as a non-root user.
+[`public/offline-template/README.md`](../public/offline-template/README.md) documents the precautions
+for users, and [ADR-070](DECISIONS.md#adr-070---serve-offline-launchers-on-loopback-only) records why.

@@ -37,8 +37,9 @@ Publishing needs the maintainer's authorization.
 4. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with React
    dialogs, and update their text.
 5. Correct the auto-hide layout of the viewer header.
-6. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
-7. Tag `v1.7.0` after the maintainer approves the release.
+6. Add a Windows offline-launcher smoke job and Firefox and WebKit release smoke projects.
+7. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
+8. Tag `v1.7.0` after the maintainer approves the release.
 
 ## Next milestone: theme
 

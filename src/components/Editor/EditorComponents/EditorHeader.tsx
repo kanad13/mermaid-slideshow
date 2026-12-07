@@ -55,7 +55,7 @@ export const EditorHeader = () => {
             Docker or Offline Package
           </div>
           <a
-            href="https://github.com/kanad13/mermaid-slides/releases/latest"
+            href="https://github.com/kanad13/mermaid-slideshow/releases/latest"
             target="_blank"
             rel="noopener noreferrer"
             className="text-xs underline mt-1 inline-block text-blue-600 hover:text-blue-800"

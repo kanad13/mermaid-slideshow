@@ -6,9 +6,9 @@ keyboard navigation, a grid view, titles, and viewer settings. Export the deck a
 PowerPoint file without leaving the browser.
 
 [Live app](https://mermaid-slides.com/) ·
-[Offline releases](https://github.com/kanad13/mermaid-slides/releases/latest) ·
+[Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) ·
 [Docker image](https://hub.docker.com/r/kunalpathak13/mermaid-slides) ·
-[Report an issue](https://github.com/kanad13/mermaid-slides/issues)
+[Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
 
 ![Mermaid Slides demo](docs/assets/mermai-slides-demo.gif)
 
@@ -24,7 +24,7 @@ Open [mermaid-slides.com](https://mermaid-slides.com/).
 ### Offline package
 
 Download the latest offline zip from
-[GitHub Releases](https://github.com/kanad13/mermaid-slides/releases/latest), extract it, and run one
+[GitHub Releases](https://github.com/kanad13/mermaid-slideshow/releases/latest), extract it, and run one
 of the bundled launchers:
 
 ```bash
@@ -86,15 +86,20 @@ image only when its host allows cross-origin access.
 
 ## Privacy and network behavior
 
-- Mermaid Slides has no account, analytics, telemetry, or application backend.
-- Markdown and Mermaid source are processed in the browser and are not uploaded by the app.
-- The app does not persist content or settings in browser storage or cookies.
-- The hosting provider receives ordinary web requests when the web app is opened.
-- Image URLs in Markdown are loaded by the browser. A remote image therefore sends an ordinary image
-  request to that image host. A PowerPoint export requests each remote image again to embed it.
-- Exports are created in the browser and saved by the browser; no file is uploaded.
-- Web, offline, and Docker builds bundle application code locally; user-authored remote images still
-  require their remote hosts.
+Mermaid Slides has no account, analytics, telemetry, or application backend. The project runs no
+server that receives your content.
+
+- **Stays on your device:**
+  - The browser parses your Markdown and renders your diagrams.
+  - The browser builds PDF and PowerPoint exports and saves them; no file is uploaded.
+  - The app stores no content or settings in browser storage or cookies.
+- **Leaves your device:**
+  - Opening the web app sends an ordinary page request to its hosting provider, which sees your IP
+    address. The offline package and Docker image avoid this.
+  - Each remote image URL in your Markdown makes the browser request that image from its host.
+  - A PowerPoint export requests each remote image again to embed it.
+- **Avoid all outside requests:**
+  - Run the offline package or Docker image, and use only local or bundled images.
 
 ## Local development
 
