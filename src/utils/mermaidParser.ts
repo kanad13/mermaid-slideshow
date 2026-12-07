@@ -1,62 +1,80 @@
+/**
+ * Extracts slides from Markdown: each Mermaid fence becomes a diagram slide and each Markdown image
+ * becomes an image slide. The nearest preceding heading titles the next slide only.
+ *
+ * The scanner follows the CommonMark fence rules that change which slides appear: a fence opens with
+ * three or more backticks or tildes indented at most three spaces, closes with the same character
+ * repeated at least as often, and runs to the end of the document when unclosed. Headings and images
+ * inside non-Mermaid fences are source text, not slides.
+ */
 import { Diagram, DiagramType } from '../types/diagram';
+
+const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})\s*([^`\s]*)[^`]*$/;
+const HEADING = /^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$/;
+// Destinations stop at the first `)`; balanced parentheses are a recorded backlog item.
+// Unencoded spaces stay part of the destination because earlier releases accepted them.
+const IMAGE = /!\[([^\]]*)\]\(([^)]+?)(?:\s+"[^"]*")?\)/g;
+
+const isFenceClose = (line: string, fence: string): boolean => {
+  const trimmed = line.trim();
+  return (
+    trimmed.length >= fence.length &&
+    /^ {0,3}\S/.test(line) &&
+    [...trimmed].every((character) => character === fence[0])
+  );
+};
 
 export const parseMermaidDiagrams = (text: string): Diagram[] => {
   const diagrams: Diagram[] = [];
-  const lines = text.split('\n');
-  
-  // Track the most recent header for title extraction
+  const lines = text.split(/\r\n|\r|\n/);
   let currentTitle: string | undefined;
-  
-  for (let i = 0; i < lines.length; i++) {
-    const line = lines[i];
-    
-    // Check for markdown headers (h1-h6)
-    const headerMatch = line.match(/^(#{1,6})\s+(.+)$/);
-    if (headerMatch) {
-      currentTitle = headerMatch[2].trim();
-      continue;
-    }
-    
-    // Check for mermaid diagram start
-    if (line.trim() === '```mermaid') {
-      // Find the end of the mermaid block
-      let endIndex = i + 1;
-      while (endIndex < lines.length && lines[endIndex].trim() !== '```') {
+
+  for (let index = 0; index < lines.length; index++) {
+    const line = lines[index];
+    const fence = line.match(FENCE_OPEN);
+
+    if (fence) {
+      let endIndex = index + 1;
+      while (
+        endIndex < lines.length &&
+        !isFenceClose(lines[endIndex], fence[1])
+      ) {
         endIndex++;
       }
-      
-      if (endIndex < lines.length) {
-        // Extract the mermaid code
-        const code = lines.slice(i + 1, endIndex).join('\n').trim();
+
+      if (fence[2].toLowerCase() === 'mermaid') {
+        const code = lines
+          .slice(index + 1, endIndex)
+          .join('\n')
+          .trim();
         diagrams.push({
           code,
-          id: `mermaid-${diagrams.length}`,
+          id: `slide-${diagrams.length}`,
           type: getDiagramType(code),
-          title: currentTitle
+          title: currentTitle,
         });
-        
-        // Reset title after use (optional - depends on desired behavior)
         currentTitle = undefined;
-        i = endIndex; // Skip to after the closing ```
       }
+
+      index = endIndex;
       continue;
     }
-    
-    // Check for image markdown
-    const imageMatch = line.match(/!\[([^\]]*)\]\(([^)]+)\)/);
-    if (imageMatch) {
-      const alt = imageMatch[1];
-      const src = imageMatch[2];
+
+    const heading = line.match(HEADING);
+    if (heading) {
+      currentTitle = heading[1].trim();
+      continue;
+    }
+
+    for (const image of line.matchAll(IMAGE)) {
       diagrams.push({
-        code: '', // Empty code for images
-        id: `image-${diagrams.length}`,
+        code: '',
+        id: `slide-${diagrams.length}`,
         type: 'image',
-        src,
-        alt,
-        title: currentTitle
+        src: image[2],
+        alt: image[1],
+        title: currentTitle,
       });
-      
-      // Reset title after use (optional - depends on desired behavior)
       currentTitle = undefined;
     }
   }
@@ -64,14 +82,33 @@ export const parseMermaidDiagrams = (text: string): Diagram[] => {
   return diagrams;
 };
 
+const DECLARATIONS: ReadonlyArray<[RegExp, DiagramType]> = [
+  [/^sequenceDiagram\b/, 'sequence'],
+  [/^erDiagram\b/, 'er'],
+  [/^(?:graph|flowchart)\b/, 'flowchart'],
+  [/^gantt\b/, 'gantt'],
+  [/^pie\b/, 'pie'],
+  [/^gitGraph\b/, 'git'],
+  [/^classDiagram\b/, 'class'],
+  [/^stateDiagram\b/, 'state'],
+];
+
+/** Classifies a diagram by its declaration line, after optional front matter, directives, and comments. */
 export const getDiagramType = (code: string): DiagramType => {
-  if (code.includes('sequenceDiagram')) { return 'sequence'; }
-  if (code.includes('erDiagram')) { return 'er'; }
-  if (code.includes('graph')) { return 'flowchart'; }
-  if (code.includes('gantt')) { return 'gantt'; }
-  if (code.includes('pie')) { return 'pie'; }
-  if (code.includes('gitGraph')) { return 'git'; }
-  if (code.includes('classDiagram')) { return 'class'; }
-  if (code.includes('stateDiagram')) { return 'state'; }
-  return 'diagram';
+  const lines = code.split('\n').map((line) => line.trim());
+  let index = 0;
+
+  if (lines[0] === '---') {
+    const end = lines.indexOf('---', 1);
+    index = end === -1 ? lines.length : end + 1;
+  }
+
+  const declaration = lines
+    .slice(index)
+    .find((line) => line !== '' && !line.startsWith('%%'));
+
+  const match = DECLARATIONS.find(([pattern]) =>
+    pattern.test(declaration ?? '')
+  );
+  return match ? match[1] : 'diagram';
 };
