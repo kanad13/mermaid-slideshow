@@ -2,11 +2,11 @@
 
 Mermaid Slides ships the same application through three channels.
 
-| Channel | Build/output | Published to |
-| --- | --- | --- |
-| Web | `npm run build` → `dist/` | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/) |
-| Offline | `npm run build:offline` → `offline-package/` | Versioned zip in GitHub Releases |
-| Docker | Dockerfile plus generated `offline-package/` | `kunalpathak13/mermaid-slides` on Docker Hub |
+| Channel | Build/output                                 | Published to                                                      |
+| ------- | -------------------------------------------- | ----------------------------------------------------------------- |
+| Web     | `npm run build` → `dist/`                    | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/) |
+| Offline | `npm run build:offline` → `offline-package/` | Versioned zip in GitHub Releases                                  |
+| Docker  | Dockerfile plus generated `offline-package/` | `kunalpathak13/mermaid-slides` on Docker Hub                      |
 
 `package.json` owns the application version. A release must build all channels from the same commit
 and version.
@@ -27,7 +27,8 @@ launchers, offline README, and examples into `offline-package/`. It also writes 
 marks the Node launcher as CommonJS, so the launcher starts even when the package is extracted below
 a folder whose `package.json` declares ES modules.
 
-The Dockerfile expects `offline-package/` to exist:
+The Dockerfile copies `offline-package/` into a Python Alpine image and runs the Python launcher as
+the unprivileged `nobody` user. Build the offline package first:
 
 ```bash
 npm run build:offline

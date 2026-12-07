@@ -70,8 +70,6 @@ Remaining:
   advisories with in-range fixes. The production audit lists only the accepted and deferred items in
   [DECISIONS.md](DECISIONS.md#ideas-not-built).
 - Add CSP to every distribution.
-- Decide whether the offline launchers bind to `127.0.0.1` by default, then harden and test the
-  Docker runtime.
 - Correct auto-hide layout.
 - Bundle sample assets, replace string-built legal UI, and make privacy disclosures accurate.
 - Remove remaining dead code, stale comments, and stale docs.
@@ -95,7 +93,6 @@ Completed:
 
 Remaining:
 
-- Generate and inspect both exports from the Docker build.
 - Open a generated deck in PowerPoint, Keynote, and Google Slides and record the result.
 
 Acceptance: both exports pass for the full fixture deck in every channel, and the manual import check

@@ -15,6 +15,8 @@ test('Knip analyzes every real runtime, tool, validation, and test entry point',
         $schema: 'https://unpkg.com/knip@6/schema.json',
         entry: [
             'config/*.config.js',
+            // Playwright's globalTeardown, which Knip does not resolve from a config outside the root.
+            'config/playwright-docker-teardown.js',
             'tests/*.mjs',
             'public/offline-template/start-server.js',
         ],

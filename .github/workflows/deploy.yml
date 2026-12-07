@@ -27,7 +27,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
-          # .nvmrc holds the lowest Node that package.json engines allows.
+          # .nvmrc names the Node version that package.json engines requires as a minimum.
           node-version-file: .nvmrc
           cache: npm
 
@@ -53,6 +53,11 @@ jobs:
 
       - name: Run validation
         run: npm run validate:all
+
+      # The image is built from the offline package that validation just produced, so the browser
+      # suite exercises what Docker users run.
+      - name: Run browser tests against the Docker image
+        run: npm run test:docker
 
       - name: Upload browser test evidence
         if: failure()

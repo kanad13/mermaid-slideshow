@@ -12,6 +12,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Fixed
 
+- The offline package and Docker image make every file readable, even when the working copy holds
+  owner-only files.
 - Headings in files saved with Windows line endings now become slide titles.
 - Headings, images, and Mermaid blocks quoted inside other code blocks no longer become slides.
 - Mermaid blocks fenced with `~~~` or four backticks are recognized, and diagrams that start with
@@ -38,6 +40,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Changed
 
+- The Docker image uses Python 3.14, runs as a non-root user, and no longer installs Node.js, which
+  cuts it to 87 MB. `docker stop` ends the container at once.
 - Diagrams render with Mermaid 12 and its defaults: flowchart, state, class, and ER diagrams use the
   ELK layout and new colors. Add `config: { layout: dagre, look: classic, theme: default }` to a
   diagram's front matter to keep the previous appearance.

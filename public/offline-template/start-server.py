@@ -5,6 +5,7 @@ Works with Python 3.x
 """
 
 import http.server
+import signal
 import webbrowser
 import os
 import sys
@@ -52,6 +53,10 @@ def find_available_port(host, start_port=3000):
     return None
 
 def main():
+    # As PID 1 in a container, Python ignores SIGTERM unless it installs a handler, so `docker stop`
+    # would wait for its kill timeout. Exit cleanly instead.
+    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+
     # Parse command line arguments
     parser = argparse.ArgumentParser(description='Mermaid Slides Offline Server')
     parser.add_argument('-p', '--port', type=int, default=PORT, 

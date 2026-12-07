@@ -32,6 +32,10 @@ test('canonical commands use the configured unit and build tools', () => {
         scripts['test:browser'],
         'playwright test --config config/playwright.config.js',
     );
+    assert.equal(
+        scripts['test:docker'],
+        'npm run build:offline && PLAYWRIGHT_DOCKER=1 playwright test --config config/playwright.config.js --project docker',
+    );
     assert.equal(scripts['test:ui'], undefined, 'the Vitest UI package is not installed');
     assert.equal(scripts['test:run'], undefined, 'test:run was replaced by test:unit');
 });

@@ -7,12 +7,12 @@ coverage are supporting signals, not substitutes for behavioral assertions.
 
 The repository runs two test layers and a set of static and repository checks:
 
-| Layer | Tools | What it proves |
-| --- | --- | --- |
-| Unit and component | Vitest, React Testing Library, jsdom, V8 coverage | Parsing, hooks, React state, error cards, export menu and print-readiness logic, with Mermaid mocked |
-| Browser | Playwright Chromium against `dist/` and `offline-package/` | Real Mermaid rendering, layout, navigation, image states, hostile input, network isolation, PDF and PowerPoint files |
-| Offline server | `node:test` with the real Node launcher | Serving, query handling, and path containment over HTTP |
-| Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links |
+| Layer                 | Tools                                                                         | What it proves                                                                                                       |
+| --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| Unit and component    | Vitest, React Testing Library, jsdom, V8 coverage                             | Parsing, hooks, React state, error cards, export menu and print-readiness logic, with Mermaid mocked                 |
+| Browser               | Playwright Chromium against `dist/`, `offline-package/`, and the Docker image | Real Mermaid rendering, layout, navigation, image states, hostile input, network isolation, PDF and PowerPoint files |
+| Offline server        | `node:test` with the real Node and Python launchers                           | Serving, script types, query handling, path containment, and the loopback-only default over HTTP                     |
+| Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links                              |
 
 The unit setup mocks Mermaid and returns a trivial SVG, so only the browser layer proves rendering,
 real layout, print output, and downloads. Firefox and WebKit release smoke tests and CSP checks are
@@ -20,21 +20,21 @@ not configured yet.
 
 ## Evidence by change type
 
-| Change | Required evidence |
-| --- | --- |
-| Parser, utility, or hook logic | Focused Vitest test |
-| React state or interaction | React Testing Library test using visible roles, labels, and outcomes |
-| Successful Mermaid rendering | Playwright with the real Mermaid library |
-| Layout, grid, auto-hide, or theme | Playwright structural assertions and a targeted screenshot when needed |
-| CSP, injection, or untrusted Markdown | Playwright against a production build with hostile input |
-| Offline server | Start the real server and send normal and hostile HTTP requests |
-| Workflow or release configuration | Repository invariant test and actionlint |
-| Docker runtime | Build and run; check serving, user, health, read-only mode, and dropped capabilities |
-| Dependency update | Clean install, audit, static checks, unit/browser tests, and both builds |
-| Documentation-only change | Documentation structure, link, anchor, command, and orphan checks |
-| Rename, deletion, or refactor | Behavior tests, `rg`, Knip, and affected builds |
-| PDF output | Generate the PDF from the print tree; check page count, size, order, text, rendered pages, and bounds |
-| PowerPoint output | Download the `.pptx`; check slide count, order, text, error notes, and embedded pictures |
+| Change                                | Required evidence                                                                                     |
+| ------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Parser, utility, or hook logic        | Focused Vitest test                                                                                   |
+| React state or interaction            | React Testing Library test using visible roles, labels, and outcomes                                  |
+| Successful Mermaid rendering          | Playwright with the real Mermaid library                                                              |
+| Layout, grid, auto-hide, or theme     | Playwright structural assertions and a targeted screenshot when needed                                |
+| CSP, injection, or untrusted Markdown | Playwright against a production build with hostile input                                              |
+| Offline server                        | Start the real server and send normal and hostile HTTP requests                                       |
+| Workflow or release configuration     | Repository invariant test and actionlint                                                              |
+| Docker runtime                        | `npm run test:docker`: build the image and run the browser suite against the container                |
+| Dependency update                     | Clean install, audit, static checks, unit/browser tests, and both builds                              |
+| Documentation-only change             | Documentation structure, link, anchor, command, and orphan checks                                     |
+| Rename, deletion, or refactor         | Behavior tests, `rg`, Knip, and affected builds                                                       |
+| PDF output                            | Generate the PDF from the print tree; check page count, size, order, text, rendered pages, and bounds |
+| PowerPoint output                     | Download the `.pptx`; check slide count, order, text, error notes, and embedded pictures              |
 
 A change matching several rows requires all corresponding evidence.
 
@@ -82,6 +82,10 @@ literal hostile values.
 [`config/playwright.config.js`](../config/playwright.config.js). Run `npm run build:all` first: the
 `web` project serves `dist/` with `vite preview`, and the `offline` project serves
 `offline-package/` with its own Node launcher.
+
+`npm run test:docker` rebuilds `offline-package/`, builds the Docker image, publishes it on
+`127.0.0.1:4175`, and runs the `docker` project, which uses the same specs. It needs a running Docker
+daemon, so `validate:all` leaves it out; CI runs it after `validate:all`.
 
 Prerequisites:
 
@@ -132,8 +136,9 @@ npm run test:unit          Vitest once
 npm run test:coverage      Vitest once with enforced V8 thresholds
 npm run test:commands      package-script contracts
 npm run test:fixtures      shared-deck and bundled-asset contracts
-npm run test:server        offline Node launcher over real HTTP
+npm run test:server        offline Node and Python launchers over real HTTP
 npm run test:browser       Playwright against both production builds (build first)
+npm run test:docker        Playwright against the Docker image (needs Docker)
 npm run test:dead-code     Knip file, export, dependency, and import checks
 npm run test:docs          documentation integrity
 npm run test:workflows     workflow invariants and actionlint
@@ -171,7 +176,6 @@ Before creating a version tag:
 - run `validate:release`;
 - run the Windows offline-launcher smoke job;
 - run Firefox and WebKit smoke projects;
-- inspect the Docker runtime;
 - run dependency audit;
 - independently review the release diff;
 - open a generated `.pptx` in PowerPoint, Keynote, and Google Slides, and record the result.

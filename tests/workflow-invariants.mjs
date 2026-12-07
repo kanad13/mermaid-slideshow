@@ -71,7 +71,7 @@ test('branch pushes and pull requests validate without publishing', () => {
     }
 });
 
-test('validation runs the browser gate on the Node version in .nvmrc', () => {
+test('validation runs the browser gates, including Docker, on the Node version in .nvmrc', () => {
     const validationJob = job('build-and-test');
     const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json'), 'utf8'));
     const nvmrc = readFileSync(join(repositoryRoot, '.nvmrc'), 'utf8').trim();
@@ -80,6 +80,7 @@ test('validation runs the browser gate on the Node version in .nvmrc', () => {
     assert.match(validationJob, /node-version-file: \.nvmrc/);
     assert.match(validationJob, /npx playwright install --with-deps chromium/);
     assert.match(validationJob, /poppler-utils/);
+    assert.match(validationJob, /run: npm run test:docker/);
     assert.match(validationJob, /^    timeout-minutes: \d+$/m);
 });
 
