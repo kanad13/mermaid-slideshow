@@ -24,11 +24,16 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 - The offline Node launcher no longer serves files outside its folder and ignores query strings.
 - The offline Node launcher starts when the package is extracted below a folder that declares ES
   modules.
+- The offline Python launcher serves JavaScript with the right type on Windows, handles requests in
+  parallel, and answers an encoded null byte with 404 instead of dropping the connection.
 
 ### Security
 
 - Mermaid is updated within version 11 to fix advisories for HTML and CSS injection through diagram
   source, prototype pollution, and denial of service; DOMPurify and `uuid` are updated as well.
+- The offline launchers listen on `127.0.0.1` by default, so other machines on the network cannot
+  read the deck. `--host` opts in to wider access, and the documented Docker command publishes the
+  port to this computer only.
 
 ### Changed
 

@@ -12,6 +12,7 @@ echo Mermaid Slides Offline Server
 echo Usage: %0 [options]
 echo Options:
 echo   -p, --port ^<number^>  Port to run the server on (default: 3000)
+echo   --host ^<address^>    Address to listen on (default: 127.0.0.1)
 echo   --no-browser         Do not automatically open browser
 echo   -h, --help           Show this help message
 echo.

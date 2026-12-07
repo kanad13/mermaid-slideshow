@@ -32,7 +32,7 @@ node start-server.js --no-browser
 
 Run `start-server.bat`, or run the Python/Node commands above from Command Prompt or PowerShell.
 
-Open `http://localhost:3000` unless the launcher reports another port.
+Open `http://127.0.0.1:3000` unless the launcher reports another port.
 
 ## What is offline
 
@@ -44,12 +44,11 @@ network access and sends an ordinary image request to its host.
 
 ## Security
 
-The bundled launchers are convenience development servers. They currently listen on all network
-interfaces and are not intended for public hosting. Use them on a trusted machine and network, keep
-your firewall enabled, and do not expose the port to the internet or an untrusted LAN.
+The bundled launchers listen on `127.0.0.1`, so only this computer can open the app. They are
+convenience servers and are not intended for public hosting.
 
-Use the Docker image or another reviewed static-file server when the application must be made
-available to other machines.
+`--host 0.0.0.0` makes a launcher reachable from other machines on the network. Use it only on a
+trusted network; anyone who can reach the port can read the files in this folder.
 
 ## Troubleshooting
 

@@ -22,4 +22,4 @@ RUN echo "Testing Python server availability..." && \
     node --version
 
 # Default command runs the Python server
-CMD ["python3", "start-server.py"]
+CMD ["python3", "start-server.py", "--host", "0.0.0.0", "--no-browser"]

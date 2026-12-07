@@ -7,12 +7,18 @@ const { exec } = require('child_process');
 // Parse command line arguments
 const args = process.argv.slice(2);
 let PORT = 3000;
+// Loopback only by default, so other machines on the network cannot read the deck. Docker passes
+// --host 0.0.0.0 because a container must listen on its own interface for port publishing to work.
+let HOST = '127.0.0.1';
 let noBrowser = false;
 
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '-p' || args[i] === '--port') {
         PORT = parseInt(args[i + 1]);
         i++; // Skip next argument
+    } else if (args[i] === '--host') {
+        HOST = args[i + 1];
+        i++;
     } else if (args[i] === '--no-browser') {
         noBrowser = true;
     } else if (args[i] === '-h' || args[i] === '--help') {
@@ -20,13 +26,12 @@ for (let i = 0; i < args.length; i++) {
         console.log('Usage: node start-server.js [options]');
         console.log('Options:');
         console.log('  -p, --port <number>  Port to run the server on (default: 3000)');
+        console.log('  --host <address>     Address to listen on (default: 127.0.0.1)');
         console.log('  --no-browser         Do not automatically open browser');
         console.log('  -h, --help           Show this help message');
         process.exit(0);
     }
 }
-
-const HOST = '0.0.0.0';
 
 const mimeTypes = {
     '.html': 'text/html',
@@ -34,7 +39,10 @@ const mimeTypes = {
     '.css': 'text/css',
     '.json': 'application/json',
     '.png': 'image/png',
-    '.jpg': 'image/jpg',
+    '.jpg': 'image/jpeg',
+    '.jpeg': 'image/jpeg',
+    '.webp': 'image/webp',
+    '.ico': 'image/x-icon',
     '.gif': 'image/gif',
     '.svg': 'image/svg+xml',
     '.wav': 'audio/wav',
@@ -91,7 +99,7 @@ const server = http.createServer((req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
-    const url = `http://localhost:${PORT}`;
+    const url = `http://${HOST === '0.0.0.0' ? '127.0.0.1' : HOST}:${PORT}`;
     console.log('🧜‍♀️ Mermaid Slides - Offline Server');
     console.log('='.repeat(40));
     console.log(`✅ Server running at: ${url}`);

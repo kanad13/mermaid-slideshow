@@ -36,10 +36,11 @@ and security details.
 ### Docker
 
 ```bash
-docker run -p 3000:3000 kunalpathak13/mermaid-slides:latest
+docker run --rm -p 127.0.0.1:3000:3000 kunalpathak13/mermaid-slides:latest
 ```
 
-Then open `http://localhost:3000`.
+Then open `http://127.0.0.1:3000`. The `127.0.0.1:` prefix publishes the port to this computer
+only.
 
 ## Markdown format
 

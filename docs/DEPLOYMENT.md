@@ -32,10 +32,12 @@ The Dockerfile expects `offline-package/` to exist:
 ```bash
 npm run build:offline
 docker build -t mermaid-slides:local .
-docker run --rm -p 3000:3000 mermaid-slides:local
+docker run --rm -p 127.0.0.1:3000:3000 mermaid-slides:local
 ```
 
-Open `http://localhost:3000`.
+Open `http://127.0.0.1:3000`. Inside the container the launcher listens on `0.0.0.0`, because
+Docker forwards published ports to the container's own interface; the `127.0.0.1:` prefix keeps the
+published port on this computer.
 
 ## Validation and publishing workflow
 
