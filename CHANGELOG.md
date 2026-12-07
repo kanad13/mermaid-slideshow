@@ -6,6 +6,7 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Added
 
+- The Docker image is also published to GitHub Packages as `ghcr.io/kanad13/mermaid-slideshow`.
 - Export the deck as a PDF through the browser print dialog, with one 16:9 page per slide.
 - Export the deck as a PowerPoint (`.pptx`) file with editable titles and one picture per slide.
 - Grid cards are buttons, so the keyboard can open a slide from the grid.

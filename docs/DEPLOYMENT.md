@@ -2,11 +2,11 @@
 
 Mermaid Slides ships the same application through three channels.
 
-| Channel | Build/output                                 | Published to                                                      |
-| ------- | -------------------------------------------- | ----------------------------------------------------------------- |
-| Web     | `npm run build` → `dist/`                    | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/) |
-| Offline | `npm run build:offline` → `offline-package/` | Versioned zip in GitHub Releases                                  |
-| Docker  | Dockerfile plus generated `offline-package/` | `kunalpathak13/mermaid-slides` on Docker Hub                      |
+| Channel | Build/output                                 | Published to                                                                                            |
+| ------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| Web     | `npm run build` → `dist/`                    | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/)                                       |
+| Offline | `npm run build:offline` → `offline-package/` | Versioned zip in GitHub Releases                                                                        |
+| Docker  | Dockerfile plus generated `offline-package/` | `kunalpathak13/mermaid-slides` on Docker Hub and `ghcr.io/kanad13/mermaid-slideshow` on GitHub Packages |
 
 `package.json` owns the application version. A release must build all channels from the same commit
 and version.
@@ -63,13 +63,13 @@ that:
 - the normal validation and both production builds pass.
 
 The publishing jobs then deploy `dist/` to GitHub Pages, create a GitHub release with generated notes
-and a checksummed offline zip, and push `latest` plus the package version to Docker Hub. Actions are
-pinned to immutable commits. Workflow permissions default to read-only; only the Pages job receives
-Pages and OIDC write access, and only the GitHub release job receives repository-content write
-access.
+and a checksummed offline zip, and push `latest` plus the package version to Docker Hub and GitHub
+Packages. Actions are pinned to immutable commits. Workflow permissions default to read-only; only
+the Pages job receives Pages and OIDC write access, only the GitHub release job receives
+repository-content write access, and only the Docker job receives package write access.
 
 The workflow requires GitHub Pages configured for GitHub Actions and the `DOCKER_USERNAME` and
-`DOCKER_PASSWORD` secrets.
+`DOCKER_PASSWORD` secrets. GitHub Packages uses the workflow's own `GITHUB_TOKEN`.
 
 ## Release operation
 
@@ -93,7 +93,9 @@ After the workflow completes:
 
 - open the live web application and load the shared fixture deck;
 - download the offline zip, verify its checksum, extract it, and test both Python and Node launchers;
-- pull the versioned Docker tag and confirm the application is served;
+- pull the versioned Docker tag from both registries and confirm the application is served;
+- after the first GitHub Packages push, confirm the package is public and linked to the repository
+  in its package settings;
 - compare displayed version information across channels;
 - record any channel or platform not checked.
 

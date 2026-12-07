@@ -116,7 +116,21 @@ test('workflow permissions are read-only except at the publishing job that needs
     assert.match(workflow, /^permissions:\n  contents: read$/m);
     assert.match(job('deploy-pages'), /^    permissions:\n      pages: write\n      id-token: write$/m);
     assert.match(job('create-release'), /^    permissions:\n      contents: write$/m);
-    assert.doesNotMatch(job('docker-build-push'), /^    permissions:/m);
+    // GitHub Packages needs packages: write; contents: read keeps checkout working, because job
+    // permissions replace the workflow default instead of adding to it.
+    assert.match(
+        job('docker-build-push'),
+        /^    permissions:\n      contents: read\n      packages: write$/m,
+    );
+});
+
+test('the Docker image publishes to Docker Hub and to this repository on GitHub Packages', () => {
+    const dockerJob = job('docker-build-push');
+
+    assert.match(dockerJob, /registry: ghcr\.io/);
+    assert.match(dockerJob, /password: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
+    assert.match(dockerJob, /^            kunalpathak13\/mermaid-slides$/m);
+    assert.match(dockerJob, /^            ghcr\.io\/\$\{\{ github\.repository \}\}$/m);
 });
 
 test('third-party actions are pinned to immutable commits with version comments', () => {

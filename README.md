@@ -38,8 +38,11 @@ and security details.
 
 ### Docker
 
+Pull the image from Docker Hub or from GitHub Packages; both hold the same image.
+
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 kunalpathak13/mermaid-slides:latest
+docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/kanad13/mermaid-slideshow:latest
 ```
 
 Then open `http://127.0.0.1:3000`. The `127.0.0.1:` prefix publishes the port to this computer

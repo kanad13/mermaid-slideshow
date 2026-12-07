@@ -168,6 +168,10 @@ jobs:
     if: github.ref_type == 'tag' && startsWith(github.ref_name, 'v')
     runs-on: ubuntu-latest
     needs: [build-and-test, validate-release]
+    # Job permissions replace the workflow default, so checkout keeps contents: read explicitly.
+    permissions:
+      contents: read
+      packages: write
 
     steps:
       - name: Check out the tagged commit
@@ -187,11 +191,21 @@ jobs:
           username: ${{ secrets.DOCKER_USERNAME }}
           password: ${{ secrets.DOCKER_PASSWORD }}
 
+      # GitHub Packages lists the image on the repository page; GITHUB_TOKEN needs no extra secret.
+      - name: Log in to GitHub Packages
+        uses: docker/login-action@c94ce9fb468520275223c153574b00df6fe4bcc9 # v3.7.0
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+
       - name: Create Docker metadata
         id: meta
         uses: docker/metadata-action@c299e40c65443455700f0fdfc63efafe5b349051 # v5.10.0
         with:
-          images: kunalpathak13/mermaid-slides
+          images: |
+            kunalpathak13/mermaid-slides
+            ghcr.io/${{ github.repository }}
           tags: |
             type=raw,value=latest
             type=raw,value=${{ needs.validate-release.outputs.version }}
