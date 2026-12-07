@@ -40,11 +40,16 @@ dependency.
 - `Rasterized PDF pages`: text becomes unselectable and file size grows with page count.
 - `Server-side conversion`: it sends user content off the device, which the data-handling
   constraint forbids.
+- `A Safari-specific page shape`: Safari ignores `@page { size }` and prints on the paper chosen in
+  its dialog, so a 16:9 slide sits at the top of an A4 page. Its viewport units and print media
+  queries follow the window, not the paper, so only a second print layout chosen by browser vendor
+  can fill the page. No automated test can print in WebKit, and the slide content is already
+  complete, so the README directs users to Chrome, Edge, or Firefox instead.
 
 ### Revisit when
 
-- Users need a one-click PDF download without the print dialog, or a supported browser stops
-  honoring `@page { size }`.
+- Users need a one-click PDF download without the print dialog, Safari starts honoring
+  `@page { size }`, or another supported browser stops honoring it.
 
 ## ADR-020 - Build PowerPoint files in the browser with PptxGenJS and PNG pictures
 
