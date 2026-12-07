@@ -187,6 +187,52 @@ documented `docker run` publishes the port as `127.0.0.1:3000:3000`.
 - Users need to present to other machines from the launcher; add an explicit, documented sharing
   mode rather than a wider default.
 
+## ADR-080 - Publish a legal notice and a privacy notice, and claim only what the code enforces
+
+### Selected approach
+
+The maintainer lives in Germany and the web app is public, so German and EU rules apply even though
+the app is free and earns nothing.
+
+- **Legal notice:** § 18(1) of the state media treaty
+  ([MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18)) applies to every public site
+  that does not serve only personal or family purposes. The notice names the maintainer and gives a
+  postal address in Germany where legal mail reaches them. A post-office box does not qualify; a
+  c/o address qualifies only when mail delivered there reaches the maintainer. An email address
+  also covers § 5 DDG, which applies if the site ever carries ads, donations, or affiliate links.
+- **Privacy notice:** The hosting providers, Cloudflare (proxy) and GitHub Pages (origin), receive
+  every visitor's IP address, and the maintainer chose them, so the GDPR applies and the maintainer
+  is the controller. The notice names the controller and a contact address, the purpose (secure
+  delivery of the site), the legal basis (Art. 6(1)(f) GDPR, legitimate interest), the recipients,
+  the transfer to the United States, the storage period, the visitor's rights, and the right to
+  complain to a supervisory authority. It also discloses that remote image URLs in a user's
+  Markdown make the browser contact those hosts, and that exports are built and saved on the
+  device. Each revision carries its date.
+- **Claim wording:** Public text states only what the code or hosting enforces. "Nothing is
+  uploaded", "no account, analytics, or tracking", and "the app stores nothing in browser storage or
+  cookies" hold. "No data collection" and "never leaves your browser" do not, because the hosting
+  providers log IP addresses and remote image hosts receive requests; qualify them with "your
+  Markdown" or "your content".
+- **Not applicable while the app stays as it is:** a cookie banner (the app sets no cookies and the
+  site serves none), the Digital Services Act (the app hosts no user content), and the accessibility
+  law BFSG (it covers commercial services for consumers).
+
+### Rejected approaches
+
+- `No legal notice because the site is non-commercial`: the MStV duty depends on public reach, not
+  on income. Omitting name or address is an administrative offence under § 115(1) sentence 2 no. 1
+  MStV, with a fine of up to 50,000 euros, enforced by the state media authority.
+- `A post-office box as the notice address`: German guidance and courts do not accept it, because
+  legal documents cannot be served there.
+- `Broad claims such as "we collect no data"`: they are false for the hosted channel and weaken
+  trust in the accurate claims.
+
+### Revisit when
+
+- The site adds ads, donations, affiliate links, accounts, analytics, or any server that receives
+  user content.
+- The hosting provider changes, or the maintainer moves outside Germany.
+
 ## Ideas not built
 
 | Idea                                                          | Verdict | Why not now                                                                                                                                            | Reopen when                                                                    |

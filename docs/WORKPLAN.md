@@ -38,10 +38,12 @@ Publishing needs the maintainer's authorization.
 4. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with React
    dialogs, and update their text: name the controller and a private contact address, state that
    Cloudflare and GitHub Pages process IP addresses and on which legal basis, disclose remote image
-   requests and exports, and date each revision. The maintainer supplies the identity and contact
-   details and reviews the final text.
+   requests and exports, and date each revision, as
+   [ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces)
+   requires. The maintainer supplies the identity and contact details and reviews the final text.
 5. Restructure the landing page into a short value statement, a three-step "load, present, export"
-   guide, the input area, and a privacy summary, with one `h1` and `h2` sections.
+   guide, the input area, and a privacy summary, with one `h1` and `h2` sections. Replace "Upload"
+   and "No analytics or data collection" with wording that ADR-080 allows.
 6. Correct the auto-hide layout of the viewer header.
 7. Add a Windows offline-launcher smoke job and Firefox and WebKit release smoke projects.
 8. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
