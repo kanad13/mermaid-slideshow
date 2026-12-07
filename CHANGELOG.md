@@ -46,6 +46,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Changed
 
+- The site icon is a blue flowchart mark instead of the mermaid emoji, which each operating system
+  drew differently. It ships as SVG, ICO, and an Apple touch icon.
 - The Docker image uses Python 3.14, runs as a non-root user, and no longer installs Node.js, which
   cuts it to 87 MB. `docker stop` ends the container at once.
 - Diagrams render with Mermaid 12 and its defaults: flowchart, state, class, and ER diagrams use the
