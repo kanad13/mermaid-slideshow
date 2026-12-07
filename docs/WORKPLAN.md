@@ -35,11 +35,16 @@ Publishing needs the maintainer's authorization.
    representative defect.
 3. Add a Content Security Policy to the web build, the offline package, and the Docker image.
 4. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with React
-   dialogs, and update their text.
-5. Correct the auto-hide layout of the viewer header.
-6. Add a Windows offline-launcher smoke job and Firefox and WebKit release smoke projects.
-7. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
-8. Tag `v1.7.0` after the maintainer approves the release.
+   dialogs, and update their text: name the controller and a private contact address, state that
+   Cloudflare and GitHub Pages process IP addresses and on which legal basis, disclose remote image
+   requests and exports, and date each revision. The maintainer supplies the identity and contact
+   details and reviews the final text.
+5. Restructure the landing page into a short value statement, a three-step "load, present, export"
+   guide, the input area, and a privacy summary, with one `h1` and `h2` sections.
+6. Correct the auto-hide layout of the viewer header.
+7. Add a Windows offline-launcher smoke job and Firefox and WebKit release smoke projects.
+8. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
+9. Tag `v1.7.0` after the maintainer approves the release.
 
 ## Next milestone: theme
 
