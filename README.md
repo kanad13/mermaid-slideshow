@@ -14,6 +14,9 @@ PowerPoint file without leaving the browser.
 
 ## Use Mermaid Slides
 
+Use a current Chrome, Edge, Firefox, or Safari. The diagram engine, Mermaid 12, targets ES2024 and
+Safari 17.4 or later.
+
 ### Web
 
 Open [mermaid-slides.com](https://mermaid-slides.com/).
@@ -72,10 +75,10 @@ for desktop use; narrow mobile controls are not currently a supported layout.
 
 Open **Export** in the viewer header.
 
-| Format | What you get | How it works |
-| --- | --- | --- |
-| PDF | One 16:9 landscape page per slide; diagrams stay vector graphics, and in Chrome and Edge their text stays selectable | The browser print dialog opens; choose **Save as PDF** |
-| PowerPoint | A `.pptx` file with an editable title and one picture per slide | The file is built in the page and downloaded |
+| Format     | What you get                                                                                                         | How it works                                           |
+| ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |
+| PDF        | One 16:9 landscape page per slide; diagrams stay vector graphics, and in Chrome and Edge their text stays selectable | The browser print dialog opens; choose **Save as PDF** |
+| PowerPoint | A `.pptx` file with an editable title and one picture per slide                                                      | The file is built in the page and downloaded           |
 
 Both exports follow the **Show Titles** setting. A diagram or image that fails to render becomes a
 slide with an error note, so the rest of the deck still exports. A PowerPoint export embeds a remote

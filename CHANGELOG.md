@@ -29,12 +29,18 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Security
 
-- Mermaid is updated within version 11 to fix advisories for HTML and CSS injection through diagram
-  source, prototype pollution, and denial of service; DOMPurify and `uuid` are updated as well.
+- Mermaid 12 replaces Mermaid 11. Together with DOMPurify and `uuid` updates, this fixes advisories
+  for HTML and CSS injection through diagram source, prototype pollution in KaTeX, and denial of
+  service.
 - The offline launchers listen on `127.0.0.1` by default, so other machines on the network cannot
   read the deck. `--host` opts in to wider access, and the documented Docker command publishes the
   port to this computer only.
 
 ### Changed
 
+- Diagrams render with Mermaid 12 and its defaults: flowchart, state, class, and ER diagrams use the
+  ELK layout and new colors. Add `config: { layout: dagre, look: classic, theme: default }` to a
+  diagram's front matter to keep the previous appearance.
+- Mermaid 12 targets ES2024 and Safari 17.4 or later, so the app needs a current Chrome, Edge,
+  Firefox, or Safari.
 - Node.js 26.13 (the first Node 26 LTS release) or later is required to build the project.

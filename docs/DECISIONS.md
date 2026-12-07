@@ -130,13 +130,38 @@ The offline Node launcher is a separate runtime. It uses only `http`, `fs`, `pat
 
 - A new line reaches Active LTS, or a required tool raises its minimum version.
 
+## ADR-060 - Render with the current Mermaid major version and its defaults
+
+### Selected approach
+
+The app tracks Mermaid's current major version and keeps Mermaid's own defaults for layout, look,
+and theme, so a slide matches what its author sees in Mermaid's editor and documentation. The app
+sets only `startOnLoad: false` and `securityLevel: 'strict'`. An author who wants the older dagre
+layout or classic colors sets them per diagram in front matter (`config: { layout: dagre, look:
+classic, theme: default }`).
+
+Mermaid 12 lays out flowchart, state, class, ER, requirement, and use case diagrams with ELK. ELK
+loads as a separate 464 kB (gzip) chunk the first time such a diagram renders, and the browser
+caches it after that.
+
+### Rejected approaches
+
+- `Forcing layout: dagre globally`: it avoids the ELK download but makes slides differ from the
+  same source rendered anywhere else.
+- `Staying on Mermaid 11`: it stops receiving fixes, and its KaTeX dependency carries an advisory
+  that Mermaid 12 resolves.
+
+### Revisit when
+
+- ELK makes common diagrams render noticeably slower than dagre, or Mermaid releases a new major
+  version.
+
 ## Ideas not built
 
-| Idea                                                          | Verdict | Why not now                                                                                                                                                       | Reopen when                                                                    |
-| ------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| Rename folders to numbered layout (`010-docs/`, `090-tests/`) | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value            | The repository adopts a multi-project layout                                   |
-| Prettier format check in validation                           | Defer   | The codebase predates `.prettierrc`; enforcing it reformats most files in one unreviewable change                                                                 | A refactor touches most files anyway                                           |
-| Speaker notes in PowerPoint export                            | Defer   | Markdown has no agreed notes syntax in this app                                                                                                                   | Users request notes and a syntax is chosen                                     |
-| Firefox and WebKit browser projects on every change           | Defer   | Release smoke tests cover them at lower CI cost                                                                                                                   | A browser-specific defect escapes the Chromium suite                           |
-| Upgrade Mermaid to the next major version                     | Defer   | The remaining KaTeX advisory through Mermaid is low severity and needs a separate prototype-pollution bug to matter; a major upgrade needs a full regression pass | A moderate or higher Mermaid advisory has no 11.x fix                          |
-| Clear the `image-size` advisory under PptxGenJS               | Accept  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                                       | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |
+| Idea                                                          | Verdict | Why not now                                                                                                                                            | Reopen when                                                                    |
+| ------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
+| Rename folders to numbered layout (`010-docs/`, `090-tests/`) | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value | The repository adopts a multi-project layout                                   |
+| Prettier format check in validation                           | Defer   | The codebase predates `.prettierrc`; enforcing it reformats most files in one unreviewable change                                                      | A refactor touches most files anyway                                           |
+| Speaker notes in PowerPoint export                            | Defer   | Markdown has no agreed notes syntax in this app                                                                                                        | Users request notes and a syntax is chosen                                     |
+| Firefox and WebKit browser projects on every change           | Defer   | Release smoke tests cover them at lower CI cost                                                                                                        | A browser-specific defect escapes the Chromium suite                           |
+| Clear the `image-size` advisory under PptxGenJS               | Accept  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                            | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |

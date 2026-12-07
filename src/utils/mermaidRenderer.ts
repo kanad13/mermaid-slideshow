@@ -16,7 +16,6 @@ const loadMermaid = (): Promise<Mermaid> => {
     .then(({ default: mermaid }) => {
       mermaid.initialize({
         startOnLoad: false,
-        theme: 'default',
         securityLevel: 'strict',
       });
       return mermaid;
