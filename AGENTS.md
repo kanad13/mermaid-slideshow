@@ -7,7 +7,7 @@ repository.
 
 Read these before changing code:
 
-1. [Work plan](docs/WORKPLAN.md) — current milestone and next task
+1. [Work plan](docs/WORKPLAN.md) — active milestone and next action
 2. [Contributing guide](docs/CONTRIBUTING.md) — architecture, code standards, and documentation rules
 3. [Testing strategy](docs/TESTING.md) — required evidence and commands
 
@@ -24,7 +24,7 @@ Before editing:
 
 1. Run `git status --short --branch` and inspect recent commits.
 2. Confirm the previous concern is committed and the tree is clean. If not, resolve or report it.
-3. Read the work plan's status and exact next task.
+3. Read the work plan's goal and next action.
 4. Run the fastest relevant baseline from the testing strategy.
 5. State one bounded concern, the expected files, and the evidence required for completion.
 6. Identify the owning document for any product, command, workflow, or operational fact that may
@@ -64,12 +64,12 @@ Treat approval as a boundary between concerns:
    are gone.
 3. Commit the accepted concern when authorized.
 4. Confirm the working tree is clean.
-5. Record one exact next task in `docs/WORKPLAN.md`.
+5. Remove finished items from `docs/WORKPLAN.md` and record one exact next action.
 6. Stop before changing the next concern unless the user explicitly asked to continue.
 
 ## End of a turn and next-session handoff
 
 - Leave the tree green and preferably committed.
 - State the branch, HEAD commit, checks run, and checks omitted.
-- Provide a continuation prompt that points to the authoritative documents and exact next task.
+- Provide a continuation prompt that points to the authoritative documents and exact next action.
 - At the next session, repeat the start-of-turn protocol; do not rely on chat history as project state.

@@ -1,23 +1,25 @@
 # Context and Decisions
 
-This log holds the enduring choices that shape Mermaid Slides and the ideas it does not build. Each
-record is a current rule. Git history holds earlier versions. Product decisions that steer the
-roadmap live in [WORKPLAN.md](WORKPLAN.md#product-decisions); this file explains the reasoning behind
-technical choices and records what would reopen them.
-
-Read the matching record before you propose a change in the same area.
+This file holds the constraints that shape Mermaid Slides, the enduring technical choices made within
+them, and the ideas it does not build. Every record is a current rule; Git history holds earlier
+versions. Read the matching record before you propose a change in the same area.
 
 ## Project context
 
 - **Runtime:** The app runs entirely in the browser. Web, offline, and Docker channels serve the same
-  static build; none has an application backend.
+  static files; none has an application backend.
+- **Data handling:** Markdown, diagrams, and exports are processed and saved on the user's device.
+  The project operates no server that receives user content, and the app stores nothing in browser
+  storage or cookies. The only requests that carry content-derived data are the browser's requests
+  for remote image URLs that the user's Markdown names.
 - **Input trust:** Markdown, Mermaid source, image URLs, and alt text are untrusted. They come from
   files that users download or receive from others.
-- **Audience:** People present diagrams from Markdown on a desktop browser and share the result as a
-  PDF or a PowerPoint deck.
+- **Audience:** People present diagrams from Markdown in a desktop browser and share the result as a
+  PDF or a PowerPoint deck. The viewer is desktop-first and makes no mobile claims.
+- **Releases:** Publishing happens only through a validated `v*` tag operation.
 
-**Revisit context when:** a channel gains a server-side component, or the app starts to store user
-content.
+**Revisit context when:** a channel gains a server-side component, the app starts to store user
+content, or a feature needs a third-party service.
 
 ---
 
@@ -27,7 +29,8 @@ content.
 
 PDF export mounts an off-screen print tree with one 13.333 × 7.5 inch page per slide, waits until
 every diagram renders or fails and every image loads, fails, or times out, and then opens the
-browser print dialog. Diagrams stay vector graphics with selectable text, and no dependency is added.
+browser print dialog. Diagrams stay vector graphics with selectable text, and the path needs no
+dependency.
 
 ### Rejected approaches
 
@@ -35,8 +38,8 @@ browser print dialog. Diagrams stay vector graphics with selectable text, and no
   render with SVG text labels because Mermaid places flowchart, class, and state labels in
   `<foreignObject>` HTML, which SVG-to-PDF translators do not lay out reliably.
 - `Rasterized PDF pages`: text becomes unselectable and file size grows with page count.
-- `Server-side conversion`: it sends user content off the device and contradicts the no-backend
-  product decision.
+- `Server-side conversion`: it sends user content off the device, which the data-handling
+  constraint forbids.
 
 ### Revisit when
 
@@ -85,14 +88,15 @@ or attributes. Mermaid-produced SVG is the only injected markup, and Mermaid run
 - A feature needs Mermaid click callbacks; that requires a design that never evaluates diagram text
   as code.
 
-## ADR-040 - Test real browsers against production builds
+## ADR-040 - Test real browsers against every shipped channel
 
 ### Selected approach
 
-Playwright drives Chromium against the built web output and the offline package served by its own
-Node launcher. Tests load the shared fixture deck through the file input, block every request that
-leaves the serving origin, and inspect exported PDF and PowerPoint files outside the browser.
-Retries stay at zero so an intermittent failure surfaces as a defect.
+Playwright drives Chromium against the built web output, the offline package served by its own Node
+launcher, and the Docker image. Tests load the shared fixture deck through the file input, block
+every request that leaves the serving origin, and inspect exported PDF and PowerPoint files outside
+the browser. Retries stay at zero so an intermittent failure surfaces as a defect. The Docker project
+runs in CI and on request, because not every machine runs a Docker daemon.
 
 ### Rejected approaches
 
@@ -100,6 +104,8 @@ Retries stay at zero so an intermittent failure surfaces as a defect.
   It stays the unit layer.
 - `Screenshot comparison as the primary check`: pixel baselines differ across machines; geometric
   and text assertions catch the same defects with less upkeep.
+- `Testing only the web build`: the offline launcher and the Docker image fail in ways the web build
+  cannot show, such as unreadable files for the container's non-root user.
 
 ### Revisit when
 
@@ -156,12 +162,32 @@ caches it after that.
 - ELK makes common diagrams render noticeably slower than dagre, or Mermaid releases a new major
   version.
 
+## ADR-070 - Serve offline launchers on loopback only
+
+### Selected approach
+
+The Node and Python launchers listen on `127.0.0.1` unless `--host` names another address, so only
+the user's own computer can open the deck. The Docker image runs the Python launcher as `nobody` with
+`--host 0.0.0.0`, because a container must listen on its own interface for port publishing, and the
+documented `docker run` publishes the port as `127.0.0.1:3000:3000`.
+
+### Rejected approaches
+
+- `Listening on all interfaces by default`: anyone on the same network can read the deck and every
+  file in the package folder.
+- `Running the container as root`: the launcher only reads static files and needs no privileges.
+
+### Revisit when
+
+- Users need to present to other machines from the launcher; add an explicit, documented sharing
+  mode rather than a wider default.
+
 ## Ideas not built
 
 | Idea                                                          | Verdict | Why not now                                                                                                                                            | Reopen when                                                                    |
 | ------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
 | Rename folders to numbered layout (`010-docs/`, `090-tests/`) | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value | The repository adopts a multi-project layout                                   |
-| Prettier format check in validation                           | Defer   | The codebase predates `.prettierrc`; enforcing it reformats most files in one unreviewable change                                                      | A refactor touches most files anyway                                           |
+| Prettier format check in validation                           | Defer   | Most files do not match `.prettierrc`; enforcing it reformats them in one unreviewable change                                                          | A refactor touches most files anyway                                           |
 | Speaker notes in PowerPoint export                            | Defer   | Markdown has no agreed notes syntax in this app                                                                                                        | Users request notes and a syntax is chosen                                     |
 | Firefox and WebKit browser projects on every change           | Defer   | Release smoke tests cover them at lower CI cost                                                                                                        | A browser-specific defect escapes the Chromium suite                           |
-| Clear the `image-size` advisory under PptxGenJS               | Accept  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                            | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |
+| Replace PptxGenJS to clear the `image-size` advisory          | Reject  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                            | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |

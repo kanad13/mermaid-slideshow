@@ -106,7 +106,7 @@ rules.
 - [Contributing and code standards](docs/CONTRIBUTING.md)
 - [Testing strategy](docs/TESTING.md)
 - [Build and deployment](docs/DEPLOYMENT.md)
-- [Development roadmap](docs/WORKPLAN.md)
+- [Work plan](docs/WORKPLAN.md)
 - [Context and decisions](docs/DECISIONS.md)
 - [Changelog](CHANGELOG.md)
 - [Agent operating guide](AGENTS.md)

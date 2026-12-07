@@ -11,7 +11,7 @@ npm ci
 npm run dev
 ```
 
-Before editing, read the active task in [WORKPLAN.md](WORKPLAN.md) and select the required evidence in
+Before editing, read the next action in [WORKPLAN.md](WORKPLAN.md) and select the required evidence in
 [TESTING.md](TESTING.md).
 
 ## Architecture
@@ -86,19 +86,19 @@ source files.
 
 Each topic has one owner. Other files link to the owner instead of restating it.
 
-| Topic | Owner |
-| --- | --- |
-| Product, features, quick start, public privacy summary, support | `README.md` |
-| AI-agent start, approval, closure, and handoff protocol | `AGENTS.md` |
-| Roadmap status, product decisions, acceptance criteria, next task | `docs/WORKPLAN.md` |
-| Technical decisions, rejected approaches, and ideas not built | `docs/DECISIONS.md` |
-| User-visible changes per release | `CHANGELOG.md` |
-| Setup, architecture, code, comments, dependencies, documentation governance | `docs/CONTRIBUTING.md` |
-| Test tools, change-to-test mapping, commands, fixtures, and gates | `docs/TESTING.md` |
-| Build channels, current workflow, release operation, and post-release checks | `docs/DEPLOYMENT.md` |
-| Extracted offline-package usage and safety | `public/offline-template/README.md` |
-| Optional prior code snippets | `docs/IMPLEMENTATION_REFERENCE.md` |
-| Bug and feature intake fields | `.github/ISSUE_TEMPLATE/*.md` |
+| Topic                                                                        | Owner                               |
+| ---------------------------------------------------------------------------- | ----------------------------------- |
+| Product, features, quick start, public privacy summary, support              | `README.md`                         |
+| AI-agent start, approval, closure, and handoff protocol                      | `AGENTS.md`                         |
+| Active milestone, acceptance checks, next action, and backlog                | `docs/WORKPLAN.md`                  |
+| Project constraints, decisions, rejected approaches, and ideas not built     | `docs/DECISIONS.md`                 |
+| User-visible changes per release                                             | `CHANGELOG.md`                      |
+| Setup, architecture, code, comments, dependencies, documentation governance  | `docs/CONTRIBUTING.md`              |
+| Test tools, change-to-test mapping, commands, fixtures, and gates            | `docs/TESTING.md`                   |
+| Build channels, current workflow, release operation, and post-release checks | `docs/DEPLOYMENT.md`                |
+| Extracted offline-package usage and safety                                   | `public/offline-template/README.md` |
+| Optional prior code snippets                                                 | `docs/IMPLEMENTATION_REFERENCE.md`  |
+| Bug and feature intake fields                                                | `.github/ISSUE_TEMPLATE/*.md`       |
 
 Documentation rules:
 
