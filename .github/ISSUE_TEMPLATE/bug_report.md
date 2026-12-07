@@ -35,10 +35,12 @@ Actual:
 - Browser and version:
 - Operating system:
 - Viewport size, when layout is involved:
+- Export format (PDF or PowerPoint) and the app that opened it, when an export is involved:
 
 ## Evidence
 
-Attach relevant screenshots, console errors, generated PDFs, or logs. Remove private content first.
+Attach relevant screenshots, console errors, exported PDF or PowerPoint files, or logs. Remove
+private content first.
 
 ## Regression
 

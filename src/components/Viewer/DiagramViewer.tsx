@@ -1,3 +1,7 @@
+/**
+ * Shows the current slide at full size. The slide is keyed by its ID, so moving to another slide
+ * mounts a fresh SlideContent and never shows the previous diagram while the next one renders.
+ */
 import { SlideContent } from '../Slide/SlideContent';
 import type { DiagramViewerProps } from '../../types/components';
 

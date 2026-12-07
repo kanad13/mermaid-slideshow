@@ -1,3 +1,7 @@
+/**
+ * Viewer state with Mermaid mocked: navigation, error cards, grid selection, export-menu Escape, and
+ * print readiness. Real rendering and print output live in tests/browser/.
+ */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   act,

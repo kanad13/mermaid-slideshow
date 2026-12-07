@@ -1,3 +1,8 @@
+/**
+ * Owns the start screen: Markdown input from a file, the sample, or the text area, and the slides
+ * derived from it. Slides are derived during render with useMemo, so text and slides never disagree
+ * and no effect can loop on its own output.
+ */
 import React, { useMemo, useState } from 'react';
 import { FileUpload } from '../FileUpload/FileUpload';
 import { sampleMarkdown } from '../../utils/sampleData';

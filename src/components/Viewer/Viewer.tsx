@@ -1,3 +1,7 @@
+/**
+ * Presentation mode: owns the current slide, grid mode, and viewer settings, and wires keyboard and
+ * header navigation to them. The Escape key leaves the viewer unless an open menu consumes it first.
+ */
 import React, { useState } from 'react';
 import { ViewerHeader } from './ViewerHeader';
 import { DiagramViewer } from './DiagramViewer';

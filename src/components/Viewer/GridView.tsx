@@ -1,3 +1,7 @@
+/**
+ * Shows every slide as a thumbnail card. Cards are buttons, so a keyboard user can open any slide,
+ * and aria-current marks the slide the viewer returns to.
+ */
 import { SlideContent } from '../Slide/SlideContent';
 import { getDiagramType } from '../../utils/mermaidParser';
 import type { GridViewProps } from '../../types/components';

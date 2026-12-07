@@ -1,3 +1,7 @@
+/**
+ * Reads a dropped or selected file as text after checking its extension. Failures reach the caller
+ * as messages, because only the caller knows where to show them.
+ */
 import { useState } from 'react';
 import { isValidFile, readFileAsText } from '../utils/fileHandler';
 

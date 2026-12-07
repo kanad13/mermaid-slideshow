@@ -1,3 +1,7 @@
+/**
+ * Introduces the app and links to its other distribution channels (web, offline, Docker, VS Code
+ * extensions), so a visitor can pick the one that fits before loading content.
+ */
 export const EditorHeader = () => {
   const vscodeTools = [
     {

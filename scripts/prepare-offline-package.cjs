@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 /**
- * Prepare offline package by copying server scripts and examples
+ * Completes `offline-package/` after the Vite offline build: copies the launchers, the package README,
+ * and the bundled examples, marks the Node launcher as CommonJS, and normalizes file modes. The result
+ * is what the release zip and the Docker image ship.
  */
 
 const fs = require('fs');

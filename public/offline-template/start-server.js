@@ -1,4 +1,9 @@
 #!/usr/bin/env node
+/**
+ * Serves the Mermaid Slides offline package from this folder with Node's standard library, for users
+ * who have Node.js but not Python. It listens on 127.0.0.1 unless --host says otherwise, and serves a
+ * request only when its decoded path resolves to a file inside this folder.
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');

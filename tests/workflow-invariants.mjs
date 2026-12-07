@@ -1,3 +1,7 @@
+/**
+ * Guards the CI workflow: publishing only from validated v* tags, read-only default permissions, and
+ * validation (including the Docker gate) on the Node version in .nvmrc.
+ */
 import assert from 'node:assert/strict';
 import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';

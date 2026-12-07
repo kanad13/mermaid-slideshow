@@ -1,3 +1,7 @@
+/**
+ * Editor state: slides derive once from the text, the no-slides state disables Start, and a rejected
+ * file shows an alert.
+ */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { Editor } from '../Editor';

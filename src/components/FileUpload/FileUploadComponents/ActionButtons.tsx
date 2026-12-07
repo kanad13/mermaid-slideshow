@@ -1,3 +1,7 @@
+/**
+ * Holds the start-screen actions. Start Slideshow stays disabled until the text yields at least one
+ * slide, because an empty viewer has nothing to navigate.
+ */
 import type { FileUploadActionButtonsProps } from '../../../types/components';
 
 export const ActionButtons = ({

@@ -1,3 +1,7 @@
+/**
+ * Groups the viewer controls (back, navigation, progress, export, grid, settings) and hides them on
+ * idle when auto-hide is on, so slides get the full height during a talk.
+ */
 import { BackButton } from './HeaderControls/BackButton';
 import { HeaderNavigation } from './HeaderControls/HeaderNavigation';
 import { SettingsPanel } from '../Settings/SettingsPanel';

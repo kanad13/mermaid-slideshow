@@ -1,3 +1,6 @@
+/**
+ * Returns from the viewer to the editor with the loaded text intact.
+ */
 import { FileText } from 'lucide-react';
 import type { BackButtonProps } from '../../../types/components';
 

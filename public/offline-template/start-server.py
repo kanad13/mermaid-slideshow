@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
-"""
-Simple HTTP server for Mermaid Slides offline package.
-Works with Python 3.x
+"""Serve the Mermaid Slides offline package from this folder with Python's standard library.
+
+The launcher exists so users can open the app without Node.js or an internet connection. It listens
+on 127.0.0.1 unless --host says otherwise, fixes the MIME types that browsers require for module
+scripts, and relies on SimpleHTTPRequestHandler to keep request paths inside this folder.
 """
 
 import http.server

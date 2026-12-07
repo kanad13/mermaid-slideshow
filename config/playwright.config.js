@@ -1,3 +1,7 @@
+/**
+ * Runs the browser suite against what each channel ships: the web build, the offline package with its
+ * Node launcher, and, on request, the Docker image.
+ */
 import { defineConfig, devices } from '@playwright/test';
 import { fileURLToPath } from 'node:url';
 

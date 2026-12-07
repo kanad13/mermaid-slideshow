@@ -1,7 +1,9 @@
 #!/usr/bin/env node
-
-// Cross-Platform Compatibility Validation Script
-// Tests the offline package across different environments
+/**
+ * Checks the generated offline package: required files exist, both launchers compile, the HTML uses
+ * relative asset paths, and the package README documents how to start it. It inspects the artifact
+ * users download, so it runs after `npm run build:offline`.
+ */
 
 const fs = require('fs');
 const path = require('path');

@@ -1,3 +1,7 @@
+/**
+ * Viewer behavior on the production builds with real Mermaid: rendering and error isolation,
+ * navigation, fit, image states, hostile Markdown, network isolation, and link sanitization.
+ */
 import {
   FIXTURE_DECK,
   FIXTURE_SLIDE_COUNT,

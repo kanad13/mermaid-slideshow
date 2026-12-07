@@ -1,3 +1,7 @@
+/**
+ * Connects the drop zone and file picker to the editor. Errors go to the caller's onFileError
+ * handler, so the editor shows them instead of the console swallowing them.
+ */
 import React from 'react';
 import { useFileHandler } from '../../hooks/useFileHandler';
 import { DropZone } from './FileUploadComponents/DropZone';

@@ -1,3 +1,6 @@
+/**
+ * Pins the coverage scope and thresholds, so coverage cannot drop without a reviewed change here.
+ */
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 

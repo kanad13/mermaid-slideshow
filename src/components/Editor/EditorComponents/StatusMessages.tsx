@@ -1,3 +1,7 @@
+/**
+ * Shows file-loading errors as an ARIA alert, so screen readers announce a rejected file at once
+ * instead of leaving the editor silently unchanged.
+ */
 import type { StatusMessagesProps } from '../../../types/components';
 
 export const StatusMessages = ({ error }: StatusMessagesProps) => {

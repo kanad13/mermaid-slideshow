@@ -1,3 +1,7 @@
+/**
+ * Toggles viewer preferences (auto-hide header, slide titles), whose values live only in the Viewer's
+ * React state. The app persists no settings, by the data-handling constraint in docs/DECISIONS.md.
+ */
 import { useState } from 'react';
 import { Settings, X, Eye, EyeOff, Info, Type } from 'lucide-react';
 

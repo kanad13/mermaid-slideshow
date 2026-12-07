@@ -1,3 +1,7 @@
+/**
+ * Prop contracts shared between components. Props stay as narrow as current callers need, so an
+ * unused prop shows up in review and in Knip.
+ */
 import type { ChangeEvent, DragEvent, ReactNode } from 'react';
 import type { Diagram } from './diagram';
 

@@ -1,3 +1,7 @@
+/**
+ * Pins the npm command contract that docs/TESTING.md documents, so a renamed or dropped gate fails here
+ * instead of silently leaving validate:all.
+ */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';

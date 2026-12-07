@@ -1,4 +1,8 @@
 /// <reference types="vitest" />
+/**
+ * Builds the web app (root-relative assets) and, with `--mode offline`, the offline package
+ * (relative assets, so it works from any folder). Also configures Vitest and its coverage thresholds.
+ */
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import { fileURLToPath, URL } from 'node:url'

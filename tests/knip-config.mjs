@@ -1,3 +1,6 @@
+/**
+ * Pins the Knip configuration, so nobody widens an ignore list to silence unused-code findings.
+ */
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
