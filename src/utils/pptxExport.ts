@@ -89,6 +89,13 @@ const svgToRaster = async (svgMarkup: string): Promise<Raster> => {
   svg.setAttribute('width', String(width));
   svg.setAttribute('height', String(height));
   svg.style.removeProperty('max-width');
+  // Mermaid's SVG-text labels paint their background at half opacity, so the edge line would show
+  // through the label text. On screen the HTML label background is opaque; match it.
+  for (const background of svg.querySelectorAll<SVGRectElement>(
+    '.edgeLabel rect'
+  )) {
+    background.style.opacity = '1';
+  }
   const url = URL.createObjectURL(
     new Blob([new XMLSerializer().serializeToString(svg)], {
       type: 'image/svg+xml',

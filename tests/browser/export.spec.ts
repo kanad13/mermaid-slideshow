@@ -217,11 +217,41 @@ test.describe('PowerPoint export', () => {
       /Target="\.\.\/media\/([^"]+\.png)"/
     )?.[1];
     expect(flowchartImage).toBeTruthy();
-    const pngSize = execFileSync('unzip', [
+    const flowchartPng = execFileSync('unzip', [
       '-p',
       pptxPath,
       `ppt/media/${flowchartImage}`,
-    ]).length;
-    expect(pngSize).toBeGreaterThan(5_000);
+    ]);
+    expect(flowchartPng.length).toBeGreaterThan(5_000);
+
+    // Edge labels hide the edge line behind them, as on screen. Mermaid's default theme paints the
+    // label background rgb(204, 204, 204); its SVG-text mode draws it at half opacity, which turns
+    // it into rgb(230, 230, 230) over white and lets the line show through the label text.
+    const labelBackgroundPixels = await page.evaluate(async (base64) => {
+      const image = new Image();
+      image.src = `data:image/png;base64,${base64}`;
+      await image.decode();
+      const canvas = document.createElement('canvas');
+      canvas.width = image.naturalWidth;
+      canvas.height = image.naturalHeight;
+      const context = canvas.getContext('2d');
+      if (!context) {
+        throw new Error('No 2D canvas context');
+      }
+      context.drawImage(image, 0, 0);
+      const { data } = context.getImageData(0, 0, canvas.width, canvas.height);
+      let count = 0;
+      for (let index = 0; index < data.length; index += 4) {
+        if (
+          Math.abs(data[index] - 204) <= 2 &&
+          Math.abs(data[index + 1] - 204) <= 2 &&
+          Math.abs(data[index + 2] - 204) <= 2
+        ) {
+          count += 1;
+        }
+      }
+      return count;
+    }, flowchartPng.toString('base64'));
+    expect(labelBackgroundPixels).toBeGreaterThan(1_000);
   });
 });
