@@ -49,7 +49,7 @@ export const PrintDeck = ({
 
   return createPortal(
     <div className="print-deck" data-print-ready={isReady} aria-hidden="true">
-      {diagrams.map((diagram) => (
+      {diagrams.map((diagram, index) => (
         <section className="print-slide" key={diagram.id}>
           {showTitles && diagram.title && (
             <h1 className="print-title">{diagram.title}</h1>
@@ -61,6 +61,11 @@ export const PrintDeck = ({
               onSettled={() => settle(diagram.id)}
             />
           </div>
+          {/* The deck numbers its own pages: browsers draw page numbers only together with the title,
+              date, and URL, and only when the print dialog adds page margins. */}
+          <p className="print-page-number">
+            {index + 1} / {diagrams.length}
+          </p>
         </section>
       ))}
     </div>,

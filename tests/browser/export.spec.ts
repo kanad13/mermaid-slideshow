@@ -120,6 +120,10 @@ test.describe('PDF export', () => {
     const compact = (text: string) => text.replace(/\s+/g, '');
     FIXTURE_TITLES.forEach((title, index) => {
       expect(compact(pages[index]), `page ${index + 1}`).toContain(compact(title));
+      // The deck numbers its own pages, so numbering survives with the browser's headers turned off.
+      expect(compact(pages[index]), `page ${index + 1} number`).toContain(
+        `${index + 1}/${FIXTURE_SLIDE_COUNT}`
+      );
     });
     const textOf = (title: string) => pages[FIXTURE_TITLES.indexOf(title)];
     expect(textOf('Flowchart diagram')).toContain('Continue?');

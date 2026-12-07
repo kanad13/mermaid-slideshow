@@ -88,8 +88,10 @@ Open **Export** in the viewer header.
 | PDF        | One 16:9 landscape page per slide; diagrams stay vector graphics, and in Chrome and Edge their text stays selectable | The browser print dialog opens; choose **Save as PDF** |
 | PowerPoint | A `.pptx` file with an editable title and one picture per slide                                                      | The file is built in the page and downloaded           |
 
-Use Chrome, Edge, or Firefox for 16:9 PDF pages. Safari ignores the page size and prints each slide
-at the top of the paper chosen in its print dialog.
+Each PDF page shows its own page number. To leave out the browser's page title, date, and address,
+clear **Headers and footers** under **More settings** in the print dialog, and keep **Margins** at
+**Default**. Use Chrome, Edge, or Firefox for 16:9 PDF pages. Safari ignores the page size and prints
+each slide at the top of the paper chosen in its print dialog.
 
 Both exports follow the **Show Titles** setting. A diagram or image that fails to render becomes a
 slide with an error note, so the rest of the deck still exports. A PowerPoint export embeds a remote
