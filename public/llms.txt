@@ -1,0 +1,23 @@
+# Mermaid Slides
+
+> Mermaid Slides is a free, open-source web app that turns the Mermaid diagrams and images in a
+> Markdown file into a slide deck. It runs in the browser, presents the deck with keyboard
+> navigation, and exports it as PDF or PowerPoint. Markdown is never uploaded.
+
+- Each fenced `mermaid` block becomes a diagram slide, and each Markdown image becomes an image slide.
+- The nearest heading above a diagram or image becomes its slide title.
+- PDF export prints one 16:9 page per slide through the browser's print dialog.
+- PowerPoint export downloads a `.pptx` file with editable titles and one picture per slide.
+- The app has no account, analytics, or tracking, and stores nothing in browser storage.
+- It is also available as an offline package (Python or Node.js launcher) and a Docker image.
+
+## Use it
+
+- [Web app](https://mermaid-slides.com/)
+- [Offline package releases](https://github.com/kanad13/mermaid-slideshow/releases/latest)
+- [Docker image on Docker Hub](https://hub.docker.com/r/kunalpathak13/mermaid-slides)
+
+## Docs
+
+- [README: features, Markdown format, export, privacy](https://github.com/kanad13/mermaid-slideshow#readme)
+- [Source code (MIT license)](https://github.com/kanad13/mermaid-slideshow)

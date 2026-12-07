@@ -1,38 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>
+      Mermaid Slides: present Mermaid diagrams from Markdown, export PDF and
+      PowerPoint
+    </title>
+    <meta
+      name="description"
+      content="Free, open-source tool that turns the Mermaid diagrams and images in a Markdown file into a slide deck in your browser. Present it, or export it as PDF or PowerPoint. Nothing is uploaded."
+    />
+    <link rel="canonical" href="https://mermaid-slides.com/" />
 
-<head>
-	<meta charset="UTF-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<title>Mermaid Slides - Transform Markdown Diagrams into Presentations</title>
-	<meta name="description"
-		content="Transform markdown mermaid diagrams into beautiful presentation slides. Available as web app, offline package, and Docker container with 3-channel distribution strategy.">
+    <!-- Link previews (Open Graph and X) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Mermaid Slides" />
+    <meta property="og:url" content="https://mermaid-slides.com/" />
+    <meta
+      property="og:title"
+      content="Mermaid Slides: Markdown diagrams to slides, PDF, and PowerPoint"
+    />
+    <meta
+      property="og:description"
+      content="Load a Markdown file with Mermaid diagrams, present the slides in your browser, and export PDF or PowerPoint. Free, open source, and nothing is uploaded."
+    />
+    <meta
+      property="og:image"
+      content="https://mermaid-slides.com/og-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta
+      property="og:image:alt"
+      content="A Mermaid flowchart shown as a slide in Mermaid Slides"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Mermaid Slides: Markdown diagrams to slides, PDF, and PowerPoint"
+    />
+    <meta
+      name="twitter:description"
+      content="Present the Mermaid diagrams in a Markdown file as slides, and export PDF or PowerPoint. Runs in your browser; nothing is uploaded."
+    />
+    <meta
+      name="twitter:image"
+      content="https://mermaid-slides.com/og-image.png"
+    />
 
-	<!-- Open Graph / Facebook -->
-	<meta property="og:type" content="website">
-	<meta property="og:url" content="https://mermaid-slides.com/">
-	<meta property="og:title" content="🧜‍♀️ Mermaid Slides">
-	<meta property="og:description"
-		content="Transform markdown mermaid diagrams into beautiful presentation slides. Available as web app, offline package, and Docker container.">
-	<meta property="og:image" content="https://mermaid-slides.com/docs/assets/mermai-slides-demo.gif">
+    <!-- Structured data lets search engines and AI assistants state what the tool does and costs. -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Mermaid Slides",
+        "url": "https://mermaid-slides.com/",
+        "description": "Turns the Mermaid diagrams and images in a Markdown file into a slide deck in the browser, and exports it as PDF or PowerPoint without uploading anything.",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "Presentation software",
+        "operatingSystem": "Any desktop browser; offline package for Windows, macOS, and Linux; Docker",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+        "license": "https://opensource.org/licenses/MIT",
+        "codeRepository": "https://github.com/kanad13/mermaid-slideshow",
+        "downloadUrl": "https://github.com/kanad13/mermaid-slideshow/releases/latest",
+        "featureList": [
+          "One slide per Mermaid diagram and per Markdown image",
+          "Keyboard navigation and a grid overview",
+          "PDF export with one 16:9 page per slide",
+          "PowerPoint (.pptx) export with editable titles",
+          "Processing in the browser with no upload, account, or tracking",
+          "Offline package and Docker image"
+        ],
+        "author": {
+          "@type": "Person",
+          "name": "Kunal Pathak",
+          "url": "https://www.kunal-pathak.com"
+        }
+      }
+    </script>
 
-	<!-- Twitter -->
-	<meta property="twitter:card" content="summary_large_image">
-	<meta property="twitter:url" content="https://mermaid-slides.com/">
-	<meta property="twitter:title" content="🧜‍♀️ Mermaid Slides">
-	<meta property="twitter:description"
-		content="Transform markdown mermaid diagrams into beautiful presentation slides. Available as web app, offline package, and Docker container.">
-	<meta property="twitter:image" content="https://mermaid-slides.com/docs/assets/mermai-slides-demo.gif">
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧜‍♀️</text></svg>"
+      type="image/svg+xml"
+    />
+  </head>
 
-	<!-- Favicon -->
-	<link rel="icon"
-		href="data:image/svg+xml;charset=utf-8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧜‍♀️</text></svg>"
-		type="image/svg+xml">
-</head>
-
-<body>
-	<div id="root"></div>
-	<script type="module" src="/src/main.tsx"></script>
-</body>
-
+  <body>
+    <!-- React replaces this summary on start. Crawlers that do not run JavaScript read it instead. -->
+    <div id="root">
+      <main class="mx-auto max-w-3xl p-8 text-gray-800">
+        <h1 class="text-3xl font-bold">Mermaid Slides</h1>
+        <p class="mt-4">
+          Turn the Mermaid diagrams and images in a Markdown file into a slide
+          deck, present it in your browser, and export it as PDF or PowerPoint.
+          Nothing is uploaded.
+        </p>
+        <ul class="mt-4 list-disc pl-6">
+          <li>
+            One slide per Mermaid diagram and per Markdown image, titled by the
+            heading above it.
+          </li>
+          <li>Keyboard navigation, a grid overview, and slide titles.</li>
+          <li>
+            PDF export with one 16:9 page per slide, and PowerPoint export with
+            editable titles.
+          </li>
+          <li>
+            No account, analytics, or tracking; your Markdown stays in your
+            browser.
+          </li>
+          <li>Also available as an offline package and a Docker image.</li>
+        </ul>
+        <noscript>
+          <p class="mt-4 font-semibold">
+            Mermaid Slides needs JavaScript to render diagrams.
+          </p>
+        </noscript>
+      </main>
+    </div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

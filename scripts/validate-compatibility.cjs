@@ -124,9 +124,10 @@ try {
         logError('HTML file missing asset references');
     }
     
-    // Check for relative paths (offline compatibility)
-    // Exclude SVG namespace declarations and data URLs
-    const problematicUrls = htmlContent.match(/(?:href|src)=["']https?:\/\//g);
+    // An offline page must load every resource from its own folder. The canonical link only names the
+    // public web address for search engines and is never fetched, so it is excluded.
+    const loadedContent = htmlContent.replace(/<link[^>]*rel=["']canonical["'][^>]*>/g, '');
+    const problematicUrls = loadedContent.match(/(?:href|src)=["']https?:\/\//g);
     if (problematicUrls && problematicUrls.length > 0) {
         logError(`HTML file contains ${problematicUrls.length} absolute URLs (bad for offline)`);
     } else {

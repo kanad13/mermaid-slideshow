@@ -6,6 +6,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Added
 
+- The landing page describes the tool to search engines and AI assistants through structured data,
+  a static summary, `robots.txt`, `sitemap.xml`, and `llms.txt`.
 - The Docker image is also published to GitHub Packages as `ghcr.io/kanad13/mermaid-slideshow`.
 - Export the deck as a PDF through the browser print dialog, with one 16:9 page per slide.
 - Export the deck as a PowerPoint (`.pptx`) file with editable titles and one picture per slide.
@@ -15,6 +17,7 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Fixed
 
+- Link previews show a picture of the app; the previous preview image returned 404.
 - The offline package and Docker image make every file readable, even when the working copy holds
   owner-only files.
 - Headings in files saved with Windows line endings now become slide titles.
