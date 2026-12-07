@@ -20,19 +20,20 @@ fixture deck and export it as PDF and PowerPoint.
 - A generated `.pptx` opens in PowerPoint, Keynote, and Google Slides, and the result is recorded in
   [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Update development dependencies within their supported major versions. Run
-`npm audit`, apply in-range fixes that meet the release-age rule in
-[CONTRIBUTING.md](CONTRIBUTING.md#dependencies-and-automation), confirm `npm audit --omit=dev` is
-unchanged, and run `npm run validate:all`.
+**Next action:** Split validation into fast, full, and release gates in `package.json` and CI. Make
+each gate reject a representative defect, and update the command contract in
+[TESTING.md](TESTING.md#command-contract).
 
 **Blockers:** The PowerPoint, Keynote, and Google Slides check needs a person with those apps.
 Publishing needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Update development dependencies (the next action).
-2. Split validation into fast, full, and release gates in `package.json` and CI, each rejecting a
-   representative defect.
+1. Split validation into fast, full, and release gates in `package.json` and CI, each rejecting a
+   representative defect (the next action).
+2. On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version, which
+   clears a critical Windows advisory in development tooling; 7.1.2 is younger than the 14-day
+   release-age rule allows today.
 3. Add a Content Security Policy to the web build, the offline package, and the Docker image.
 4. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with React
    dialogs, and update their text: name the controller and a private contact address, state that
@@ -60,6 +61,9 @@ Publishing needs the maintainer's authorization.
 
 ## Backlog
 
+- Upgrade Vitest and `@vitest/coverage-v8` from 3 to the current major version. Critical and moderate
+  advisories in `vitest`, `tinypool`, `glob`, and `minimatch` affect only the test tooling and have no
+  fix within Vitest 3.
 - Parse balanced parentheses in Markdown image destinations.
 - Complete an accessibility audit beyond the controls that planned work changes.
 - Show the loaded file name and use it as the export file name.
