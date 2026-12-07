@@ -1,8 +1,7 @@
-import React, { useState, useEffect } from 'react';
+import React, { useMemo, useState } from 'react';
 import { FileUpload } from '../FileUpload/FileUpload';
 import { sampleMarkdown } from '../../utils/sampleData';
-import { useDiagramParser } from '../../hooks/useDiagramParser';
-import { useFileHandler } from '../../hooks/useFileHandler';
+import { parseMermaidDiagrams } from '../../utils/mermaidParser';
 import { EditorHeader } from './EditorComponents/EditorHeader';
 import { MarkdownTextarea } from './EditorComponents/MarkdownTextarea';
 import { StatusMessages } from './EditorComponents/StatusMessages';
@@ -13,38 +12,31 @@ interface EditorProps {
   onViewDiagrams: (_diagrams: Diagram[]) => void;
 }
 
-export const Editor: React.FC<EditorProps> = ({ 
-  onViewDiagrams
-}) => {
+const NO_SLIDES_MESSAGE =
+  'No mermaid diagrams or images found in the markdown text.';
+
+export const Editor: React.FC<EditorProps> = ({ onViewDiagrams }) => {
   const [markdownText, setMarkdownText] = useState<string>('');
-  const { setFileName } = useFileHandler();
-  const { diagrams, error, processDiagrams } = useDiagramParser();
+  const [fileError, setFileError] = useState<string>('');
+  const hasMarkdown = markdownText.trim().length > 0;
+  // Parsing is pure and fast, so it is derived during render rather than synchronized by an effect.
+  const diagrams = useMemo(
+    () => (hasMarkdown ? parseMermaidDiagrams(markdownText) : []),
+    [hasMarkdown, markdownText]
+  );
+  const error =
+    fileError || (hasMarkdown && diagrams.length === 0 ? NO_SLIDES_MESSAGE : '');
 
-  const handleFileLoad = (content: string, name: string): void => {
-    setMarkdownText(content);
-    setFileName(name);
-  };
-
-  const loadSample = (): void => {
-    setMarkdownText(sampleMarkdown);
-    setFileName('Sample Document');
+  const replaceText = (text: string): void => {
+    setMarkdownText(text);
+    setFileError('');
   };
 
   const handleViewDiagrams = (): void => {
-    onViewDiagrams(diagrams);
-  };
-
-  const handleClear = (): void => {
-    setMarkdownText('');
-    setFileName('');
-  };
-
-  // Auto-process diagrams when markdown content changes
-  useEffect(() => {
-    if (markdownText.trim()) {
-      processDiagrams(markdownText);
+    if (diagrams.length > 0) {
+      onViewDiagrams(diagrams);
     }
-  }, [markdownText, processDiagrams]);
+  };
 
   return (
     <div className="min-h-screen p-6 bg-gray-50">
@@ -54,16 +46,18 @@ export const Editor: React.FC<EditorProps> = ({
 
           <div className="space-y-4">
             <FileUpload
-              onFileLoad={handleFileLoad}
-              onLoadSample={loadSample}
+              onFileLoad={replaceText}
+              onFileError={setFileError}
+              onLoadSample={() => replaceText(sampleMarkdown)}
               onViewDiagrams={handleViewDiagrams}
-              onClear={handleClear}
-              hasMarkdown={markdownText.trim().length > 0}
+              onClear={() => replaceText('')}
+              hasMarkdown={hasMarkdown}
+              hasSlides={diagrams.length > 0}
             />
 
             <MarkdownTextarea 
               markdownText={markdownText}
-              onTextChange={setMarkdownText}
+              onTextChange={replaceText}
             />
 
           </div>

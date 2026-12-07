@@ -5,7 +5,7 @@ export const StatusMessages = ({ error }: StatusMessagesProps) => {
     <>
       {/* Error Display */}
       {error && (
-        <div className="mt-4 p-4 border rounded-lg bg-red-50 border-red-200 text-red-700">
+        <div role="alert" className="mt-4 p-4 border rounded-lg bg-red-50 border-red-200 text-red-700">
           <p className="text-sm">{error}</p>
         </div>
       )}

@@ -12,17 +12,18 @@
 		"typecheck": "tsc --project config/tsconfig.json --noEmit",
 		"lint": "eslint . --config config/eslint.config.js --report-unused-disable-directives --max-warnings 0",
 		"test": "vitest --config config/vite.config.js",
-		"test:ui": "vitest --ui --config config/vite.config.js",
 		"test:unit": "vitest run --config config/vite.config.js",
+		"test:browser": "playwright test --config config/playwright.config.js",
 		"test:coverage": "node --test tests/coverage-config.mjs && vitest run --config config/vite.config.js --coverage",
 		"test:commands": "node --test tests/package-scripts.mjs",
 		"test:fixtures": "node --test tests/fixture-deck.mjs",
+		"test:server": "node --test tests/offline-server.mjs",
 		"test:dead-code": "node --test tests/knip-config.mjs && knip --config config/knip.json",
 		"test:docs": "node --test tests/documentation-integrity.mjs && node scripts/validate-documentation.cjs",
 		"test:workflow-invariants": "node --test tests/workflow-invariants.mjs",
 		"test:workflows": "npm run test:workflow-invariants && actionlint",
 		"validate:compatibility": "node scripts/validate-compatibility.cjs",
-		"validate:all": "npm run typecheck && npm run lint && npm run test:unit && npm run test:coverage && npm run test:commands && npm run test:fixtures && npm run test:docs && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run validate:compatibility"
+		"validate:all": "npm run typecheck && npm run lint && npm run test:unit && npm run test:coverage && npm run test:commands && npm run test:fixtures && npm run test:server && npm run test:docs && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run validate:compatibility && npm run test:browser"
 	},
 	"keywords": [
 		"mermaid",
@@ -46,14 +47,17 @@
 	"homepage": "https://mermaid-slides.com/",
 	"dependencies": {
 		"lucide-react": "^0.525.0",
-		"mermaid": "^11.7.0",
+		"mermaid": "^11.17.2",
+		"pptxgenjs": "^4.0.1",
 		"react": "^19.1.0",
 		"react-dom": "^19.1.0"
 	},
 	"devDependencies": {
 		"@eslint/js": "^9.30.0",
+		"@playwright/test": "^1.65.1",
 		"@testing-library/jest-dom": "^6.6.3",
 		"@testing-library/react": "^16.3.0",
+		"@types/node": "^22.20.7",
 		"@types/react": "^19.1.8",
 		"@types/react-dom": "^19.1.6",
 		"@vitejs/plugin-react-swc": "^3.10.2",
@@ -73,7 +77,7 @@
 		"vitest": "^3.2.4"
 	},
 	"engines": {
-		"node": "^20.19.0 || >=22.12.0"
+		"node": ">=22.12.0"
 	},
 	"browserslist": [
 		"> 1%",

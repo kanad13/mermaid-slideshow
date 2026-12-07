@@ -25,7 +25,8 @@ test('Knip analyzes every real runtime, tool, validation, and test entry point',
             'scripts/**/*.{cjs,js}',
             'tests/**/*.mjs',
         ],
-        ignoreBinaries: ['actionlint'],
+        // External tools installed outside npm: actionlint for workflows, Poppler for PDF tests.
+        ignoreBinaries: ['actionlint', 'pdftoppm'],
         treatConfigHintsAsErrors: true,
     });
 });

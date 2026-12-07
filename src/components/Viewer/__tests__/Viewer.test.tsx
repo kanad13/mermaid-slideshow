@@ -1,0 +1,132 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from '@testing-library/react';
+import mermaid from 'mermaid';
+import { Viewer } from '../Viewer';
+import type { Diagram } from '../../../types/diagram';
+
+const diagrams: Diagram[] = [
+  {
+    id: 'slide-0',
+    code: 'graph TD\n  A --> B',
+    type: 'flowchart',
+    title: 'First',
+  },
+  {
+    id: 'slide-1',
+    code: 'graph TD\n  broken',
+    type: 'flowchart',
+    title: 'Second',
+  },
+  {
+    id: 'slide-2',
+    code: '',
+    type: 'image',
+    src: '/missing.png',
+    alt: 'Missing',
+    title: 'Third',
+  },
+];
+
+const renderViewer = (onBackToEditor = vi.fn()) =>
+  render(<Viewer diagrams={diagrams} onBackToEditor={onBackToEditor} />);
+
+describe('Viewer', () => {
+  beforeEach(() => {
+    vi.mocked(mermaid.render).mockImplementation(async (id, code) => {
+      if (code.includes('broken')) {
+        throw new Error('Parse error on line 2');
+      }
+      return {
+        svg: `<svg id="${id}"><text>ok</text></svg>`,
+        diagramType: 'flowchart',
+      };
+    });
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  it('renders the current slide and moves with the header controls and keys', async () => {
+    renderViewer();
+
+    expect(screen.getByRole('heading', { name: 'First' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.querySelector('.slide-svg svg')).not.toBeNull()
+    );
+
+    fireEvent.click(screen.getByTitle(/Next diagram/));
+    expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument();
+    expect(
+      await screen.findByText('Parse error on line 2')
+    ).toBeInTheDocument();
+    expect(screen.getByText(/graph TD\s+broken/)).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'End' });
+    expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument();
+    fireEvent.error(screen.getByAltText('Missing'));
+    expect(screen.getByText('Error loading image')).toBeInTheDocument();
+    expect(screen.getByText('/missing.png')).toBeInTheDocument();
+    expect(screen.getByText('100%')).toBeInTheDocument();
+  });
+
+  it('opens a slide from the grid with the keyboard-operable card', async () => {
+    renderViewer();
+
+    fireEvent.click(screen.getByRole('button', { name: /grid/i }));
+    const third = screen
+      .getAllByRole('button')
+      .find((button) => button.textContent?.startsWith('Third'));
+    expect(third).toBeDefined();
+    fireEvent.click(third as HTMLElement);
+
+    expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument();
+  });
+
+  it('closes the export menu with Escape without leaving the viewer', () => {
+    const onBackToEditor = vi.fn();
+    renderViewer(onBackToEditor);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    const menu = screen.getByRole('menu', { name: 'Export deck' });
+    fireEvent.keyDown(within(menu).getByRole('menuitem', { name: /PDF/ }), {
+      key: 'Escape',
+    });
+
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
+    expect(onBackToEditor).not.toHaveBeenCalled();
+  });
+
+  it('prints only after every slide in the print deck has settled', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    renderViewer();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /PDF/ }));
+    expect(screen.getByRole('status')).toHaveTextContent('Preparing PDF...');
+
+    const deck = document.querySelector('.print-deck');
+    expect(deck).not.toBeNull();
+    expect(deck?.querySelectorAll('.print-slide')).toHaveLength(3);
+    expect(print).not.toHaveBeenCalled();
+
+    const image = deck?.querySelector('img');
+    expect(image).not.toBeNull();
+    fireEvent.error(image as HTMLImageElement);
+
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
+    expect(deck).toHaveAttribute('data-print-ready', 'true');
+
+    act(() => {
+      window.dispatchEvent(new Event('afterprint'));
+    });
+    expect(document.querySelector('.print-deck')).toBeNull();
+  });
+});

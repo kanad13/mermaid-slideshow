@@ -3,10 +3,12 @@ import { HeaderNavigation } from './HeaderControls/HeaderNavigation';
 import { SettingsPanel } from '../Settings/SettingsPanel';
 import { GridViewToggle } from './HeaderControls/GridViewToggle';
 import { ProgressBar } from './HeaderControls/ProgressBar';
+import { ExportMenu } from './HeaderControls/ExportMenu';
 import { useAutoHide } from '../../hooks/useAutoHide';
 import type { ViewerHeaderProps } from '../../types/components';
 
 export const ViewerHeader = ({
+  diagrams,
   currentIndex,
   totalDiagrams,
   isGridView,
@@ -16,7 +18,6 @@ export const ViewerHeader = ({
   onNext,
   onFirst,
   onLast,
-  isExtensionMode = false,
   autoHideEnabled = false,
   onAutoHideToggle,
   showTitles = true,
@@ -29,16 +30,8 @@ export const ViewerHeader = ({
   return (
     <div className={`border-b shadow-sm transition-transform duration-300 bg-white border-gray-200 ${autoHideEnabled && !isVisible ? '-translate-y-full' : 'translate-y-0'}`}>
       {/* Main Header */}
-      <div className={`px-6 py-4 flex items-center ${isExtensionMode ? 'justify-between' : 'justify-between'}`}>
-        {/* Left: Back button - only show in non-extension mode */}
-        {!isExtensionMode ? (
-          <BackButton 
-            onBackToEditor={onBackToEditor} 
-            isExtensionMode={isExtensionMode}
-          />
-        ) : (
-          <div></div>
-        )}
+      <div className="px-6 py-4 flex items-center justify-between">
+        <BackButton onBackToEditor={onBackToEditor} />
 
         {/* Center: Navigation controls with counter */}
         <HeaderNavigation 
@@ -57,9 +50,10 @@ export const ViewerHeader = ({
             onAutoHideToggle={onAutoHideToggle}
             showTitles={showTitles}
             onShowTitlesToggle={onShowTitlesToggle}
-            isExtensionMode={isExtensionMode}
           />
           
+          <ExportMenu diagrams={diagrams} showTitles={showTitles} />
+
           <GridViewToggle 
             isGridView={isGridView}
             onToggleGridView={onToggleGridView}

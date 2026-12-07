@@ -6,15 +6,13 @@ interface SettingsPanelProps {
   onAutoHideToggle: (_enabled: boolean) => void;
   showTitles: boolean;
   onShowTitlesToggle: (_enabled: boolean) => void;
-  isExtensionMode?: boolean;
 }
 
 export const SettingsPanel = ({
   autoHideEnabled,
   onAutoHideToggle,
   showTitles,
-  onShowTitlesToggle,
-  isExtensionMode = false
+  onShowTitlesToggle
 }: SettingsPanelProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
@@ -89,8 +87,7 @@ export const SettingsPanel = ({
                 </p>
               </div>
               
-              {/* Auto-hide Configuration - only show in non-extension mode */}
-              {!isExtensionMode && (
+              {/* Auto-hide Configuration */}
                 <div>
                   <div className="flex items-center justify-between">
                     <div className="flex items-center space-x-2">
@@ -123,7 +120,6 @@ export const SettingsPanel = ({
                     Header will hide after 2 seconds of inactivity
                   </p>
                 </div>
-              )}
 
               {/* About Button */}
               <div className="pt-2 border-t border-gray-200">

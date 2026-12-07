@@ -4,7 +4,8 @@ export const ActionButtons = ({
   onLoadSample,
   onViewDiagrams,
   onClear,
-  hasMarkdown
+  hasMarkdown,
+  hasSlides
 }: FileUploadActionButtonsProps) => {
   return (
     <div className="flex gap-4 w-full">
@@ -33,9 +34,9 @@ export const ActionButtons = ({
         <h3 className="text-sm font-semibold text-gray-700 text-center mb-1">Actions</h3>
         <button
           onClick={onViewDiagrams}
-          disabled={!hasMarkdown}
+          disabled={!hasSlides}
           className={`px-4 py-2 rounded-lg transition-colors ${
-            hasMarkdown
+            hasSlides
               ? 'bg-rose-500 hover:bg-rose-600 text-white'
               : 'bg-gray-300 text-gray-500 cursor-not-allowed'
           }`}

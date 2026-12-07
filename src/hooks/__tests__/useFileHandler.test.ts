@@ -30,7 +30,7 @@ describe('useFileHandler', () => {
     }
 
     await act(async () => {
-      await result.current.handleFileSelect(mockEvent, mockOnFileLoad)
+      await result.current.handleFileSelect(mockEvent, mockOnFileLoad, vi.fn())
     })
 
     expect(result.current.fileName).toBe('test.md')
@@ -69,7 +69,7 @@ describe('useFileHandler', () => {
     }
 
     await act(async () => {
-      await result.current.handleDragEvents.onDrop(mockEvent, mockOnFileLoad)
+      await result.current.handleDragEvents.onDrop(mockEvent, mockOnFileLoad, vi.fn())
     })
 
     expect(result.current.fileName).toBe('dropped.md')

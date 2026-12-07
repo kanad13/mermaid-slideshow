@@ -7,8 +7,7 @@ describe('SettingsPanel', () => {
     autoHideEnabled: false,
     onAutoHideToggle: vi.fn(),
     showTitles: true,
-    onShowTitlesToggle: vi.fn(),
-    isExtensionMode: false
+    onShowTitlesToggle: vi.fn()
   };
 
   it('should render settings button', () => {
@@ -51,20 +50,4 @@ describe('SettingsPanel', () => {
     expect(aboutButton).toBeInTheDocument();
   });
 
-  it('should hide auto-hide setting in extension mode', () => {
-    render(
-      <SettingsPanel 
-        {...defaultProps} 
-        isExtensionMode={true}
-      />
-    );
-
-    // Open settings panel
-    const settingsButton = screen.getByRole('button', { name: 'Settings' });
-    fireEvent.click(settingsButton);
-
-    // Auto-hide setting should not be visible in extension mode
-    const autoHideText = screen.queryByText('Auto-hide Header');
-    expect(autoHideText).not.toBeInTheDocument();
-  });
 });

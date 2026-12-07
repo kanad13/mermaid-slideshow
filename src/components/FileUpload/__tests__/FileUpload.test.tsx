@@ -8,7 +8,9 @@ describe('FileUpload', () => {
     onLoadSample: vi.fn(),
     onViewDiagrams: vi.fn(),
     onClear: vi.fn(),
-    hasMarkdown: false
+    onFileError: vi.fn(),
+    hasMarkdown: false,
+    hasSlides: false
   }
 
   it('renders file upload interface', () => {

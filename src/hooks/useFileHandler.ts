@@ -22,16 +22,19 @@ interface FileDropEvent extends PreventableEvent {
   };
 }
 
+type FileLoadHandler = (_content: string, _name: string) => void;
+type FileErrorHandler = (_message: string) => void;
+
 interface DragEvents {
   onDragOver: (_event: PreventableEvent) => void;
   onDragLeave: (_event: PreventableEvent) => void;
-  onDrop: (_event: FileDropEvent, _onFileLoad: (_content: string, _name: string) => void) => Promise<void>;
+  onDrop: (_event: FileDropEvent, _onFileLoad: FileLoadHandler, _onError: FileErrorHandler) => Promise<void>;
 }
 
 interface UseFileHandlerReturn {
   fileName: string;
   isDragging: boolean;
-  handleFileSelect: (_event: FileSelectionEvent, _onFileLoad: (_content: string, _name: string) => void) => Promise<void>;
+  handleFileSelect: (_event: FileSelectionEvent, _onFileLoad: FileLoadHandler, _onError: FileErrorHandler) => Promise<void>;
   handleDragEvents: DragEvents;
   resetFile: () => void;
   setFileName: (_name: string) => void;
@@ -50,7 +53,7 @@ export const useFileHandler = (): UseFileHandlerReturn => {
     return { content, name: file.name };
   };
 
-  const handleFileSelect = async (event: FileSelectionEvent, onFileLoad: (_content: string, _name: string) => void): Promise<void> => {
+  const handleFileSelect = async (event: FileSelectionEvent, onFileLoad: FileLoadHandler, onError: FileErrorHandler): Promise<void> => {
     const file = event.target.files?.[0];
     if (file) {
       try {
@@ -58,8 +61,7 @@ export const useFileHandler = (): UseFileHandlerReturn => {
         setFileName(name);
         onFileLoad(content, name);
       } catch (error) {
-        const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-        console.error('File upload error:', errorMessage);
+        onError(error instanceof Error ? error.message : 'The file could not be read.');
       }
     }
   };
@@ -73,7 +75,7 @@ export const useFileHandler = (): UseFileHandlerReturn => {
       e.preventDefault();
       setIsDragging(false);
     },
-    onDrop: async (e: FileDropEvent, onFileLoad: (_content: string, _name: string) => void) => {
+    onDrop: async (e: FileDropEvent, onFileLoad: FileLoadHandler, onError: FileErrorHandler) => {
       e.preventDefault();
       setIsDragging(false);
 
@@ -86,8 +88,7 @@ export const useFileHandler = (): UseFileHandlerReturn => {
           setFileName(name);
           onFileLoad(content, name);
         } catch (error) {
-          const errorMessage = error instanceof Error ? error.message : 'Unknown error';
-          console.error('File drop error:', errorMessage);
+          onError(error instanceof Error ? error.message : 'The file could not be read.');
         }
       }
     }

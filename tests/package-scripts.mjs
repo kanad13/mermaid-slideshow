@@ -27,10 +27,16 @@ test('canonical commands use the configured unit and build tools', () => {
         'node --test tests/knip-config.mjs && knip --config config/knip.json',
     );
     assert.equal(scripts['test:fixtures'], 'node --test tests/fixture-deck.mjs');
+    assert.equal(scripts['test:server'], 'node --test tests/offline-server.mjs');
+    assert.equal(
+        scripts['test:browser'],
+        'playwright test --config config/playwright.config.js',
+    );
+    assert.equal(scripts['test:ui'], undefined, 'the Vitest UI package is not installed');
     assert.equal(scripts['test:run'], undefined, 'test:run was replaced by test:unit');
 });
 
-test('validate:all runs every configured gate and builds before compatibility checks', () => {
+test('validate:all runs every configured gate and builds before artifact and browser checks', () => {
     const expectedCommands = [
         'npm run typecheck',
         'npm run lint',
@@ -38,11 +44,13 @@ test('validate:all runs every configured gate and builds before compatibility ch
         'npm run test:coverage',
         'npm run test:commands',
         'npm run test:fixtures',
+        'npm run test:server',
         'npm run test:docs',
         'npm run test:dead-code',
         'npm run test:workflows',
         'npm run build:all',
         'npm run validate:compatibility',
+        'npm run test:browser',
     ];
 
     assert.equal(scripts['validate:all'], expectedCommands.join(' && '));

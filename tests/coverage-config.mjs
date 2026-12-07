@@ -25,9 +25,9 @@ test('coverage includes every executable source file, including untested files',
 
 test('coverage thresholds preserve the measured all-source baseline', () => {
     assert.deepEqual(coverageConfig()?.thresholds, {
-        statements: 46.81,
-        branches: 75.24,
-        functions: 46.15,
-        lines: 46.81,
+        statements: 79.16,
+        branches: 81.86,
+        functions: 73.25,
+        lines: 79.16,
     });
 });

@@ -5,15 +5,15 @@ import { FileInput } from './FileUploadComponents/FileInput';
 import { ActionButtons } from './FileUploadComponents/ActionButtons';
 import { FileUploadProps } from '../../types/components';
 
-export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoad, onLoadSample, onViewDiagrams, onClear, hasMarkdown }) => {
+export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoad, onFileError, onLoadSample, onViewDiagrams, onClear, hasMarkdown, hasSlides }) => {
   const { isDragging, handleFileSelect, handleDragEvents } = useFileHandler();
 
   const handleFileSelectWrapper = (event: React.ChangeEvent<HTMLInputElement>): void => {
-    handleFileSelect(event, onFileLoad);
+    handleFileSelect(event, onFileLoad, onFileError);
   };
 
   const handleDropWrapper = (e: React.DragEvent<HTMLDivElement>): void => {
-    handleDragEvents.onDrop(e, onFileLoad);
+    handleDragEvents.onDrop(e, onFileLoad, onFileError);
   };
 
   return (
@@ -30,6 +30,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoad, onLoadSample
           onViewDiagrams={onViewDiagrams}
           onClear={onClear}
           hasMarkdown={hasMarkdown}
+          hasSlides={hasSlides}
         />
       </DropZone>
 

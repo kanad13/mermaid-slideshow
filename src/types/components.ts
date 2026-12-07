@@ -5,17 +5,18 @@ import type { Diagram } from './diagram';
 export interface ViewerProps {
   diagrams: Diagram[];
   onBackToEditor: () => void;
-  isExtensionMode?: boolean;
   autoHideEnabled?: boolean;
 }
 
 // File Upload Props
 export interface FileUploadProps {
   onFileLoad: (_content: string, _name: string) => void;
+  onFileError: (_message: string) => void;
   onLoadSample: () => void;
   onViewDiagrams: () => void;
   onClear: () => void;
   hasMarkdown: boolean;
+  hasSlides: boolean;
 }
 
 // Navigation Props
@@ -32,10 +33,10 @@ export type HeaderNavigationProps = NavigationProps;
 
 // Viewer Header Props
 export interface ViewerHeaderProps extends NavigationProps {
+  diagrams: Diagram[];
   isGridView: boolean;
   onBackToEditor: () => void;
   onToggleGridView: () => void;
-  isExtensionMode?: boolean;
   autoHideEnabled?: boolean;
   onAutoHideToggle: (_enabled: boolean) => void;
   showTitles?: boolean;
@@ -53,7 +54,6 @@ export interface GridViewProps {
   diagrams: Diagram[];
   currentIndex: number;
   onDiagramSelect: (_index: number) => void;
-  isExtensionMode?: boolean;
   showTitles?: boolean;
 }
 
@@ -68,6 +68,7 @@ export interface FileUploadActionButtonsProps {
   onViewDiagrams: () => void;
   onClear: () => void;
   hasMarkdown: boolean;
+  hasSlides: boolean;
 }
 
 export interface StatusMessagesProps {
@@ -95,7 +96,6 @@ export interface ProgressBarProps {
 
 export interface BackButtonProps {
   onBackToEditor: () => void;
-  isExtensionMode?: boolean;
 }
 
 export interface GridViewToggleProps {

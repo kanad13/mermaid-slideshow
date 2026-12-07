@@ -33,6 +33,8 @@ export default defineConfig(({ mode }) => ({
   },
   test: {
     environment: 'jsdom',
+    // Playwright owns tests/browser; Vitest runs only the jsdom unit and component tests.
+    include: ['src/**/*.test.{ts,tsx}'],
     setupFiles: ['./src/test/setup.ts'],
     globals: true,
     coverage: {
@@ -49,10 +51,10 @@ export default defineConfig(({ mode }) => ({
       reporter: ['text', 'json-summary'],
       reportsDirectory: 'coverage',
       thresholds: {
-        statements: 46.81,
-        branches: 75.24,
-        functions: 46.15,
-        lines: 46.81
+        statements: 79.16,
+        branches: 81.86,
+        functions: 73.25,
+        lines: 79.16
       }
     }
   }

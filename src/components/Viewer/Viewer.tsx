@@ -10,7 +10,6 @@ import { ViewerProps } from '../../types/components';
 export const Viewer: React.FC<ViewerProps> = ({ 
   diagrams, 
   onBackToEditor,
-  isExtensionMode = false,
   autoHideEnabled = false
 }) => {
   const [autoHideState, setAutoHideState] = useState(autoHideEnabled);
@@ -36,8 +35,9 @@ export const Viewer: React.FC<ViewerProps> = ({
   });
 
   return (
-    <div className={`${isExtensionMode ? 'h-screen' : 'min-h-screen'} flex flex-col relative bg-white`}>
+    <div className={`h-screen flex flex-col relative bg-white`}>
       <ViewerHeader
+        diagrams={diagrams}
         currentIndex={currentIndex}
         totalDiagrams={diagrams.length}
         isGridView={isGridView}
@@ -47,20 +47,18 @@ export const Viewer: React.FC<ViewerProps> = ({
         onNext={goToNext}
         onFirst={goToFirst}
         onLast={goToLast}
-        isExtensionMode={isExtensionMode}
         autoHideEnabled={autoHideState}
         onAutoHideToggle={setAutoHideState}
         showTitles={showTitles}
         onShowTitlesToggle={setShowTitles}
       />
 
-      <div className="flex-1 bg-white">
+      <div className="flex min-h-0 flex-1 flex-col bg-white">
         {isGridView ? (
           <GridView
             diagrams={diagrams}
             currentIndex={currentIndex}
             onDiagramSelect={handleDiagramSelect}
-            isExtensionMode={isExtensionMode}
             showTitles={showTitles}
           />
         ) : (
