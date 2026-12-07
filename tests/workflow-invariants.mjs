@@ -71,7 +71,7 @@ test('branch pushes and pull requests validate without publishing', () => {
     }
 });
 
-test('validation runs the browser gate on the lowest supported Node', () => {
+test('validation runs the browser gate on the Node version in .nvmrc', () => {
     const validationJob = job('build-and-test');
     const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json'), 'utf8'));
     const nvmrc = readFileSync(join(repositoryRoot, '.nvmrc'), 'utf8').trim();

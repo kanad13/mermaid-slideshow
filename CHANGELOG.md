@@ -37,4 +37,4 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Changed
 
-- Node.js 22.12 or later is required to build the project.
+- Node.js 26.13 (the first Node 26 LTS release) or later is required to build the project.

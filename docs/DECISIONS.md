@@ -106,21 +106,29 @@ Retries stay at zero so an intermittent failure surfaces as a defect.
 - Firefox or WebKit behavior diverges in a way the Chromium suite cannot catch; add those projects
   for release smoke tests as [TESTING.md](TESTING.md#browser-and-visual-policy) describes.
 
-## ADR-050 - Support the oldest maintained Node line that the toolchain accepts
+## ADR-050 - Build on the Active LTS Node line
 
 ### Selected approach
 
-`package.json` `engines.node` names the lowest supported Node version, `.nvmrc` repeats it, and CI
-reads `.nvmrc`. A workflow invariant fails when the two disagree.
+Node.js builds, tests, and serves the app during development; users never need it, because every
+channel ships static files. The project therefore builds on the Active LTS line instead of the
+oldest maintained one. `package.json` `engines.node` names the first LTS release of that line,
+`.nvmrc` repeats it, and CI reads `.nvmrc`. A workflow invariant fails when the two disagree.
+
+The offline Node launcher is a separate runtime. It uses only `http`, `fs`, `path`, and
+`child_process`, so it does not require Node 26.
 
 ### Rejected approaches
 
+- `Supporting the oldest maintained LTS line`: it holds the toolchain back for contributors who can
+  install the current LTS release with one command.
 - `A hard-coded CI version`: it drifts from `engines.node` without any check noticing.
-- `Supporting end-of-life Node lines`: they receive no security fixes, and the toolchain drops them.
+- `Tracking the Current (odd or pre-LTS) line`: it changes every six months and reaches end of life
+  quickly.
 
 ### Revisit when
 
-- The current floor reaches end of life, or a required tool raises its minimum.
+- A new line reaches Active LTS, or a required tool raises its minimum version.
 
 ## Ideas not built
 
