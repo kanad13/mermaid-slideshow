@@ -61,6 +61,13 @@ dirsToCopy.forEach(({ src, dest }) => {
     }
 });
 
+// The Node launcher is CommonJS. Without this marker, Node treats it as an ES module whenever the
+// package is extracted below a folder whose package.json declares "type": "module".
+fs.writeFileSync(
+    path.join(offlineDir, 'package.json'),
+    `${JSON.stringify({ private: true, type: 'commonjs' }, null, 2)}\n`,
+);
+
 console.log('✅ Offline package prepared successfully!');
 
 function copyDir(src, dest) {

@@ -46,10 +46,30 @@ const mimeTypes = {
     '.wasm': 'application/wasm'
 };
 
-const server = http.createServer((req, res) => {
-    const filePath = path.join(__dirname, req.url === '/' ? 'index.html' : req.url);
+const ROOT = path.resolve(__dirname);
 
-    if (!fs.existsSync(filePath)) {
+// Maps a request URL to a file inside ROOT, or returns null. Query strings are ignored, and decoded
+// paths that resolve outside ROOT (for example "/..%2f") are refused.
+function resolveRequestPath(requestUrl) {
+    const pathname = decodeURIComponent(new URL(requestUrl, 'http://localhost').pathname);
+    if (pathname.includes('\0')) {
+        return null;
+    }
+    const filePath = path.resolve(ROOT, `.${path.sep}${pathname === '/' ? 'index.html' : pathname}`);
+    return filePath.startsWith(ROOT + path.sep) ? filePath : null;
+}
+
+const server = http.createServer((req, res) => {
+    let filePath;
+    try {
+        filePath = resolveRequestPath(req.url);
+    } catch {
+        res.writeHead(400);
+        res.end('Bad request');
+        return;
+    }
+
+    if (!filePath || !fs.existsSync(filePath) || !fs.statSync(filePath).isFile()) {
         res.writeHead(404);
         res.end('File not found');
         return;
