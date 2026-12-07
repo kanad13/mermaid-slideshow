@@ -1,148 +1,169 @@
-export const sampleMarkdown: string = `# Project Documentation
-
-This is some regular markdown content.
+/**
+ * The deck behind "Load Sample". It shows each supported slide kind and explains how the app works,
+ * so a first-time user learns the product from the sample itself. Every diagram follows the
+ * repository's diagram style (one insight per slide title, labeled edges, shared color classes),
+ * and the image is bundled so loading the sample makes no request outside the app's origin.
+ */
+export const sampleMarkdown: string = `# Each Mermaid block and each image becomes one slide
 
 \`\`\`mermaid
-graph TD
-    A[Start] --> B{Is it working?}
-    B -->|Yes| C[Great!]
-    B -->|No| D[Debug]
-    D --> B
-    C --> E[End]
+---
+title: "From Markdown to slides"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    Markdown["Markdown file"] -->|"parsed in the browser"| Parser["Slide parser"]
+    Parser -->|"each Mermaid block"| Diagram["Diagram slide"]
+    Parser -->|"each image"| Image["Image slide"]
+    Parser -->|"nearest heading"| Title["Slide title"]
+    class Markdown c1
+    class Parser c2
+    class Diagram,Image,Title c3
 \`\`\`
 
-## Database Schema
-
-Here's our database structure:
+## Your Markdown never leaves your browser
 
 \`\`\`mermaid
-erDiagram
-    USER ||--o{ ORDER : places
-    USER {
-        string name
-        string email
-        int id
-    }
-    ORDER ||--|{ ORDER_ITEM : contains
-    ORDER {
-        int id
-        datetime created_at
-        string status
-    }
-    ORDER_ITEM {
-        int quantity
-        decimal price
-    }
-    PRODUCT ||--o{ ORDER_ITEM : "ordered in"
-    PRODUCT {
-        string name
-        decimal price
-        string description
-    }
+---
+title: "Where your content goes"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    classDef c5 fill:#DC262624,stroke:#EF4444,stroke-width:2px;
+    subgraph Browser ["Your browser"]
+        direction LR
+        Text["Markdown text"] -->|"rendered by"| Renderer["Mermaid renderer"]
+        Renderer -->|"shown in"| Viewer["Slide viewer"]
+        Renderer -->|"saved as"| Export["PDF or PowerPoint file"]
+    end
+    Host["Remote image host"] -->|"sends only the image"| Viewer
+    class Text c1
+    class Renderer c2
+    class Viewer c1
+    class Export c3
+    class Host c5
+    style Browser fill:#64748B12,stroke:#64748B,stroke-width:1px,stroke-dasharray:4 4
 \`\`\`
 
-## Process Flow
-
-The following shows our deployment process:
+## PDF export waits until every slide settles
 
 \`\`\`mermaid
+---
+title: "PDF export sequence"
+---
 sequenceDiagram
-    participant Dev as Developer
-    participant Git as Git Repository
-    participant CI as CI/CD Pipeline
-    participant Prod as Production
-
-    Dev->>Git: Push code
-    Git->>CI: Trigger build
-    CI->>CI: Run tests
-    CI->>CI: Build application
-    CI->>Prod: Deploy if tests pass
-    Prod->>Dev: Notify deployment status
+    participant Presenter
+    participant Menu as Export menu
+    participant Deck as Print deck
+    participant Dialog as Browser print dialog
+    Presenter->>Menu: Choose PDF
+    Menu->>Deck: Mount every slide off screen
+    Deck->>Deck: Render diagrams and load images
+    Deck->>Menu: Report that every slide settled
+    Menu->>Dialog: Open the print dialog
+    Dialog->>Presenter: Save as PDF
 \`\`\`
 
-## Budget Breakdown
-
-Distribution of project costs:
+## Every slide ends as ready or as an error card
 
 \`\`\`mermaid
-pie
-    "Development" : 45
-    "Design" : 20
-    "Testing" : 15
-    "Infrastructure" : 12
-    "Marketing" : 8
+---
+title: "Slide states"
+---
+stateDiagram-v2
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    classDef c5 fill:#DC262624,stroke:#EF4444,stroke-width:2px;
+    [*] --> Loading
+    Loading --> Ready: diagram rendered or image loaded
+    Loading --> Failed: parse error or missing image
+    Ready --> [*]
+    Failed --> [*]
+    class Loading c2
+    class Ready c3
+    class Failed c5
 \`\`\`
 
-## Git Workflow
-
-Our branching strategy and workflow:
+## A deck holds slides that each show one diagram or one image
 
 \`\`\`mermaid
+---
+title: "Deck structure"
+---
+erDiagram
+    DECK ||--|{ SLIDE : contains
+    SLIDE ||--o| DIAGRAM : shows
+    SLIDE ||--o| IMAGE : shows
+    DECK {
+        string markdown
+    }
+    SLIDE {
+        string id
+        string title
+    }
+    DIAGRAM {
+        string code
+        string type
+    }
+    IMAGE {
+        string src
+        string alt
+    }
+\`\`\`
+
+## A version tag on master publishes every channel
+
+\`\`\`mermaid
+---
+title: "Release branching"
+config:
+  gitGraph:
+    mainBranchName: master
+---
 gitGraph
-   commit
-   commit
-   branch develop
-   checkout develop
-   commit
-   commit
-   checkout main
-   merge develop
-   commit
-   commit
-
+    commit id: "v1.6.0 release"
+    branch development
+    checkout development
+    commit id: "add export"
+    commit id: "add browser tests"
+    checkout master
+    merge development id: "v1.7.0 release" tag: "v1.7.0"
 \`\`\`
 
-## System Architecture
-
-High-level application architecture:
+## Diagrams make up most of this sample deck
 
 \`\`\`mermaid
-graph TB
-    subgraph "Frontend"
-        A[React App] --> B[API Client]
-    end
-
-    subgraph "Backend"
-        C[API Gateway] --> D[User Service]
-        C --> E[Data Service]
-        D --> F[User DB]
-        E --> G[Main DB]
-    end
-
-    subgraph "External"
-        H[Authentication]
-        I[File Storage]
-    end
-
-    B --> C
-    D --> H
-    E --> I
-
-    style A fill:#e1f5fe
-    style C fill:#e8f5e8
-    style H fill:#fff3e0
+---
+title: "Slides in this sample deck"
+---
+pie
+    "Diagram slides" : 8
+    "Image slides" : 1
 \`\`\`
 
-## Network Architecture
-
-With icons:
+## One build feeds all three distribution channels
 
 \`\`\`mermaid
-architecture-beta
-    group api(cloud)[API]
-
-    service db(database)[Database] in api
-    service disk1(disk)[Storage] in api
-    service disk2(disk)[Storage] in api
-    service server(server)[Server] in api
-
-    db:L -- R:server
-    disk1:T -- B:server
-    disk2:T -- B:db
+---
+title: "Distribution channels"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    Source["App source"] -->|"npm run build"| Web["Web app<br/>━━━<br/>GitHub Pages"]
+    Source -->|"npm run build:offline"| Offline["Offline package<br/>━━━<br/>Release zip"]
+    Offline -->|"copied into"| Docker["Docker image<br/>━━━<br/>Docker Hub"]
+    class Source c2
+    class Web,Offline,Docker c1
 \`\`\`
 
-## Display not just diagrams, but also images
+## Images are slides too
 
-Image taken from https://en.wikipedia.org/wiki/File:THE_VIEW_(Virtual_Reality).jpg
-
-![Virtual Reality](https://upload.wikimedia.org/wikipedia/commons/thumb/a/ab/THE_VIEW_%28Virtual_Reality%29.jpg/960px-THE_VIEW_%28Virtual_Reality%29.jpg)`;
+![Flowering plant growing in sand](examples/assets/673×1024-pixels.jpg)`;

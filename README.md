@@ -54,9 +54,14 @@ preceding heading becomes the slide title.
 # Request flow
 
 ```mermaid
+---
+title: "Request flow"
+---
 sequenceDiagram
-    Browser->>Server: Request
-    Server-->>Browser: Response
+    participant Browser
+    participant Server
+    Browser->>Server: Request the page
+    Server-->>Browser: Return the page
 ```
 
 ## Architecture image
@@ -88,6 +93,32 @@ image only when its host allows cross-origin access.
 
 Mermaid Slides has no account, analytics, telemetry, or application backend. The project runs no
 server that receives your content.
+
+**Diagram: Your Markdown never leaves your browser**
+
+```mermaid
+---
+title: "Where your content goes"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    classDef c5 fill:#DC262624,stroke:#EF4444,stroke-width:2px;
+    subgraph Browser ["Your browser"]
+        direction LR
+        Text["Markdown text"] -->|"rendered by"| Renderer["Mermaid renderer"]
+        Renderer -->|"shown in"| Viewer["Slide viewer"]
+        Renderer -->|"saved as"| Export["PDF or PowerPoint file"]
+    end
+    Host["Remote image host"] -->|"sends only the image"| Viewer
+    class Text,Viewer c1
+    class Renderer c2
+    class Export c3
+    class Host c5
+    style Browser fill:#64748B12,stroke:#64748B,stroke-width:1px,stroke-dasharray:4 4
+```
 
 - **Stays on your device:**
   - The browser parses your Markdown and renders your diagrams.

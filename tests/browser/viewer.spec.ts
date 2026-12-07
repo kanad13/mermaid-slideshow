@@ -216,3 +216,20 @@ test('sanitizes script URLs in Mermaid links under the strict security level', a
   await expect(page.locator('.slide-svg [onerror]')).toHaveCount(0);
   expect(await page.evaluate(() => 'fixtureAttack' in window)).toBe(false);
 });
+
+test('renders the bundled sample deck without errors or outside requests', async ({
+  page,
+  externalRequests,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /load sample/i }).click();
+  await page.getByRole('button', { name: /start slideshow/i }).click();
+  await page.getByRole('button', { name: /grid/i }).click();
+  await waitForSlidesToSettle(page);
+
+  // Eight diagram slides and one bundled image slide; a broken diagram or a remote image fails here.
+  await expect(page.locator('[data-slide-state]')).toHaveCount(9);
+  await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
+  await expect(page.locator('.slide-svg > svg')).toHaveCount(8);
+  expect(externalRequests).toEqual([]);
+});

@@ -16,6 +16,28 @@ Before editing, read the next action in [WORKPLAN.md](WORKPLAN.md) and select th
 
 ## Architecture
 
+**Diagram: Every output renders diagrams through one shared Mermaid renderer**
+
+```mermaid
+---
+title: "Rendering paths"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    Parser["mermaidParser.ts<br/>━━━<br/>Markdown to slides"] -->|"slides"| Slide["SlideContent.tsx"]
+    Renderer["mermaidRenderer.ts<br/>━━━<br/>strict Mermaid"] -->|"SVG"| Slide
+    Renderer -->|"SVG with text labels"| Pptx["pptxExport.ts<br/>━━━<br/>PowerPoint file"]
+    Slide -->|"screen"| Viewer["DiagramViewer.tsx<br/>━━━<br/>current slide"]
+    Slide -->|"thumbnail"| Grid["GridView.tsx<br/>━━━<br/>all thumbnails"]
+    Slide -->|"print"| Print["PrintDeck.tsx<br/>━━━<br/>PDF pages"]
+    class Parser c1
+    class Renderer,Slide c2
+    class Viewer,Grid,Print,Pptx c3
+```
+
 - `src/App.tsx` owns top-level editor/viewer mode.
 - `src/components/` contains React UI. `Slide/SlideContent.tsx` renders one slide body for the
   viewer, the grid, and the print deck; `Export/PrintDeck.tsx` is the PDF print tree.
