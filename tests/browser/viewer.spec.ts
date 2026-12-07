@@ -1,0 +1,214 @@
+import {
+  FIXTURE_DECK,
+  FIXTURE_SLIDE_COUNT,
+  FIXTURE_TITLES,
+  expect,
+  loadMarkdownFile,
+  loadMarkdownText,
+  test,
+  waitForSlidesToSettle,
+} from './harness';
+
+const counter = (page: import('@playwright/test').Page) =>
+  page.getByText(new RegExp(`^\\d+\\s*of ${FIXTURE_SLIDE_COUNT}$`));
+
+test.describe('fixture deck in the viewer', () => {
+  test.beforeEach(async ({ page }) => {
+    await loadMarkdownFile(page, FIXTURE_DECK);
+  });
+
+  test('renders every valid diagram with real Mermaid and isolates each failure', async ({
+    page,
+  }) => {
+    await page.getByRole('button', { name: /grid/i }).click();
+    await waitForSlidesToSettle(page);
+
+    const cards = page.locator('[data-slide-state]');
+    await expect(cards).toHaveCount(FIXTURE_SLIDE_COUNT);
+    // Empty, malformed, and long-error diagrams plus the missing image fail; nothing else does.
+    await expect(page.locator('[data-slide-state="error"]')).toHaveCount(4);
+    await expect(page.locator('.slide-svg > svg')).toHaveCount(15);
+  });
+
+  test('keeps duplicate sequence diagrams independent', async ({ page }) => {
+    await page.getByRole('button', { name: /grid/i }).click();
+    await waitForSlidesToSettle(page);
+
+    const duplicates = page
+      .getByRole('button')
+      .filter({ hasText: /^Duplicate sequence/ })
+      .locator('.slide-svg > svg');
+    await expect(duplicates).toHaveCount(2);
+    const ids = await duplicates.evaluateAll((svgs) =>
+      svgs.map((svg) => svg.id)
+    );
+    expect(new Set(ids).size).toBe(2);
+    for (const svg of await duplicates.all()) {
+      await expect(svg).toContainText('Render fixture');
+      await expect(svg).toContainText('Return SVG');
+    }
+  });
+
+  test('navigates with buttons, keys, and the grid', async ({ page }) => {
+    await expect(counter(page)).toHaveText(`1 of ${FIXTURE_SLIDE_COUNT}`);
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Flowchart diagram' })
+    ).toBeVisible();
+    await expect(page.locator('.slide-svg > svg')).toBeVisible();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(counter(page)).toHaveText(`2 of ${FIXTURE_SLIDE_COUNT}`);
+    await page.keyboard.press('End');
+    await expect(counter(page)).toHaveText(
+      `${FIXTURE_SLIDE_COUNT} of ${FIXTURE_SLIDE_COUNT}`
+    );
+    await page.keyboard.press('Home');
+    await expect(counter(page)).toHaveText(`1 of ${FIXTURE_SLIDE_COUNT}`);
+    await page.getByTitle(/Next diagram/).click();
+    await expect(counter(page)).toHaveText(`2 of ${FIXTURE_SLIDE_COUNT}`);
+
+    await page.getByRole('button', { name: /grid/i }).click();
+    await page
+      .getByRole('button')
+      .filter({ hasText: /^Pie diagram/ })
+      .click();
+    await expect(
+      page.getByRole('heading', { level: 1, name: 'Pie diagram' })
+    ).toBeVisible();
+
+    await page.keyboard.press('Escape');
+    await expect(
+      page.getByRole('button', { name: 'Start Slideshow' })
+    ).toBeVisible();
+  });
+
+  test('fits tall and wide diagrams inside the slide area', async ({
+    page,
+  }) => {
+    for (const title of ['Tall diagram', 'Wide diagram', 'Large diagram']) {
+      await page.getByRole('button', { name: /grid/i }).click();
+      await page
+        .getByRole('button')
+        .filter({ hasText: new RegExp(`^${title}`) })
+        .click();
+      const svg = page.locator('.slide-svg > svg');
+      await expect(svg).toBeVisible();
+      const box = await svg.boundingBox();
+      const viewport = page.viewportSize();
+      expect(box && viewport).toBeTruthy();
+      if (box && viewport) {
+        expect(box.y + box.height).toBeLessThanOrEqual(viewport.height);
+        expect(box.x + box.width).toBeLessThanOrEqual(viewport.width);
+      }
+    }
+  });
+
+  test('shows normal, cached, delayed, and broken images in their final states', async ({
+    page,
+  }) => {
+    // Keyboard navigation keeps the grid from prefetching images, so the delay stays observable.
+    const titles = FIXTURE_TITLES;
+    const open = async (title: string) => {
+      await page.keyboard.press('Home');
+      for (let step = 0; step < titles.indexOf(title); step += 1) {
+        await page.keyboard.press('ArrowRight');
+      }
+      await expect(page.getByRole('heading', { level: 1, name: title })).toBeVisible();
+    };
+    const loaded = (alt: string) =>
+      expect
+        .poll(() =>
+          page.getByAltText(alt).evaluate((image: HTMLImageElement) => image.naturalWidth)
+        )
+        .toBeGreaterThan(0);
+
+    await open('Normal local image');
+    await loaded('Normal bundled fixture image');
+    await open('Already-cached local image');
+    await loaded('Repeated bundled fixture image');
+
+    const delayed = page.waitForResponse(/delayed-image\.svg/);
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('[data-slide-state="loading"]')).toBeVisible();
+    await delayed;
+    await loaded('Delayed bundled fixture image');
+    await expect(page.locator('[data-slide-state="ready"]')).toBeVisible();
+
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByText('Error loading image')).toBeVisible();
+    await expect(page.getByText('/test-fixtures/missing-image.svg')).toBeVisible();
+  });
+
+  test('renders hostile titles and alt text as inert text', async ({
+    page,
+  }) => {
+    await page.getByRole('button', { name: /grid/i }).click();
+    await waitForSlidesToSettle(page);
+    await page
+      .getByRole('button')
+      .filter({ hasText: /^Hostile title/ })
+      .click();
+    await expect(page.getByRole('heading', { level: 1 })).toContainText(
+      '<script data-fixture="title">window.fixtureAttack=true</script>'
+    );
+    await page.keyboard.press('ArrowRight');
+    await expect(page.getByAltText(/onerror="window\.fixtureAttack=true"/)).toBeVisible();
+
+    expect(await page.evaluate(() => 'fixtureAttack' in window)).toBe(false);
+  });
+
+  test('makes no request outside the serving origin', async ({
+    page,
+    externalRequests,
+  }) => {
+    await page.getByRole('button', { name: /grid/i }).click();
+    await waitForSlidesToSettle(page);
+    expect(externalRequests).toEqual([]);
+  });
+});
+
+test('blocks a remote image and reports it as a broken slide', async ({
+  page,
+  externalRequests,
+}) => {
+  await loadMarkdownText(
+    page,
+    '# Remote\n\n![Remote](https://example.invalid/remote.png)\n'
+  );
+
+  await expect(page.getByText('Error loading image')).toBeVisible();
+  expect(externalRequests).toEqual(['https://example.invalid/remote.png']);
+});
+
+test('keeps a quote in an image destination inside the src attribute', async ({ page }) => {
+  // String-built markup would close src at the quote and run the onload handler.
+  await loadMarkdownText(
+    page,
+    '# Breakout\n\n![x](/test-fixtures/fixture-image.svg" onload="window.fixtureAttack=true)\n'
+  );
+  await waitForSlidesToSettle(page);
+
+  expect(await page.evaluate(() => 'fixtureAttack' in window)).toBe(false);
+  await expect(page.locator('[onload], [onerror]')).toHaveCount(0);
+});
+
+test('sanitizes script URLs in Mermaid links under the strict security level', async ({
+  page,
+}) => {
+  await loadMarkdownText(
+    page,
+    '# Link\n\n```mermaid\nflowchart TD\n  A["<img src=x onerror=window.fixtureAttack=true>"] --> B\n  click A href "javascript:window.fixtureAttack=true"\n```\n'
+  );
+  await waitForSlidesToSettle(page);
+
+  const linkTargets = await page
+    .locator('.slide-svg a')
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href') ?? link.getAttribute('xlink:href') ?? '')
+    );
+  expect(linkTargets.length).toBeGreaterThan(0);
+  expect(linkTargets.filter((target) => /^\s*javascript:/i.test(target))).toEqual([]);
+  // Sanitized HTML labels may keep an <img>, but never an event-handler attribute.
+  await expect(page.locator('.slide-svg [onerror]')).toHaveCount(0);
+  expect(await page.evaluate(() => 'fixtureAttack' in window)).toBe(false);
+});

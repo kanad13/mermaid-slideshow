@@ -71,6 +71,18 @@ test('branch pushes and pull requests validate without publishing', () => {
     }
 });
 
+test('validation runs the browser gate on the lowest supported Node', () => {
+    const validationJob = job('build-and-test');
+    const packageJson = JSON.parse(readFileSync(join(repositoryRoot, 'package.json'), 'utf8'));
+    const nvmrc = readFileSync(join(repositoryRoot, '.nvmrc'), 'utf8').trim();
+
+    assert.equal(packageJson.engines.node, `>=${nvmrc}`, '.nvmrc must name the engines floor');
+    assert.match(validationJob, /node-version-file: \.nvmrc/);
+    assert.match(validationJob, /npx playwright install --with-deps chromium/);
+    assert.match(validationJob, /poppler-utils/);
+    assert.match(validationJob, /^    timeout-minutes: \d+$/m);
+});
+
 test('publishing depends on validated release metadata', () => {
     const releaseCheck = job('validate-release');
 
