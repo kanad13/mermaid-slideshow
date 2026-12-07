@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use a Node version allowed by `package.json`.
+Use the Node version in `.nvmrc` or a later one allowed by `package.json`.
 
 ```bash
 git clone https://github.com/kanad13/mermaid-slides.git
@@ -17,9 +17,11 @@ Before editing, read the active task in [WORKPLAN.md](WORKPLAN.md) and select th
 ## Architecture
 
 - `src/App.tsx` owns top-level editor/viewer mode.
-- `src/components/` contains React UI.
+- `src/components/` contains React UI. `Slide/SlideContent.tsx` renders one slide body for the
+  viewer, the grid, and the print deck; `Export/PrintDeck.tsx` is the PDF print tree.
 - `src/hooks/` contains reusable state and effects.
-- `src/utils/` contains parsing and pure transformations.
+- `src/utils/` contains parsing, the shared Mermaid renderer (`mermaidRenderer.ts`), and the
+  PowerPoint builder (`pptxExport.ts`).
 - `src/styles/` contains shared and print styles.
 - `public/` contains assets copied into web and offline builds.
 - `scripts/` contains build preparation and repository validators.
@@ -68,7 +70,13 @@ source files.
 ## Dependencies and automation
 
 - Add a dependency only for a concrete capability that is costly or unreliable to maintain locally.
+- Load a large dependency that only one feature uses with a dynamic `import()`, so the viewer does not
+  download it.
+- Choose stable releases at least 14 days old (30 days for a new major version), so early regressions
+  and yanked releases surface before adoption.
 - Major upgrades require a security, support-lifecycle, or product-capability reason.
+- Versions live only in `package.json`, `package-lock.json`, and `.nvmrc`; documents name those files
+  instead of repeating numbers.
 - Use the lockfile and `npm ci` in automation.
 - Pin CI actions to commit SHAs and keep the release tag in a comment.
 - Audit, test, and build both web and offline artefacts after dependency changes.
@@ -83,6 +91,8 @@ Each topic has one owner. Other files link to the owner instead of restating it.
 | Product, features, quick start, public privacy summary, support | `README.md` |
 | AI-agent start, approval, closure, and handoff protocol | `AGENTS.md` |
 | Roadmap status, product decisions, acceptance criteria, next task | `docs/WORKPLAN.md` |
+| Technical decisions, rejected approaches, and ideas not built | `docs/DECISIONS.md` |
+| User-visible changes per release | `CHANGELOG.md` |
 | Setup, architecture, code, comments, dependencies, documentation governance | `docs/CONTRIBUTING.md` |
 | Test tools, change-to-test mapping, commands, fixtures, and gates | `docs/TESTING.md` |
 | Build channels, current workflow, release operation, and post-release checks | `docs/DEPLOYMENT.md` |
@@ -106,6 +116,9 @@ Documentation rules:
 - Every documented npm command exists in `package.json`.
 - Delete obsolete docs, examples, comments, commands, and references with the change that replaces
   them.
+- Add a `CHANGELOG.md` entry under `Unreleased` for each user-visible change.
+- Record a rejected or deferred idea in `docs/DECISIONS.md` so it is not re-proposed without new
+  evidence.
 
 ## Preventing orphans and drift
 

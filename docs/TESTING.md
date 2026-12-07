@@ -5,20 +5,18 @@ coverage are supporting signals, not substitutes for behavioral assertions.
 
 ## Current test boundary
 
-The repository currently uses strict TypeScript, Vitest, React Testing Library, jsdom, V8 coverage,
-ESLint, Knip, production builds, and repository validators. The unit setup mocks Mermaid and returns
-a trivial SVG, so it does not exercise successful Mermaid rendering, real layout, CSP, browser
-timing, or PDF output.
+The repository runs two test layers and a set of static and repository checks:
 
-The engineering-foundation milestone adds:
+| Layer | Tools | What it proves |
+| --- | --- | --- |
+| Unit and component | Vitest, React Testing Library, jsdom, V8 coverage | Parsing, hooks, React state, error cards, export menu and print-readiness logic, with Mermaid mocked |
+| Browser | Playwright Chromium against `dist/` and `offline-package/` | Real Mermaid rendering, layout, navigation, image states, hostile input, network isolation, PDF and PowerPoint files |
+| Offline server | `node:test` with the real Node launcher | Serving, query handling, and path containment over HTTP |
+| Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links |
 
-- **Playwright Test** for real Chromium rendering on every change and focused Firefox/WebKit release
-  smoke tests;
-- **Knip** for unused files, exports, dependencies, and unresolved imports;
-- **actionlint** for GitHub Actions syntax, expressions, permissions, dependencies, and shell code;
-- **Vitest V8 coverage** as a measured threshold that can only stay level or increase;
-- **Poppler tools** during PDF development for page metadata, text extraction, and rendered pages;
-- a local documentation validator for links, anchors, commands, ownership, and orphan files.
+The unit setup mocks Mermaid and returns a trivial SVG, so only the browser layer proves rendering,
+real layout, print output, and downloads. Firefox and WebKit release smoke tests and CSP checks are
+not configured yet.
 
 ## Evidence by change type
 
@@ -35,7 +33,8 @@ The engineering-foundation milestone adds:
 | Dependency update | Clean install, audit, static checks, unit/browser tests, and both builds |
 | Documentation-only change | Documentation structure, link, anchor, command, and orphan checks |
 | Rename, deletion, or refactor | Behavior tests, `rg`, Knip, and affected builds |
-| PDF output | Generate PDF, inspect pages/text, render pages, and compare representative images |
+| PDF output | Generate the PDF from the print tree; check page count, size, order, text, rendered pages, and bounds |
+| PowerPoint output | Download the `.pptx`; check slide count, order, text, error notes, and embedded pictures |
 
 A change matching several rows requires all corresponding evidence.
 
@@ -77,6 +76,30 @@ explicit local fixture routes may be intercepted.
 required syntax families, dimensions, duplicate source, local paths, absent broken target, and
 literal hostile values.
 
+## Browser and export tests
+
+`npm run test:browser` runs the specs in `tests/browser/` with
+[`config/playwright.config.js`](../config/playwright.config.js). Run `npm run build:all` first: the
+`web` project serves `dist/` with `vite preview`, and the `offline` project serves
+`offline-package/` with its own Node launcher.
+
+Prerequisites:
+
+- **Chromium:** run `npx playwright install chromium` once. To reuse an installed Google Chrome
+  instead, set `PLAYWRIGHT_CHROMIUM_CHANNEL=chrome`.
+- **Poppler:** `pdfinfo`, `pdftotext`, and `pdftoppm` inspect generated PDFs. Install `poppler` with
+  Homebrew or `poppler-utils` with apt.
+- **unzip:** inspects generated PowerPoint files; macOS and Linux include it.
+
+The harness in [`tests/browser/harness.ts`](../tests/browser/harness.ts) loads decks through the real
+file input, aborts every request that leaves the serving origin, records page errors, and fails any
+test that raised one. Export tests stub `window.print` to record how many slides were still loading
+when printing started, then generate the PDF with Chromium's print engine.
+
+Each browser assertion has been checked by breaking the behavior it protects: loose Mermaid
+security, string-built image markup, printing before slides settle, and HTML labels in PowerPoint
+pictures each make a test fail.
+
 ## Browser and visual policy
 
 - Chromium is required for browser tests on every pull request.
@@ -93,8 +116,8 @@ literal hostile values.
 - `test:coverage` includes every runtime TypeScript source file, including untested files. Tests,
   test setup, declarations, and type-only modules are excluded because they are not production
   runtime behavior.
-- The measured all-source baseline is 46.81% statements, 75.24% branches, 46.15% functions, and
-  46.81% lines; these values are enforced as global thresholds.
+- The measured all-source baseline is 79.16% statements, 81.86% branches, 73.25% functions, and
+  79.16% lines; these values are enforced as global thresholds.
 - Thresholds may stay level or increase; lowering one requires an explicit reason.
 - New behavior is tested directly even when aggregate coverage passes.
 - Browser-only behavior stays in browser tests rather than being distorted for unit coverage.
@@ -109,18 +132,19 @@ npm run test:unit          Vitest once
 npm run test:coverage      Vitest once with enforced V8 thresholds
 npm run test:commands      package-script contracts
 npm run test:fixtures      shared-deck and bundled-asset contracts
+npm run test:server        offline Node launcher over real HTTP
+npm run test:browser       Playwright against both production builds (build first)
 npm run test:dead-code     Knip file, export, dependency, and import checks
 npm run test:docs          documentation integrity
 npm run test:workflows     workflow invariants and actionlint
 npm run build:all          web and offline builds
-npm run validate:all       every configured check and both builds
+npm run validate:all       every configured check, both builds, then browser tests
 ```
 
 `validate:all` runs every configured local gate and creates generated artefacts before validating
-them. It must continue to work after `npm ci` as browser and server gates are added.
+them. It works after `npm ci` once Chromium and Poppler are installed.
 
-The remaining foundation work adds browser, server, fast-check, full-validation, and
-release-validation commands as their underlying checks become executable.
+The remaining foundation work adds fast-check, full-validation, and release-validation commands.
 
 `test:workflows` requires actionlint on `PATH`; CI installs the version pinned in the workflow. Use
 the actionlint installation method for the local platform before running the command.
@@ -150,7 +174,7 @@ Before creating a version tag:
 - inspect the Docker runtime;
 - run dependency audit;
 - independently review the release diff;
-- generate and inspect PDF artefacts once PDF export exists.
+- open a generated `.pptx` in PowerPoint, Keynote, and Google Slides, and record the result.
 
 After publication, open the live app, verify the release checksum and extracted offline package, and
 pull and run the versioned Docker image. Record any channel not checked.

@@ -33,11 +33,8 @@ lerna-debug.log*
 
 # Testing
 coverage/
-.nyc_output/
-*.lcov
-testApp/
-cypress/screenshots/
-cypress/videos/
+test-results/
+playwright-report/
 
 # TypeScript
 *.tsbuildinfo
@@ -63,16 +60,6 @@ cypress/videos/
 *.swo
 *.swn
 *.swm
-
-# Lock files (exclude from git in this project)
-package-lock.json
-**/package-lock.json
-!docs/package-lock.json
-
-# VS Code
-.vscode-test/
-*.vsix
-front-workspace.code-workspace
 
 # IDEs
 .idea/
@@ -105,15 +92,3 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 $RECYCLE.BIN/
-
-# Linux
-*~
-
-# R (legacy from previous project)
-.Rproj.user
-.RData
-.Rhistory
-*.Rproj
-
-# Jupyter (legacy)
-.ipynb_checkpoints/

@@ -1,0 +1,134 @@
+# Context and Decisions
+
+This log holds the enduring choices that shape Mermaid Slides and the ideas it does not build. Each
+record is a current rule. Git history holds earlier versions. Product decisions that steer the
+roadmap live in [WORKPLAN.md](WORKPLAN.md#product-decisions); this file explains the reasoning behind
+technical choices and records what would reopen them.
+
+Read the matching record before you propose a change in the same area.
+
+## Project context
+
+- **Runtime:** The app runs entirely in the browser. Web, offline, and Docker channels serve the same
+  static build; none has an application backend.
+- **Input trust:** Markdown, Mermaid source, image URLs, and alt text are untrusted. They come from
+  files that users download or receive from others.
+- **Audience:** People present diagrams from Markdown on a desktop browser and share the result as a
+  PDF or a PowerPoint deck.
+
+**Revisit context when:** a channel gains a server-side component, or the app starts to store user
+content.
+
+---
+
+## ADR-010 - Export PDF through the browser print pipeline
+
+### Selected approach
+
+PDF export mounts an off-screen print tree with one 13.333 × 7.5 inch page per slide, waits until
+every diagram renders or fails and every image loads, fails, or times out, and then opens the
+browser print dialog. Diagrams stay vector graphics with selectable text, and no dependency is added.
+
+### Rejected approaches
+
+- `jsPDF with svg2pdf.js`: it adds two dependencies, and every export would need a second Mermaid
+  render with SVG text labels because Mermaid places flowchart, class, and state labels in
+  `<foreignObject>` HTML, which SVG-to-PDF translators do not lay out reliably.
+- `Rasterized PDF pages`: text becomes unselectable and file size grows with page count.
+- `Server-side conversion`: it sends user content off the device and contradicts the no-backend
+  product decision.
+
+### Revisit when
+
+- Users need a one-click PDF download without the print dialog, or a supported browser stops
+  honoring `@page { size }`.
+
+## ADR-020 - Build PowerPoint files in the browser with PptxGenJS and PNG pictures
+
+### Selected approach
+
+PowerPoint export loads PptxGenJS on demand, so the viewer never downloads it unless export runs.
+Each slide holds its title as native text and its diagram or image as a PNG. Mermaid renders the
+export copy with SVG text labels through a per-diagram directive, and the SVG is rasterized at up to
+three times its natural size. A slide that fails carries an error note instead of aborting the deck.
+
+### Rejected approaches
+
+- `Embedded SVG pictures`: PowerPoint versions before 2019 show only the PNG fallback, Google
+  Slides does not import SVG pictures, and Mermaid's HTML labels do not render outside a browser.
+- `Hand-written Open XML with JSZip`: the package needs about ten interdependent parts (theme,
+  master, layout, relationships), and a small mistake triggers PowerPoint's repair dialog.
+- `Editable PowerPoint shapes`: mapping Mermaid layouts to native shapes is a separate renderer for
+  every diagram type.
+
+### Revisit when
+
+- PptxGenJS stops receiving releases while an advisory affects its browser build, or users ask to
+  edit diagram shapes inside PowerPoint.
+
+## ADR-030 - Render Markdown-derived values only through React
+
+### Selected approach
+
+Slide titles, image URLs, alt text, error messages, and diagram source reach the DOM as React text
+or attributes. Mermaid-produced SVG is the only injected markup, and Mermaid runs with
+`securityLevel: 'strict'`, which sanitizes `javascript:` link targets.
+
+### Rejected approaches
+
+- `String-built innerHTML templates`: a quote in an image destination closes the attribute and runs
+  an event handler.
+- `securityLevel: 'loose'`: it keeps `javascript:` URLs in diagram links.
+
+### Revisit when
+
+- A feature needs Mermaid click callbacks; that requires a design that never evaluates diagram text
+  as code.
+
+## ADR-040 - Test real browsers against production builds
+
+### Selected approach
+
+Playwright drives Chromium against the built web output and the offline package served by its own
+Node launcher. Tests load the shared fixture deck through the file input, block every request that
+leaves the serving origin, and inspect exported PDF and PowerPoint files outside the browser.
+Retries stay at zero so an intermittent failure surfaces as a defect.
+
+### Rejected approaches
+
+- `jsdom with a mocked Mermaid`: it cannot prove rendering, layout, print output, or file downloads.
+  It stays the unit layer.
+- `Screenshot comparison as the primary check`: pixel baselines differ across machines; geometric
+  and text assertions catch the same defects with less upkeep.
+
+### Revisit when
+
+- Firefox or WebKit behavior diverges in a way the Chromium suite cannot catch; add those projects
+  for release smoke tests as [TESTING.md](TESTING.md#browser-and-visual-policy) describes.
+
+## ADR-050 - Support the oldest maintained Node line that the toolchain accepts
+
+### Selected approach
+
+`package.json` `engines.node` names the lowest supported Node version, `.nvmrc` repeats it, and CI
+reads `.nvmrc`. A workflow invariant fails when the two disagree.
+
+### Rejected approaches
+
+- `A hard-coded CI version`: it drifts from `engines.node` without any check noticing.
+- `Supporting end-of-life Node lines`: they receive no security fixes, and the toolchain drops them.
+
+### Revisit when
+
+- The current floor reaches end of life, or a required tool raises its minimum.
+
+## Ideas not built
+
+| Idea                                                          | Verdict | Why not now                                                                                                                                                       | Reopen when                                                                    |
+| ------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Rename folders to numbered layout (`010-docs/`, `090-tests/`) | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value            | The repository adopts a multi-project layout                                   |
+| Prettier format check in validation                           | Defer   | The codebase predates `.prettierrc`; enforcing it reformats most files in one unreviewable change                                                                 | A refactor touches most files anyway                                           |
+| Speaker notes in PowerPoint export                            | Defer   | Markdown has no agreed notes syntax in this app                                                                                                                   | Users request notes and a syntax is chosen                                     |
+| Firefox and WebKit browser projects on every change           | Defer   | Release smoke tests cover them at lower CI cost                                                                                                                   | A browser-specific defect escapes the Chromium suite                           |
+| Upgrade Mermaid to the next major version                     | Defer   | The remaining KaTeX advisory through Mermaid is low severity and needs a separate prototype-pollution bug to matter; a major upgrade needs a full regression pass | A moderate or higher Mermaid advisory has no 11.x fix                          |
+| Clear the `image-size` advisory under PptxGenJS               | Accept  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                                       | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |

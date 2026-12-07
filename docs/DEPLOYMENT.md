@@ -13,7 +13,8 @@ and version.
 
 ## Local builds
 
-Use a Node version allowed by `package.json` and install from the lockfile:
+Use the Node version in `.nvmrc` or a later one allowed by `package.json`, and install from the
+lockfile:
 
 ```bash
 npm ci
@@ -22,7 +23,9 @@ npm run build:offline
 ```
 
 The web build uses root-relative assets. The offline build uses relative assets and then copies the
-launchers, offline README, and examples into `offline-package/`.
+launchers, offline README, and examples into `offline-package/`. It also writes a `package.json` that
+marks the Node launcher as CommonJS, so the launcher starts even when the package is extracted below
+a folder whose `package.json` declares ES modules.
 
 The Dockerfile expects `offline-package/` to exist:
 
@@ -37,11 +40,13 @@ Open `http://localhost:3000`.
 ## Validation and publishing workflow
 
 `.github/workflows/deploy.yml` validates every branch push and pull request, including pushes to
-`master`. These runs install from the lockfile and invoke `npm run validate:all`, which runs strict
-TypeScript, lint, unit, coverage, command-contract, documentation-integrity, and workflow gates,
-checks the shared fixture deck and its local assets, checks for unused code and dependencies, builds
-the web and offline distributions, and then runs compatibility checks. Branch and pull-request runs
-do not upload release artefacts or reach a publishing job.
+`master`. These runs use the Node version in `.nvmrc`, install from the lockfile, install Chromium
+and Poppler, and invoke `npm run validate:all`. That command runs strict TypeScript, lint, unit,
+coverage, command-contract, fixture, offline-server, documentation-integrity, and workflow gates,
+checks for unused code and dependencies, builds the web and offline distributions, runs
+compatibility checks, and then runs browser and export tests against both builds. A failed run
+uploads the browser test evidence. Branch and pull-request runs do not upload release artefacts or
+reach a publishing job.
 
 Publishing starts only for a pushed `v*` tag. Before any channel can publish, the workflow checks
 that:

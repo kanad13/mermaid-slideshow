@@ -11,6 +11,9 @@ Read these before changing code:
 2. [Contributing guide](docs/CONTRIBUTING.md) — architecture, code standards, and documentation rules
 3. [Testing strategy](docs/TESTING.md) — required evidence and commands
 
+Read [context and decisions](docs/DECISIONS.md) before proposing or evaluating a feature, dependency,
+or architectural change, and record a rejected or deferred idea there.
+
 Read [deployment](docs/DEPLOYMENT.md) when a task affects builds, distribution, workflows, versions,
 or releases. Read [implementation references](docs/IMPLEMENTATION_REFERENCE.md) only when the active
 task names a relevant area; it is never a source of requirements.

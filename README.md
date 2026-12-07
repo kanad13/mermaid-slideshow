@@ -2,7 +2,8 @@
 
 Mermaid Slides turns Mermaid diagrams and Markdown images into a browser-based slide deck. Load a
 Markdown file, paste Markdown, or open the sample; the app extracts slides and presents them with
-keyboard navigation, a grid view, titles, and viewer settings.
+keyboard navigation, a grid view, titles, and viewer settings. Export the deck as a PDF or a
+PowerPoint file without leaving the browser.
 
 [Live app](https://mermaid-slides.com/) ·
 [Offline releases](https://github.com/kanad13/mermaid-slides/releases/latest) ·
@@ -59,8 +60,25 @@ sequenceDiagram
 ![Architecture](public/examples/assets/320×213-pixels.jpg)
 ````
 
+- A Mermaid block may open with three or more backticks or tildes.
+- Headings, images, and Mermaid blocks quoted inside other code blocks stay source text.
+- A heading titles only the next slide.
+
 The renderer supports diagram types provided by the bundled Mermaid version. The viewer is designed
 for desktop use; narrow mobile controls are not currently a supported layout.
+
+## Export
+
+Open **Export** in the viewer header.
+
+| Format | What you get | How it works |
+| --- | --- | --- |
+| PDF | One 16:9 landscape page per slide; diagrams stay vector graphics, and in Chrome and Edge their text stays selectable | The browser print dialog opens; choose **Save as PDF** |
+| PowerPoint | A `.pptx` file with an editable title and one picture per slide | The file is built in the page and downloaded |
+
+Both exports follow the **Show Titles** setting. A diagram or image that fails to render becomes a
+slide with an error note, so the rest of the deck still exports. A PowerPoint export embeds a remote
+image only when its host allows cross-origin access.
 
 ## Privacy and network behavior
 
@@ -69,7 +87,8 @@ for desktop use; narrow mobile controls are not currently a supported layout.
 - The app does not persist content or settings in browser storage or cookies.
 - The hosting provider receives ordinary web requests when the web app is opened.
 - Image URLs in Markdown are loaded by the browser. A remote image therefore sends an ordinary image
-  request to that image host.
+  request to that image host. A PowerPoint export requests each remote image again to embed it.
+- Exports are created in the browser and saved by the browser; no file is uploaded.
 - Web, offline, and Docker builds bundle application code locally; user-authored remote images still
   require their remote hosts.
 
@@ -84,6 +103,8 @@ rules.
 - [Testing strategy](docs/TESTING.md)
 - [Build and deployment](docs/DEPLOYMENT.md)
 - [Development roadmap](docs/WORKPLAN.md)
+- [Context and decisions](docs/DECISIONS.md)
+- [Changelog](CHANGELOG.md)
 - [Agent operating guide](AGENTS.md)
 
 ## Related VS Code extensions
