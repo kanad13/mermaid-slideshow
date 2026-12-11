@@ -1,6 +1,12 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Native OS light/dark rendering on first paint without scripts or browser storage. */
+:root {
+  color-scheme: light dark;
+}
+
 /* Mermaid sets an inline max-width at the diagram's natural width, so filling the box scales large
    diagrams down to the slide without enlarging small ones past their natural width. */
 .slide-svg > svg {
@@ -11,12 +17,15 @@
 }
 
 /* PDF export: one 16:9 landscape page per slide, matching PowerPoint's widescreen size. The deck
-   stays laid out off screen because Mermaid measures text with real layout. */
+   stays laid out off screen because Mermaid measures text with real layout, and stays light even
+   when the app renders in OS dark mode. */
 .print-deck {
   position: fixed;
   top: 0;
   left: -20000px;
   width: 13.333in;
+  color-scheme: light;
+  color: #111827;
   pointer-events: none;
 }
 
@@ -74,6 +83,7 @@
 
   html,
   body {
+    color-scheme: light;
     background: #ffffff;
   }
 

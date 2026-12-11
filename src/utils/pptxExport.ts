@@ -185,7 +185,10 @@ export const exportPptx = async (
         diagram.type === 'image'
           ? await imageToRaster(diagram.src ?? '')
           : await svgToRaster(
-              await renderMermaid(diagram.code, { svgTextLabels: true })
+              await renderMermaid(diagram.code, {
+                svgTextLabels: true,
+                theme: 'light',
+              })
             );
       slide.addImage({
         data: raster.dataUrl,

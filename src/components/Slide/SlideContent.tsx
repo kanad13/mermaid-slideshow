@@ -34,15 +34,15 @@ interface SlideErrorProps {
 
 const SlideError = ({ heading, message, source, variant }: SlideErrorProps) => {
   if (variant === 'thumbnail') {
-    return <p className="text-xs text-red-600">{heading}</p>;
+    return <p className="text-xs font-medium text-red-600 dark:text-red-400">{heading}</p>;
   }
 
   return (
-    <div className="slide-error max-w-3xl w-full rounded-md border border-red-300 bg-red-50 p-4 text-center text-red-700">
-      <p className="font-medium">{heading}</p>
+    <div className="slide-error max-w-3xl w-full rounded-xl border border-red-200 bg-red-50 p-5 text-center text-red-700 dark:border-red-900/70 dark:bg-red-950/50 dark:text-red-300">
+      <p className="font-semibold">{heading}</p>
       <p className="mt-1 text-sm break-words">{message}</p>
       {source && (
-        <pre className="mt-2 max-h-48 overflow-auto rounded-md bg-gray-100 p-2 text-left text-xs text-gray-800 whitespace-pre-wrap break-words">
+        <pre className="mt-3 max-h-48 overflow-auto rounded-lg border border-red-200/70 bg-white/80 p-3 text-left text-xs text-slate-800 whitespace-pre-wrap break-words dark:border-red-900/60 dark:bg-slate-950/80 dark:text-slate-200">
           {source}
         </pre>
       )}
@@ -71,7 +71,8 @@ const MermaidSlide = ({ diagram, variant, onSettled }: SlideContentProps) => {
   useEffect(() => {
     let current = true;
     setResult({ state: 'loading' });
-    renderMermaid(diagram.code).then(
+    // Print pages always render in light mode even when the browser prefers dark mode (ADR-010).
+    renderMermaid(diagram.code, variant === 'print' ? { theme: 'light' } : undefined).then(
       (svg) => current && setResult({ state: 'ready', svg }),
       (error: unknown) =>
         current && setResult({ state: 'error', message: errorMessage(error) })
@@ -79,7 +80,7 @@ const MermaidSlide = ({ diagram, variant, onSettled }: SlideContentProps) => {
     return () => {
       current = false;
     };
-  }, [diagram.code]);
+  }, [diagram.code, variant]);
 
   useSettledCallback(result.state, onSettled);
 
@@ -89,7 +90,7 @@ const MermaidSlide = ({ diagram, variant, onSettled }: SlideContentProps) => {
       data-slide-state={result.state}
     >
       {result.state === 'loading' && (
-        <p className="text-gray-500 text-sm">Rendering diagram...</p>
+        <p className="text-sm text-slate-500 dark:text-slate-400">Rendering diagram...</p>
       )}
       {result.state === 'error' && (
         <SlideError
