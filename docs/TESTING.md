@@ -10,14 +10,13 @@ The repository runs two test layers and a set of static and repository checks:
 | Layer                 | Tools                                                                         | What it proves                                                                                                       |
 | --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
 | Unit and component    | Vitest, React Testing Library, jsdom, V8 coverage                             | Parsing, hooks, React state, error cards, export menu and print-readiness logic, with Mermaid mocked                 |
-| Browser               | Playwright Chromium against `dist/`, `offline-package/`, and the Docker image | Real Mermaid rendering, layout, navigation, image states, hostile input, network isolation, PDF and PowerPoint files |
+| Browser               | Playwright Chromium against `dist/`, `offline-package/`, and the Docker image | Real Mermaid rendering, layout, navigation, image states, hostile input, CSP enforcement, network isolation, PDF and PowerPoint files |
 | Offline server        | `node:test` with the real Node and Python launchers                           | Serving, script types, query handling, path containment, and the loopback-only default over HTTP                     |
 | Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links                              |
 
 The unit setup mocks Mermaid and returns a trivial SVG, so only the browser layer proves rendering,
-real layout, print output, and downloads. CSP checks are tracked in [WORKPLAN.md](WORKPLAN.md);
-Windows launcher, Firefox, and WebKit CI jobs are deferred in
-[DECISIONS.md](DECISIONS.md#ideas-not-built).
+real layout, CSP enforcement, print output, and downloads. Windows launcher, Firefox, and WebKit CI
+jobs are deferred in [DECISIONS.md](DECISIONS.md#ideas-not-built).
 
 ## Evidence by change type
 

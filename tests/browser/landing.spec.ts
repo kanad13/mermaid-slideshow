@@ -74,3 +74,49 @@ test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape'
   await page.keyboard.press('Escape');
   await expect(legalDialog).toHaveCount(0);
 });
+
+test('enforces a strict Content Security Policy that blocks inline script execution', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  const cspMeta = page.locator('meta[http-equiv="Content-Security-Policy"]');
+  await expect(cspMeta).toHaveCount(1);
+  const csp = await cspMeta.getAttribute('content');
+  expect(csp).toBeTruthy();
+  expect(csp).toContain("script-src 'self'");
+  expect(csp).toContain("object-src 'none'");
+  expect(csp).toContain("base-uri 'none'");
+
+  // Prove the browser actually enforces the policy rather than only checking meta text.
+  const result = await page.evaluate(
+    () =>
+      new Promise<{ executed: boolean; violationDirective: string }>((resolve) => {
+        let violationDirective = '';
+        const finish = () =>
+          resolve({
+            executed: '__cspInlineProbe' in window,
+            violationDirective,
+          });
+        const timer = window.setTimeout(finish, 250);
+        document.addEventListener(
+          'securitypolicyviolation',
+          (event) => {
+            violationDirective =
+              event.effectiveDirective || event.violatedDirective;
+            window.clearTimeout(timer);
+            finish();
+          },
+          { once: true }
+        );
+
+        const script = document.createElement('script');
+        script.textContent = 'window.__cspInlineProbe = true;';
+        document.head.appendChild(script);
+        script.remove();
+      })
+  );
+
+  expect(result.executed).toBe(false);
+  expect(result.violationDirective).toMatch(/script-src/);
+});

@@ -42,6 +42,9 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Security
 
+- Production builds inject a `<meta>` Content Security Policy (`script-src 'self'`, `object-src
+  'none'`, `base-uri 'none'`) across the web app, offline package, and Docker image so injected
+  inline scripts cannot execute.
 - Mermaid 12 replaces Mermaid 11. Together with DOMPurify and `uuid` updates, this fixes advisories
   for HTML and CSS injection through diagram source, prototype pollution in KaTeX, and denial of
   service.

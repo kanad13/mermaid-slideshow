@@ -1,14 +1,47 @@
 /// <reference types="vitest" />
 /**
  * Builds the web app (root-relative assets) and, with `--mode offline`, the offline package
- * (relative assets, so it works from any folder). Also configures Vitest and its coverage thresholds.
+ * (relative assets, so it works from any folder). Injects a build-time Content Security Policy
+ * meta tag so web, offline, and Docker channels share one policy without breaking Vite dev HMR.
+ * Also configures Vitest and its coverage thresholds.
  */
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import { fileURLToPath, URL } from 'node:url'
 
+// Mermaid injects inline SVG <style> rules, PowerPoint export rasterizes SVG blobs and data URLs,
+// and user Markdown may reference remote images; scripts stay restricted to bundled origin files.
+const CONTENT_SECURITY_POLICY = [
+  "default-src 'self'",
+  "script-src 'self'",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https: http:",
+  "font-src 'self' data:",
+  "connect-src 'self' blob: data:",
+  "object-src 'none'",
+  "base-uri 'none'",
+  "form-action 'none'",
+].join('; ')
+
+const injectBuildCsp = () => ({
+  name: 'inject-build-csp',
+  apply: 'build',
+  transformIndexHtml() {
+    return [
+      {
+        tag: 'meta',
+        attrs: {
+          'http-equiv': 'Content-Security-Policy',
+          content: CONTENT_SECURITY_POLICY,
+        },
+        injectTo: 'head-prepend',
+      },
+    ]
+  },
+})
+
 export default defineConfig(({ mode }) => ({
-  plugins: [react()],
+  plugins: [react(), injectBuildCsp()],
   base: mode === 'offline' ? './' : '/',
   root: fileURLToPath(new URL('..', import.meta.url)),
   css: {

@@ -25,21 +25,18 @@ and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notic
 - A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
   result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Inject one build-time `<meta http-equiv="Content-Security-Policy">` tag via
-`config/vite.config.js` so web, offline, and Docker all share it without breaking `npm run dev`,
-and add a browser test that fails if the policy is missing or weak.
+**Next action:** Open a generated `.pptx` in Keynote and Google Slides (plus PowerPoint if
+available), record the result in [TESTING.md](TESTING.md#release-evidence), run `npm run
+validate:all` and `npm run test:docker`, and tag `v1.7.0` after maintainer approval.
 
 **Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
 needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Inject one build-time `<meta http-equiv="Content-Security-Policy">` tag via `config/vite.config.js`
-   so web, offline, and Docker all share it without breaking `npm run dev`, and add a browser test
-   that fails if the policy is missing or weak — the next action.
-2. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
+1. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
    `npm update cross-spawn` on or after 2026-12-13, full release gate (`npm run validate:all` and
-   `npm run test:docker`), and tag `v1.7.0` after maintainer approval.
+   `npm run test:docker`), and tag `v1.7.0` after maintainer approval — the next action.
 
 ## Next milestone: theme
 
