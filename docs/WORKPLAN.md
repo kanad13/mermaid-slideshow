@@ -32,24 +32,22 @@ accurate React-rendered privacy and legal notices.
 - A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
   result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Implement native OS light/dark theming (CSS, Tailwind print-isolated media
-variant, and serialized OS-aware Mermaid rendering with light exports), then execute the full
-landing-page and viewer UI redesign.
+**Next action:** Open a generated `.pptx` in Keynote and Google Slides (plus PowerPoint if
+available) and record the result in [TESTING.md](TESTING.md#release-evidence), then follow
+[DEPLOYMENT.md](DEPLOYMENT.md#release-operation) to optionally run `npm update cross-spawn` (on or
+after 2026-12-13), bump `package.json` and `package-lock.json` to `1.7.0`, finalize `CHANGELOG.md`,
+run `npm run validate:all` and `npm run test:docker`, merge to `master`, and tag `v1.7.0` after
+maintainer approval.
 
 **Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
 needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Native OS light/dark theme across CSS, Tailwind, and Mermaid 12 rendering (with light PDF/PPTX
-   export isolation and browser tests).
-2. Full light/dark UI redesign of the landing page, Editor, and Viewer with PDF and PowerPoint
-   export advertised in both headers (operated from the viewer) and updated test coverage.
-3. Full repository evergreen sync (`repo-evergreen-sync`) and verification gates.
-4. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
+1. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
    `npm update cross-spawn` on or after 2026-12-13, bump `package.json` and `package-lock.json` to
    `1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
-   `master`, and tag `v1.7.0` after maintainer approval.
+   `master`, and tag `v1.7.0` after maintainer approval — the next action.
 
 ## Backlog
 

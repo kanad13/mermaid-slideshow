@@ -25,11 +25,18 @@ describe('App', () => {
     expect(screen.getByRole('button', { name: /start slideshow/i })).toBeInTheDocument();
   });
 
-  it('has correct initial state', () => {
+  it('starts in editor mode without viewer controls mounted', () => {
     render(<App />);
 
-    expect(screen.queryByText(/diagram counter/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: /grid view/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /back to editor/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /export pdf \/ pptx/i })
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: /^grid$/i })
+    ).not.toBeInTheDocument();
   });
 
   it('preserves editor Markdown when returning from the viewer and allows re-entering after edits', async () => {

@@ -121,6 +121,44 @@ describe('renderMermaid', () => {
     ]);
   });
 
+  it('places the SVG text-label directive after YAML front matter', async () => {
+    const diagram = [
+      '---',
+      'config:',
+      '  theme: forest',
+      '---',
+      'flowchart TD',
+      '  A --> B',
+    ].join('\n');
+
+    await renderMermaid(diagram, { svgTextLabels: true, theme: 'light' });
+
+    const renderedSource = vi.mocked(mermaid.render).mock.calls[0]?.[1];
+    expect(renderedSource).toBe(
+      [
+        '---',
+        'config:',
+        '  theme: forest',
+        '---',
+        '%%{init: {"htmlLabels": false, "flowchart": {"htmlLabels": false}}}%%',
+        'flowchart TD',
+        '  A --> B',
+      ].join('\n')
+    );
+  });
+
+  it('recovers the render queue after a malformed diagram fails', async () => {
+    vi.mocked(mermaid.render)
+      .mockRejectedValueOnce(new Error('Syntax error'))
+      .mockResolvedValueOnce({ svg: '<svg>recovered</svg>', diagramType: 'flowchart' });
+
+    const failed = renderMermaid('broken');
+    const recovered = renderMermaid('flowchart TD\n  A --> B');
+
+    await expect(failed).rejects.toThrow('Syntax error');
+    await expect(recovered).resolves.toBe('<svg>recovered</svg>');
+  });
+
   it('rejects empty diagram blocks', async () => {
     await expect(renderMermaid('   \n  ')).rejects.toThrow(
       'This Mermaid block is empty.'

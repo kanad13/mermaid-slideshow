@@ -49,7 +49,7 @@ export const ActionButtons = ({
       </div>
 
       <div className="flex flex-wrap items-center gap-3">
-        {hasSlides && (
+        {hasSlides && slideCount > 0 && (
           <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
             {slideCount} {slideCount === 1 ? 'slide' : 'slides'} ready
           </span>

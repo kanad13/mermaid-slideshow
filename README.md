@@ -2,8 +2,8 @@
 
 Mermaid Slides turns Mermaid diagrams and Markdown images into a browser-based slide deck. Load a
 Markdown file, paste Markdown, or open the sample; the app extracts slides and presents them with
-keyboard navigation, a grid view, titles, and viewer settings. Export the deck as a PDF or a
-PowerPoint file without leaving the browser.
+keyboard navigation, a grid view, titles, viewer settings, and native OS light/dark theme support.
+Export the deck as a light PDF or PowerPoint file without leaving the browser.
 
 [Live app](https://mermaid-slides.com/) ·
 [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) ·
@@ -81,7 +81,8 @@ for desktop use; narrow mobile controls are not currently a supported layout.
 
 ## Export
 
-Open **Export** in the viewer header.
+Open **Export PDF / PPTX** in the viewer header. Both exports always use light slides and Mermaid's
+light theme, even when your operating system is in dark mode.
 
 | Format     | What you get                                                                                                         | How it works                                           |
 | ---------- | -------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------ |

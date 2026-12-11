@@ -96,8 +96,8 @@ Prerequisites:
 - **unzip:** inspects generated PowerPoint files; macOS and Linux include it.
 
 The harness in [`tests/browser/harness.ts`](../tests/browser/harness.ts) loads decks through the real
-file input, aborts every request that leaves the serving origin, records page errors, and fails any
-test that raised one. Export tests stub `window.print` to record how many slides were still loading
+file input, aborts every request that leaves the serving origin, records page errors and unexpected
+CSP `securitypolicyviolation` events, and fails any test that raised one. Export tests stub `window.print` to record how many slides were still loading
 when printing started, then generate the PDF with Chromium's print engine.
 
 Each browser assertion fails when the behavior it protects breaks. Loose Mermaid security,

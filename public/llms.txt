@@ -8,6 +8,7 @@
 - The nearest heading above a diagram or image becomes its slide title.
 - PDF export prints one 16:9 page per slide through the browser's print dialog.
 - PowerPoint export downloads a `.pptx` file with editable titles and one picture per slide.
+- The UI and Mermaid diagrams follow the OS light/dark color scheme natively, while PDF and PowerPoint exports stay light.
 - The app has no account, analytics, or tracking, and stores nothing in browser storage or cookies.
 - It is also available as an offline package (Python or Node.js launcher) and a Docker image.
 

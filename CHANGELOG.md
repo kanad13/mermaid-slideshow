@@ -8,6 +8,9 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 - The landing page describes the tool to search engines and AI assistants through structured data,
   a static summary, `robots.txt`, `sitemap.xml`, and `llms.txt`.
+- Native OS light/dark theme support adapts the interface and Mermaid 12 diagrams (`redux-dark-color`)
+  automatically via `prefers-color-scheme` with zero browser storage or CSP relaxation, while
+  keeping PDF and PowerPoint exports light.
 - The Docker image is also published to GitHub Packages as `ghcr.io/kanad13/mermaid-slideshow`.
 - Export the deck as a PDF through the browser print dialog, with one numbered 16:9 page per slide.
 - Export the deck as a PowerPoint (`.pptx`) file with editable titles and one picture per slide.
@@ -54,6 +57,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Changed
 
+- Redesigned the landing page, Editor, and Viewer for native light and dark themes: the Markdown
+  workspace now sits above the fold with live ready-slide counts, PDF and PowerPoint export are
+  advertised prominently in both headers (`Export PDF / PPTX` in the viewer header), and offline,
+  Docker, and VS Code distribution links sit cleanly below the workspace.
 - The Privacy Notice and Legal Notice render as accessible React dialogs that close with Escape,
   disclose Cloudflare and GitHub Pages hosting plus remote image requests accurately, and use
   GitHub Issues for contact; landing-page copy now says "Load" instead of "Upload" and "No

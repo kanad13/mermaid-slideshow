@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import {
   FIXTURE_DECK,
   FIXTURE_SLIDE_COUNT,
+  FIXTURE_TITLES,
   expect,
   loadMarkdownFile,
   loadMarkdownText,
@@ -180,9 +181,10 @@ test.describe('native OS dark theme', () => {
     const pptxPath = testInfo.outputPath('dark-os-deck.pptx');
     await file.saveAs(pptxPath);
 
+    const flowchartSlideNumber = FIXTURE_TITLES.indexOf('Flowchart diagram') + 1;
     const flowchartRels = execFileSync(
       'unzip',
-      ['-p', pptxPath, 'ppt/slides/_rels/slide1.xml.rels'],
+      ['-p', pptxPath, `ppt/slides/_rels/slide${flowchartSlideNumber}.xml.rels`],
       { encoding: 'utf8' }
     );
     const flowchartImage = flowchartRels.match(
