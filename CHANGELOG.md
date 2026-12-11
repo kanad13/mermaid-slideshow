@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.8.0] - 2026-12-11
+
 ### Changed
 
 - Rebuilt the landing page on a unified layout grid with section navigation, a one-click **Try Live Demo** button, bundled light/dark viewer and grid previews, a three-step workflow, a six-card feature overview, local/Docker/VS Code cards, and an interactive FAQ.
