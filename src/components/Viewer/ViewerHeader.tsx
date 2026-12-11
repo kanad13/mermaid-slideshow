@@ -31,8 +31,17 @@ export const ViewerHeader = ({
     timeout: autoHideEnabled ? 2000 : 0,
     initiallyVisible: true
   });
+  const isHidden = autoHideEnabled && !isVisible;
+  // Overlay when auto-hide is enabled so sliding the header off-screen gives slides full viewport height.
+  const positionClasses = autoHideEnabled ? 'absolute inset-x-0 top-0 z-30' : '';
+  const visibilityClasses = isHidden
+    ? '-translate-y-full pointer-events-none'
+    : 'translate-y-0';
+
   return (
-    <div className={`border-b shadow-sm transition-transform duration-300 bg-white border-gray-200 ${autoHideEnabled && !isVisible ? '-translate-y-full' : 'translate-y-0'}`}>
+    <header
+      className={`border-b shadow-sm transition-transform duration-300 bg-white border-gray-200 ${positionClasses} ${visibilityClasses}`}
+    >
       {/* Main Header */}
       <div className="px-6 py-4 flex items-center justify-between">
         <BackButton onBackToEditor={onBackToEditor} />
@@ -70,6 +79,6 @@ export const ViewerHeader = ({
         currentIndex={currentIndex}
         totalDiagrams={totalDiagrams}
       />
-    </div>
+    </header>
   );
 };

@@ -108,6 +108,31 @@ describe('Viewer', () => {
     expect(onBackToEditor).not.toHaveBeenCalled();
   });
 
+  it('closes the settings panel with Escape without leaving the viewer', () => {
+    const onBackToEditor = vi.fn();
+    renderViewer(onBackToEditor);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    expect(screen.getByText('Auto-hide Header')).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+
+    expect(screen.queryByText('Auto-hide Header')).not.toBeInTheDocument();
+    expect(onBackToEditor).not.toHaveBeenCalled();
+  });
+
+  it('switches the header into an overlay when auto-hide is enabled', () => {
+    renderViewer();
+
+    const header = screen.getByRole('banner');
+    expect(header.className).not.toContain('absolute');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByTestId('auto-hide-toggle'));
+
+    expect(header.className).toContain('absolute');
+  });
+
   it('prints only after every slide in the print deck has settled', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     renderViewer();

@@ -39,7 +39,7 @@ export const Viewer: React.FC<ViewerProps> = ({
   });
 
   return (
-    <div className={`h-screen flex flex-col relative bg-white`}>
+    <div className="h-screen flex flex-col relative overflow-hidden bg-white">
       <ViewerHeader
         diagrams={diagrams}
         currentIndex={currentIndex}
@@ -57,7 +57,7 @@ export const Viewer: React.FC<ViewerProps> = ({
         onShowTitlesToggle={setShowTitles}
       />
 
-      <div className="flex min-h-0 flex-1 flex-col bg-white">
+      <main className="flex min-h-0 flex-1 flex-col bg-white">
         {isGridView ? (
           <GridView
             diagrams={diagrams}
@@ -71,7 +71,7 @@ export const Viewer: React.FC<ViewerProps> = ({
             showTitles={showTitles}
           />
         )}
-      </div>
+      </main>
 
       {/* Keyboard shortcuts help - only show in single view */}
       {!isGridView && <KeyboardShortcutsHelp currentIndex={currentIndex} />}

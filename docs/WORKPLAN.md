@@ -25,29 +25,26 @@ and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notic
 - A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
   result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Fix the auto-hide layout of the viewer header and make Escape close Settings
-without leaving the slideshow (`src/components/Viewer/ViewerHeader.tsx`,
-`src/components/Settings/SettingsPanel.tsx`, and tests).
+**Next action:** Replace the string-built privacy and legal modals in
+`src/components/Editor/Editor.tsx` with a shared React dialog matching
+[ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces),
+and apply the surgical landing-page copy fixes in `EditorHeader.tsx` and `Instructions.tsx`.
 
 **Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
 needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Fix the auto-hide layout of the viewer header so hiding it frees vertical space for slides, and
-   make Escape close `SettingsPanel` without exiting the slideshow
-   (`src/components/Viewer/ViewerHeader.tsx`, `src/components/Settings/SettingsPanel.tsx`, and
-   tests) — the next action.
-2. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with a
+1. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with a
    shared React dialog (closing on Escape and backdrop click) using the concise, honest text in
    [ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces)
    (no home postal address). In the same pass, make the surgical landing-page copy fixes in
    `EditorHeader.tsx` and `Instructions.tsx` ("Load" instead of "Upload", "No analytics or
-   tracking", and remove the redundant self-link to `mermaid-slides.com`).
-3. Inject one build-time `<meta http-equiv="Content-Security-Policy">` tag via `config/vite.config.js`
+   tracking", and remove the redundant self-link to `mermaid-slides.com`) — the next action.
+2. Inject one build-time `<meta http-equiv="Content-Security-Policy">` tag via `config/vite.config.js`
    so web, offline, and Docker all share it without breaking `npm run dev`, and add a browser test
    that fails if the policy is missing or weak.
-4. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
+3. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
    `npm update cross-spawn` on or after 2026-12-13, full release gate (`npm run validate:all` and
    `npm run test:docker`), and tag `v1.7.0` after maintainer approval.
 

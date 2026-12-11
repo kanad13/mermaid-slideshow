@@ -233,3 +233,43 @@ test('renders the bundled sample deck without errors or outside requests', async
   await expect(page.locator('.slide-svg > svg')).toHaveCount(8);
   expect(externalRequests).toEqual([]);
 });
+
+test('auto-hide header frees full slide height and Escape closes Settings in place', async ({
+  page,
+}) => {
+  await loadMarkdownText(
+    page,
+    '# Slide\n\n```mermaid\ngraph TD\n  A --> B\n```\n'
+  );
+  await waitForSlidesToSettle(page);
+
+  const viewport = page.viewportSize();
+  expect(viewport).toBeTruthy();
+
+  const main = page.getByRole('main');
+  const header = page.getByRole('banner');
+  const initialMainBox = await main.boundingBox();
+  expect(initialMainBox).toBeTruthy();
+  expect(initialMainBox!.y).toBeGreaterThan(0);
+
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await page.getByTestId('auto-hide-toggle').click();
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 1, name: 'Slide' })).toBeVisible();
+
+  const expandedMainBox = await main.boundingBox();
+  expect(expandedMainBox).toBeTruthy();
+  expect(expandedMainBox!.y).toBe(0);
+  expect(expandedMainBox!.height).toBe(viewport!.height);
+
+  // Wait for the 2s auto-hide timer and CSS transform to slide the header above the viewport.
+  await expect
+    .poll(async () => {
+      const box = await header.boundingBox();
+      return box ? box.y + box.height : 1;
+    })
+    .toBeLessThanOrEqual(0);
+});

@@ -19,6 +19,9 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 - Returning from the viewer to the editor now keeps the loaded or pasted Markdown instead of
   clearing it.
+- Turning on Auto-hide Header now gives slides the full viewport height instead of leaving a blank
+  top strip, and pressing Escape while Settings is open closes Settings without exiting the
+  slideshow.
 - Link previews show a picture of the app; the previous preview image returned 404.
 - The offline package and Docker image make every file readable, even when the working copy holds
   owner-only files.

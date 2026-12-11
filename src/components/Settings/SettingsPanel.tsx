@@ -2,7 +2,7 @@
  * Toggles viewer preferences (auto-hide header, slide titles), whose values live only in the Viewer's
  * React state. The app persists no settings, by the data-handling constraint in docs/DECISIONS.md.
  */
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Settings, X, Eye, EyeOff, Info, Type } from 'lucide-react';
 
 interface SettingsPanelProps {
@@ -20,38 +20,58 @@ export const SettingsPanel = ({
 }: SettingsPanelProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+    // Capture phase intercepts Escape before useKeyboardNavigation's window listener exits the viewer.
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        event.stopPropagation();
+        setIsOpen(false);
+      }
+    };
+    window.addEventListener('keydown', handleKeyDown, true);
+    return () => window.removeEventListener('keydown', handleKeyDown, true);
+  }, [isOpen]);
+
   const handleAbout = () => {
     window.open('https://github.com/kanad13/mermaid-slideshow', '_blank', 'noopener,noreferrer');
   };
 
   return (
     <div className="relative">
-      {/* Settings Button */}
       <button
+        type="button"
         onClick={() => setIsOpen(!isOpen)}
+        aria-expanded={isOpen}
+        aria-haspopup="dialog"
         className="flex items-center justify-center w-10 h-10 rounded-lg border transition-colors border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-700"
         title="Settings"
       >
         <Settings size={16} className="text-gray-500" />
       </button>
 
-      {/* Settings Panel */}
       {isOpen && (
         <>
-          {/* Backdrop */}
           <div 
             className="fixed inset-0 z-10" 
             onClick={() => setIsOpen(false)}
           />
           
-          {/* Panel */}
-          <div className="absolute right-0 top-full mt-2 w-80 rounded-lg border shadow-lg z-20 border-gray-200 bg-white">
-            {/* Header */}
+          <div
+            role="dialog"
+            aria-label="Settings"
+            className="absolute right-0 top-full mt-2 w-80 rounded-lg border shadow-lg z-20 border-gray-200 bg-white"
+          >
             <div className="flex items-center justify-between px-4 py-3 border-b border-gray-200">
               <h3 className="text-sm font-medium text-gray-900">
                 Settings
               </h3>
               <button
+                type="button"
+                aria-label="Close settings"
                 onClick={() => setIsOpen(false)}
                 className="p-1 rounded hover:bg-gray-100 text-gray-500"
               >
