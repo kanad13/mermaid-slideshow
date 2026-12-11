@@ -21,6 +21,7 @@ export interface FileUploadProps {
   onClear: () => void;
   hasMarkdown: boolean;
   hasSlides: boolean;
+  slideCount?: number;
 }
 
 // Navigation Props
@@ -73,6 +74,7 @@ export interface FileUploadActionButtonsProps {
   onClear: () => void;
   hasMarkdown: boolean;
   hasSlides: boolean;
+  slideCount?: number;
 }
 
 export interface StatusMessagesProps {

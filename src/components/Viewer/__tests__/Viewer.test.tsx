@@ -104,7 +104,7 @@ describe('Viewer', () => {
     const onBackToEditor = vi.fn();
     await renderViewer(onBackToEditor);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Export PDF / PPTX' }));
     const menu = screen.getByRole('menu', { name: 'Export deck' });
     fireEvent.keyDown(within(menu).getByRole('menuitem', { name: /PDF/ }), {
       key: 'Escape',
@@ -113,7 +113,7 @@ describe('Viewer', () => {
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     expect(onBackToEditor).not.toHaveBeenCalled();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Export PDF / PPTX' }));
     expect(screen.getByRole('menu', { name: 'Export deck' })).toBeInTheDocument();
     fireEvent.pointerDown(screen.getByRole('main'));
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
@@ -166,7 +166,7 @@ describe('Viewer', () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
     await renderViewer();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Export PDF / PPTX' }));
     fireEvent.click(screen.getByRole('menuitem', { name: /PDF/ }));
     expect(screen.getByRole('status')).toHaveTextContent('Preparing PDF...');
 

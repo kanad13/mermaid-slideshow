@@ -22,11 +22,18 @@ describe('KeyboardShortcutsHelp', () => {
     expect(screen.getByText('← → ↑ ↓ Navigate • ESC Exit')).toBeInTheDocument();
   });
 
-  it('applies light mode styles correctly', () => {
+  it('applies light and dark theme styles', () => {
     render(<KeyboardShortcutsHelp />);
 
     const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
-    expect(hint).toHaveClass('bg-white/80', 'border-gray-200', 'text-gray-600');
+    expect(hint).toHaveClass(
+      'bg-white/90',
+      'border-slate-200',
+      'text-slate-600',
+      'dark:bg-slate-900/90',
+      'dark:border-slate-700',
+      'dark:text-slate-300'
+    );
   });
 
   it('auto-hides after 3 seconds', () => {

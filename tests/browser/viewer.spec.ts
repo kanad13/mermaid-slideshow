@@ -258,7 +258,7 @@ test('auto-hide header frees full slide height and Settings/Export dismiss on Es
   expect(initialMainBox!.y).toBeGreaterThan(0);
 
   // Clicking on the slide stage dismisses Export and Settings even in default mode.
-  await page.getByRole('button', { name: 'Export' }).click();
+  await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();
   await expect(page.getByRole('menu', { name: 'Export deck' })).toBeVisible();
   await main.click({ position: { x: 100, y: 100 } });
   await expect(page.getByRole('menu', { name: 'Export deck' })).toHaveCount(0);

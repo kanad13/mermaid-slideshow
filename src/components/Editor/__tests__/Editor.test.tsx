@@ -176,7 +176,7 @@ describe('Editor', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('keeps landing-page privacy wording aligned with ADR-080', () => {
+  it('keeps landing-page privacy wording aligned with ADR-080 and links offline and VS Code channels below the workspace', () => {
     renderControlledEditor();
 
     expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
@@ -184,5 +184,41 @@ describe('Editor', () => {
       screen.queryByText(/no analytics or data collection/i)
     ).not.toBeInTheDocument();
     expect(screen.getByText(/no analytics or tracking/i)).toBeInTheDocument();
+
+    expect(
+      screen.getByRole('link', { name: /download offline package/i })
+    ).toHaveAttribute(
+      'href',
+      'https://github.com/kanad13/mermaid-slideshow/releases/latest'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Mermaid Slideshow' })
+    ).toHaveAttribute(
+      'href',
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Markdown Presentation Tool' })
+    ).toHaveAttribute(
+      'href',
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool'
+    );
+  });
+
+  it('shows the ready slide count as Markdown is loaded and cleared', () => {
+    renderControlledEditor();
+
+    expect(screen.queryByText(/slides? ready/i)).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: '# One\n\n```mermaid\ngraph TD\n  A --> B\n```\n' },
+    });
+    expect(screen.getByText('1 slide ready')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /load sample/i }));
+    expect(screen.getByText('9 slides ready')).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: /clear input/i }));
+    expect(screen.queryByText(/slides? ready/i)).not.toBeInTheDocument();
   });
 });

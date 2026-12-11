@@ -1,8 +1,7 @@
 /**
- * Offers PDF and PowerPoint export of the whole deck and announces progress and failures.
- *
- * PDF uses the browser's print dialog ("Save as PDF"), which keeps diagrams as vector graphics with
- * selectable text. PowerPoint is assembled in the page and downloaded as a `.pptx` file.
+ * Offers PDF and PowerPoint export of the whole deck from the viewer header and announces progress
+ * and failures. PDF uses the browser print dialog ("Save as PDF") so diagrams stay vector graphics
+ * with selectable text; PowerPoint is assembled in the page and downloaded as a `.pptx` file.
  */
 import { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
@@ -110,16 +109,16 @@ export const ExportMenu = ({
         disabled={isBusy}
         aria-haspopup="menu"
         aria-expanded={isOpen}
-        className="flex items-center space-x-2 px-4 py-2 rounded-lg border transition-all border-gray-200 bg-gray-50 hover:bg-gray-100 text-gray-600 disabled:opacity-50 disabled:cursor-wait"
+        className="flex items-center gap-2 rounded-lg border border-blue-200 bg-blue-50 px-3.5 py-2 text-sm font-medium text-blue-700 transition-colors hover:bg-blue-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 disabled:cursor-wait disabled:opacity-50 dark:border-blue-800/80 dark:bg-blue-950/60 dark:text-blue-300 dark:hover:bg-blue-900/60"
       >
-        <Download size={16} />
-        <span className="text-sm font-medium">Export</span>
+        <Download size={16} aria-hidden="true" />
+        <span>Export PDF / PPTX</span>
       </button>
 
       <p
         role="status"
         aria-live="polite"
-        className="absolute right-0 top-full mt-1 whitespace-nowrap text-xs text-gray-600"
+        className="absolute right-0 top-full mt-1 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400"
       >
         {status}
       </p>
@@ -128,14 +127,14 @@ export const ExportMenu = ({
         <div
           role="menu"
           aria-label="Export deck"
-          className="absolute right-0 top-full z-20 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+          className="absolute right-0 top-full z-20 mt-2 w-60 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
         >
           <button
             type="button"
             role="menuitem"
             autoFocus
             onClick={startPdf}
-            className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+            className="block w-full px-4 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 focus:bg-slate-100 focus:outline-none dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800"
           >
             PDF (print dialog)
           </button>
@@ -143,7 +142,7 @@ export const ExportMenu = ({
             type="button"
             role="menuitem"
             onClick={startPptx}
-            className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+            className="block w-full px-4 py-2 text-left text-sm text-slate-700 transition-colors hover:bg-slate-100 focus:bg-slate-100 focus:outline-none dark:text-slate-200 dark:hover:bg-slate-800 dark:focus:bg-slate-800"
           >
             PowerPoint (.pptx)
           </button>

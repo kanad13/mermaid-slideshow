@@ -1,42 +1,27 @@
 /**
- * Verifies the start-screen header wording, channel links, and absence of misleading upload text.
+ * Verifies the start-screen header wording, PDF and PowerPoint export advertising without a
+ * duplicate interactive export menu (ADR-020), and ADR-080 local-loading wording.
  */
 import { describe, expect, it } from 'vitest';
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { EditorHeader } from '../EditorHeader';
 
 describe('EditorHeader', () => {
-  it('shows the VS Code tools section', () => {
+  it('advertises PDF and PowerPoint export in the header without mounting an interactive export button', () => {
     render(<EditorHeader />);
 
-    expect(screen.getByText(/vs code tools/i)).toBeInTheDocument();
-    expect(
-      screen.getByText(/present mermaid-only or full markdown decks inside vs code/i)
-    ).toBeInTheDocument();
-  });
-
-  it('links to the live VS Code presentation tools', () => {
-    render(<EditorHeader />);
-
-    expect(
-      screen.getByRole('link', { name: 'Mermaid Slideshow' })
-    ).toHaveAttribute(
-      'href',
-      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow'
+    const header = screen.getByRole('banner');
+    expect(within(header).getByRole('heading', { level: 1 })).toHaveTextContent(
+      /PDF or PowerPoint/i
     );
-
-    expect(
-      screen.getByRole('link', { name: 'Markdown Presentation Tool' })
-    ).toHaveAttribute(
-      'href',
-      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool'
-    );
+    expect(within(header).getByText(/Vector PDF & PowerPoint \(\.pptx\) export in viewer/i)).toBeInTheDocument();
+    expect(within(header).queryByRole('button', { name: /export/i })).not.toBeInTheDocument();
   });
 
   it('describes local loading instead of uploading and omits the redundant self-link', () => {
     render(<EditorHeader />);
 
-    expect(screen.getByText(/^load/i)).toBeInTheDocument();
+    expect(screen.getByText(/^load a markdown file/i)).toBeInTheDocument();
     expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
     expect(screen.getByText(/nothing is uploaded/i)).toBeInTheDocument();
     expect(

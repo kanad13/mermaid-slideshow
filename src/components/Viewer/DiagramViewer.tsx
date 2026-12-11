@@ -8,8 +8,8 @@ import type { DiagramViewerProps } from '../../types/components';
 export const DiagramViewer = ({ diagram, showTitles = true }: DiagramViewerProps) => (
   <div className="flex min-h-0 flex-1 flex-col">
     {showTitles && diagram.title && (
-      <div className="flex-shrink-0 px-6 pt-8 pb-4 text-center">
-        <h1 className="inline-block border-b-2 border-blue-300 pb-3 text-3xl font-bold text-blue-600 break-words">
+      <div className="flex-shrink-0 px-6 pt-7 pb-3 text-center">
+        <h1 className="inline-block border-b-2 border-blue-500/40 pb-2.5 text-3xl font-bold tracking-tight text-slate-900 break-words dark:border-blue-400/40 dark:text-slate-100">
           {diagram.title}
         </h1>
       </div>

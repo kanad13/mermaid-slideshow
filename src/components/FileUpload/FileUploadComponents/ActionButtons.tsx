@@ -1,7 +1,8 @@
 /**
- * Holds the start-screen actions. Start Slideshow stays disabled until the text yields at least one
- * slide, because an empty viewer has nothing to navigate.
+ * Holds the start-screen file-loading and presentation controls. Start Slideshow stays disabled
+ * until the Markdown yields at least one slide, and displays the ready slide count when available.
  */
+import { BookOpen, FolderOpen, Play, Trash2 } from 'lucide-react';
 import type { FileUploadActionButtonsProps } from '../../../types/components';
 
 export const ActionButtons = ({
@@ -9,57 +10,62 @@ export const ActionButtons = ({
   onViewDiagrams,
   onClear,
   hasMarkdown,
-  hasSlides
+  hasSlides,
+  slideCount = 0,
 }: FileUploadActionButtonsProps) => {
   return (
-    <div className="flex gap-4 w-full">
-      {/* Load Content Box */}
-      <div className="flex-1 flex flex-col gap-3 p-4 border rounded-lg bg-gray-50 border-gray-200">
-        <h3 className="text-sm font-semibold text-gray-700 text-center mb-1">Load Content</h3>
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex flex-wrap items-center gap-2.5">
         <label
           htmlFor="fileInput"
-          className="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg cursor-pointer transition-colors text-center"
+          className="inline-flex cursor-pointer items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-100 focus-within:ring-2 focus-within:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          Choose File
+          <FolderOpen size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <span>Choose File</span>
         </label>
-        
-        <div className="text-center text-xs text-gray-500 font-medium">OR</div>
-        
+
         <button
+          type="button"
           onClick={onLoadSample}
-          className="px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors"
+          className="inline-flex items-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          Load Sample
+          <BookOpen size={16} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <span>Load Sample</span>
         </button>
-      </div>
-      
-      {/* Actions Box */}
-      <div className="flex-1 flex flex-col gap-3 p-4 border rounded-lg bg-gray-50 border-gray-200">
-        <h3 className="text-sm font-semibold text-gray-700 text-center mb-1">Actions</h3>
+
         <button
-          onClick={onViewDiagrams}
-          disabled={!hasSlides}
-          className={`px-4 py-2 rounded-lg transition-colors ${
-            hasSlides
-              ? 'bg-rose-500 hover:bg-rose-600 text-white'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
-          }`}
-        >
-          Start Slideshow
-        </button>
-        
-        <div className="text-center text-xs text-gray-500 font-medium">OR</div>
-        
-        <button
+          type="button"
           onClick={onClear}
           disabled={!hasMarkdown}
-          className={`px-4 py-2 rounded-lg transition-colors ${
+          className={`inline-flex items-center gap-2 rounded-lg px-3.5 py-2.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
             hasMarkdown
-              ? 'bg-gray-800 hover:bg-gray-900 text-white'
-              : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+              ? 'border border-slate-200 text-slate-600 hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-800 dark:text-slate-300 dark:hover:border-red-900/80 dark:hover:bg-red-950/40 dark:hover:text-red-300'
+              : 'cursor-not-allowed border border-transparent text-slate-400 dark:text-slate-600'
           }`}
         >
-          Clear Input
+          <Trash2 size={15} aria-hidden="true" />
+          <span>Clear Input</span>
+        </button>
+      </div>
+
+      <div className="flex flex-wrap items-center gap-3">
+        {hasSlides && (
+          <span className="text-xs font-medium text-slate-600 dark:text-slate-400">
+            {slideCount} {slideCount === 1 ? 'slide' : 'slides'} ready
+          </span>
+        )}
+        <button
+          type="button"
+          onClick={onViewDiagrams}
+          disabled={!hasSlides}
+          className={`inline-flex items-center justify-center gap-2 rounded-lg px-5 py-2.5 text-sm font-semibold shadow-sm transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
+            hasSlides
+              ? 'bg-blue-600 text-white hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500'
+              : 'cursor-not-allowed bg-slate-200 text-slate-400 shadow-none dark:bg-slate-800 dark:text-slate-500'
+          }`}
+        >
+          <Play size={16} aria-hidden="true" />
+          <span>Start Slideshow</span>
         </button>
       </div>
     </div>

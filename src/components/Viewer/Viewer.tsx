@@ -11,10 +11,10 @@ import { useKeyboardNavigation } from '../../hooks/useKeyboardNavigation';
 import { useViewerNavigation } from '../../hooks/useViewerNavigation';
 import { ViewerProps } from '../../types/components';
 
-export const Viewer: React.FC<ViewerProps> = ({ 
-  diagrams, 
+export const Viewer: React.FC<ViewerProps> = ({
+  diagrams,
   onBackToEditor,
-  autoHideEnabled = false
+  autoHideEnabled = false,
 }) => {
   const [autoHideState, setAutoHideState] = useState(autoHideEnabled);
   const [showTitles, setShowTitles] = useState(true);
@@ -26,7 +26,7 @@ export const Viewer: React.FC<ViewerProps> = ({
     goToFirst,
     goToLast,
     toggleGridView,
-    handleDiagramSelect
+    handleDiagramSelect,
   } = useViewerNavigation(diagrams.length);
 
   useKeyboardNavigation({
@@ -35,11 +35,11 @@ export const Viewer: React.FC<ViewerProps> = ({
     onNext: goToNext,
     onFirst: goToFirst,
     onLast: goToLast,
-    onEscape: onBackToEditor
+    onEscape: onBackToEditor,
   });
 
   return (
-    <div className="h-screen flex flex-col relative overflow-hidden bg-white">
+    <div className="relative flex h-screen flex-col overflow-hidden bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100">
       <ViewerHeader
         diagrams={diagrams}
         currentIndex={currentIndex}
@@ -57,7 +57,7 @@ export const Viewer: React.FC<ViewerProps> = ({
         onShowTitlesToggle={setShowTitles}
       />
 
-      <main className="flex min-h-0 flex-1 flex-col bg-white">
+      <main className="flex min-h-0 flex-1 flex-col bg-white dark:bg-slate-950">
         {isGridView ? (
           <GridView
             diagrams={diagrams}

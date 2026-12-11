@@ -26,7 +26,7 @@ export const ViewerHeader = ({
   autoHideEnabled = false,
   onAutoHideToggle,
   showTitles = true,
-  onShowTitlesToggle
+  onShowTitlesToggle,
 }: ViewerHeaderProps) => {
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isExportActive, setIsExportActive] = useState(false);
@@ -35,7 +35,7 @@ export const ViewerHeader = ({
   // Pause idle hiding while a header popover or export is active so open controls stay reachable.
   const { isVisible } = useAutoHide({
     timeout: autoHideEnabled && !hasOpenMenu ? 2000 : 0,
-    initiallyVisible: true
+    initiallyVisible: true,
   });
 
   const isHidden = autoHideEnabled && !hasOpenMenu && !isVisible;
@@ -48,9 +48,9 @@ export const ViewerHeader = ({
 
   return (
     <header
-      className={`border-b shadow-sm bg-white border-gray-200 ${autoHideClasses}`}
+      className={`border-b border-slate-200 bg-white/95 shadow-sm backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95 ${autoHideClasses}`}
     >
-      <div className="px-6 py-4 flex items-center justify-between">
+      <div className="flex items-center justify-between gap-4 px-6 py-3.5">
         <BackButton onBackToEditor={onBackToEditor} />
 
         <HeaderNavigation
@@ -62,15 +62,7 @@ export const ViewerHeader = ({
           onLast={onLast}
         />
 
-        <div className="flex items-center space-x-3">
-          <SettingsPanel
-            autoHideEnabled={autoHideEnabled}
-            onAutoHideToggle={onAutoHideToggle}
-            showTitles={showTitles}
-            onShowTitlesToggle={onShowTitlesToggle}
-            onOpenChange={setIsSettingsOpen}
-          />
-
+        <div className="flex items-center gap-2.5">
           <ExportMenu
             diagrams={diagrams}
             showTitles={showTitles}
@@ -80,6 +72,14 @@ export const ViewerHeader = ({
           <GridViewToggle
             isGridView={isGridView}
             onToggleGridView={onToggleGridView}
+          />
+
+          <SettingsPanel
+            autoHideEnabled={autoHideEnabled}
+            onAutoHideToggle={onAutoHideToggle}
+            showTitles={showTitles}
+            onShowTitlesToggle={onShowTitlesToggle}
+            onOpenChange={setIsSettingsOpen}
           />
         </div>
       </div>

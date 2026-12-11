@@ -9,7 +9,16 @@ import { FileInput } from './FileUploadComponents/FileInput';
 import { ActionButtons } from './FileUploadComponents/ActionButtons';
 import { FileUploadProps } from '../../types/components';
 
-export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoad, onFileError, onLoadSample, onViewDiagrams, onClear, hasMarkdown, hasSlides }) => {
+export const FileUpload: React.FC<FileUploadProps> = ({
+  onFileLoad,
+  onFileError,
+  onLoadSample,
+  onViewDiagrams,
+  onClear,
+  hasMarkdown,
+  hasSlides,
+  slideCount,
+}) => {
   const { isDragging, handleFileSelect, handleDragEvents } = useFileHandler();
 
   const handleFileSelectWrapper = (event: React.ChangeEvent<HTMLInputElement>): void => {
@@ -21,23 +30,21 @@ export const FileUpload: React.FC<FileUploadProps> = ({ onFileLoad, onFileError,
   };
 
   return (
-    <div className="space-y-4">
-      <DropZone 
-        isDragging={isDragging}
-        onDragOver={handleDragEvents.onDragOver}
-        onDragLeave={handleDragEvents.onDragLeave}
-        onDrop={handleDropWrapper}
-      >
-        <FileInput onFileSelect={handleFileSelectWrapper} />
-        <ActionButtons 
-          onLoadSample={onLoadSample}
-          onViewDiagrams={onViewDiagrams}
-          onClear={onClear}
-          hasMarkdown={hasMarkdown}
-          hasSlides={hasSlides}
-        />
-      </DropZone>
-
-    </div>
+    <DropZone
+      isDragging={isDragging}
+      onDragOver={handleDragEvents.onDragOver}
+      onDragLeave={handleDragEvents.onDragLeave}
+      onDrop={handleDropWrapper}
+    >
+      <FileInput onFileSelect={handleFileSelectWrapper} />
+      <ActionButtons
+        onLoadSample={onLoadSample}
+        onViewDiagrams={onViewDiagrams}
+        onClear={onClear}
+        hasMarkdown={hasMarkdown}
+        hasSlides={hasSlides}
+        slideCount={slideCount}
+      />
+    </DropZone>
   );
 };

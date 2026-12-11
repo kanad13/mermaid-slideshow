@@ -50,12 +50,12 @@ export const Editor: React.FC<EditorProps> = ({
   };
 
   return (
-    <div className="min-h-screen p-6 bg-gray-50">
-      <div className="max-w-4xl mx-auto">
-        <div className="rounded-lg shadow-lg p-6 bg-white">
+    <div className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
+      <div className="mx-auto max-w-5xl">
+        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
           <EditorHeader />
 
-          <div className="space-y-4">
+          <main className="space-y-5">
             <FileUpload
               onFileLoad={replaceText}
               onFileError={setFileError}
@@ -64,18 +64,16 @@ export const Editor: React.FC<EditorProps> = ({
               onClear={() => replaceText('')}
               hasMarkdown={hasMarkdown}
               hasSlides={diagrams.length > 0}
+              slideCount={diagrams.length}
             />
 
-            <MarkdownTextarea 
+            <MarkdownTextarea
               markdownText={markdownText}
               onTextChange={replaceText}
             />
 
-          </div>
-
-          <StatusMessages 
-            error={error}
-          />
+            <StatusMessages error={error} />
+          </main>
 
           <Instructions />
         </div>

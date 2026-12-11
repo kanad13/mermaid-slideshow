@@ -1,3 +1,6 @@
+/**
+ * Shows a brief keyboard-navigation hint pill on slide entry and hides it after 3 seconds.
+ */
 import { useState, useEffect } from 'react';
 
 interface KeyboardShortcutsHelpProps {
@@ -8,21 +11,24 @@ export const KeyboardShortcutsHelp = ({ currentIndex }: KeyboardShortcutsHelpPro
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    // Show hints when component mounts or currentIndex changes
     setIsVisible(true);
-    
+
     const timer = setTimeout(() => {
       setIsVisible(false);
-    }, 3000); // Hide after 3 seconds for better UX
+    }, 3000);
 
     return () => clearTimeout(timer);
-  }, [currentIndex]); // Reset visibility when navigating
+  }, [currentIndex]);
 
   return (
     <div className="fixed bottom-4 right-4 z-40">
-      <div className={`px-3 py-2 rounded-lg text-xs backdrop-blur-sm border transition-all duration-500 ${
-        isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2 pointer-events-none'
-      } bg-white/80 border-gray-200 text-gray-600`}>
+      <div
+        className={`rounded-lg border border-slate-200 bg-white/90 px-3 py-2 text-xs text-slate-600 shadow-sm backdrop-blur-sm transition-all duration-500 dark:border-slate-700 dark:bg-slate-900/90 dark:text-slate-300 ${
+          isVisible
+            ? 'translate-y-0 opacity-100'
+            : 'pointer-events-none translate-y-2 opacity-0'
+        }`}
+      >
         ← → ↑ ↓ Navigate • ESC Exit
       </div>
     </div>

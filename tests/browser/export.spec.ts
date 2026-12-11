@@ -67,7 +67,7 @@ test.describe('PDF export', () => {
     });
     await loadMarkdownFile(page, FIXTURE_DECK);
 
-    await page.getByRole('button', { name: 'Export' }).click();
+    await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();
     await page.getByRole('menuitem', { name: /PDF/ }).click();
     await expect(page.locator('html')).toHaveAttribute(
       'data-print-requested',
@@ -164,7 +164,7 @@ test.describe('PowerPoint export', () => {
     await loadMarkdownFile(page, FIXTURE_DECK);
 
     const download = page.waitForEvent('download', { timeout: 60_000 });
-    await page.getByRole('button', { name: 'Export' }).click();
+    await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();
     await page.getByRole('menuitem', { name: /PowerPoint/ }).click();
     const file = await download;
     expect(file.suggestedFilename()).toBe('mermaid-slides.pptx');

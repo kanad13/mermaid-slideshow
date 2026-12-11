@@ -18,10 +18,7 @@ export const LegalDialogs = () => {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);
 
-  const openNotice = (
-    kind: NoticeKind,
-    trigger: HTMLButtonElement
-  ) => {
+  const openNotice = (kind: NoticeKind, trigger: HTMLButtonElement) => {
     openerRef.current = trigger;
     setActiveNotice(kind);
   };
@@ -46,33 +43,40 @@ export const LegalDialogs = () => {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [activeNotice, closeNotice]);
 
-  const title =
-    activeNotice === 'privacy' ? 'Privacy Notice' : 'Legal Notice';
+  const title = activeNotice === 'privacy' ? 'Privacy Notice' : 'Legal Notice';
 
   return (
     <>
-      <footer className="mt-8 pt-4 border-t text-center text-sm border-gray-200 text-gray-500">
-        <div className="flex justify-center space-x-6">
+      <footer className="mt-8 border-t border-slate-200 pt-5 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="flex flex-wrap items-center justify-center gap-6">
           <button
             type="button"
             onClick={(event) => openNotice('privacy', event.currentTarget)}
-            className="hover:underline hover:text-gray-700"
+            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
           >
             Privacy Notice
           </button>
           <button
             type="button"
             onClick={(event) => openNotice('legal', event.currentTarget)}
-            className="hover:underline hover:text-gray-700"
+            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
           >
             Legal Notice
           </button>
+          <a
+            href={REPOSITORY_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+          >
+            GitHub Repository
+          </a>
         </div>
       </footer>
 
       {activeNotice && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/60 p-4 backdrop-blur-sm"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
               closeNotice();
@@ -83,9 +87,9 @@ export const LegalDialogs = () => {
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
-            className="bg-white rounded-lg shadow-lg max-w-2xl w-full max-h-[80vh] overflow-y-auto text-gray-900"
+            className="max-h-[80vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-slate-200 bg-white text-slate-900 shadow-2xl dark:border-slate-800 dark:bg-slate-900 dark:text-slate-100"
           >
-            <div className="sticky top-0 bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center">
+            <div className="sticky top-0 flex items-center justify-between border-b border-slate-200 bg-white/95 px-6 py-4 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/95">
               <h2 id={titleId} className="text-lg font-semibold">
                 {title}
               </h2>
@@ -94,73 +98,68 @@ export const LegalDialogs = () => {
                 type="button"
                 aria-label="Close dialog"
                 onClick={closeNotice}
-                className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-gray-700"
+                className="rounded-lg p-1.5 text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-slate-200"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div className="px-6 py-5 text-sm leading-relaxed space-y-4 text-gray-700">
+            <div className="space-y-4 px-6 py-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
               {activeNotice === 'privacy' ? (
                 <>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Last updated: {LAST_UPDATED}
                   </p>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       What stays on your device
                     </h3>
                     <p>
-                      Markdown parsing, Mermaid rendering, and PDF and PowerPoint
-                      exports run inside your browser. Mermaid Slides has no
-                      application backend, accounts, analytics, telemetry,
-                      cookies, or browser storage.
+                      Markdown parsing, Mermaid rendering, and PDF and PowerPoint exports run inside
+                      your browser. Mermaid Slides has no application backend, accounts, analytics,
+                      telemetry, cookies, or browser storage.
                     </p>
                   </section>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       Web hosting (mermaid-slides.com)
                     </h3>
                     <p>
-                      When you open the hosted web app, Cloudflare (CDN proxy)
-                      and GitHub Pages (static origin) receive your IP address
-                      and standard request metadata to deliver the site securely
-                      under Art. 6(1)(f) GDPR (legitimate interest). Both
-                      providers operate in the United States under the EU-U.S.
-                      Data Privacy Framework and standard contractual clauses.
-                      Running the offline package or Docker image avoids these
-                      hosting requests.
+                      When you open the hosted web app, Cloudflare (CDN proxy) and GitHub Pages
+                      (static origin) receive your IP address and standard request metadata to
+                      deliver the site securely under Art. 6(1)(f) GDPR (legitimate interest). Both
+                      providers operate in the United States under the EU-U.S. Data Privacy
+                      Framework and standard contractual clauses. Running the offline package or
+                      Docker image avoids these hosting requests.
                     </p>
                   </section>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       Remote images in your Markdown
                     </h3>
                     <p>
-                      If your Markdown references a remote image URL, your
-                      browser requests that image directly from the external
-                      host when showing the slide and again when building a
-                      PowerPoint export.
+                      If your Markdown references a remote image URL, your browser requests that
+                      image directly from the external host when showing the slide and again when
+                      building a PowerPoint export.
                     </p>
                   </section>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       Your rights and contact
                     </h3>
                     <p>
-                      Under the GDPR, you may request access, correction, or
-                      deletion of personal data, object to processing, or lodge
-                      a complaint with a supervisory authority. Controller:
-                      Kunal Pathak. For privacy questions, open an issue on{' '}
+                      Under the GDPR, you may request access, correction, or deletion of personal
+                      data, object to processing, or lodge a complaint with a supervisory authority.
+                      Controller: Kunal Pathak. For privacy questions, open an issue on{' '}
                       <a
                         href={ISSUES_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-600 underline hover:text-blue-800"
+                        className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                       >
                         GitHub Issues
                       </a>
@@ -170,36 +169,34 @@ export const LegalDialogs = () => {
                 </>
               ) : (
                 <>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500 dark:text-slate-400">
                     Last updated: {LAST_UPDATED}
                   </p>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">Maintainer</h3>
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">Maintainer</h3>
                     <p>Kunal Pathak</p>
                   </section>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">Purpose</h3>
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">Purpose</h3>
                     <p>
-                      Mermaid Slides is a free, non-commercial, open-source tool
-                      released under the MIT License for turning Markdown
-                      Mermaid diagrams and images into slides.
+                      Mermaid Slides is a free, non-commercial, open-source tool released under the
+                      MIT License for turning Markdown Mermaid diagrams and images into slides.
                     </p>
                   </section>
 
                   <section className="space-y-1">
-                    <h3 className="font-semibold text-gray-900">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       Contact and source code
                     </h3>
                     <p>
-                      For questions, bug reports, or legal inquiries, contact
-                      the maintainer via{' '}
+                      For questions, bug reports, or legal inquiries, contact the maintainer via{' '}
                       <a
                         href={ISSUES_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-600 underline hover:text-blue-800"
+                        className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                       >
                         GitHub Issues
                       </a>
@@ -208,7 +205,7 @@ export const LegalDialogs = () => {
                         href={REPOSITORY_URL}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-blue-600 underline hover:text-blue-800"
+                        className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
                       >
                         {REPOSITORY_URL}
                       </a>
