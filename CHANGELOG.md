@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the site icon (`favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`) to the clean
+  presentation-easel mark matching the app header, with automatic light/dark adaptation in
+  `favicon.svg`.
+
 ## [1.7.1] - 2026-12-11
 
 ### Fixed
