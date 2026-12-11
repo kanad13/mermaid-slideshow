@@ -33,11 +33,16 @@ test('describes the tool to crawlers before and after JavaScript runs', async ({
     isAccessibleForFree: true,
   });
 
-  // React replaced the static summary with the app.
+  // React replaced the static summary with the app and advertises export in the start header.
   await expect(
     page.getByRole('button', { name: /load sample/i })
   ).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
+  await expect(page.getByRole('banner')).toContainText(/PDF/i);
+  await expect(page.getByRole('banner')).toContainText(/PowerPoint/i);
+  await expect(
+    page.getByRole('banner').getByRole('button', { name: /export/i })
+  ).toHaveCount(0);
 });
 
 test('serves the preview image and crawler files', async ({ request }) => {

@@ -9,8 +9,8 @@ The repository runs three test layers and a set of static and repository checks:
 
 | Layer                 | Tools                                                                         | What it proves                                                                                                       |
 | --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
-| Unit and component    | Vitest, React Testing Library, jsdom, V8 coverage                             | Parsing, hooks, React state, error cards, export menu and print-readiness logic, with Mermaid mocked                 |
-| Browser               | Playwright Chromium against `dist/`, `offline-package/`, and the Docker image | Real Mermaid rendering, layout, navigation, image states, hostile input, CSP enforcement, network isolation, PDF and PowerPoint files |
+| Unit and component    | Vitest, React Testing Library, jsdom, V8 coverage                             | Parsing, hooks, React state, OS theme selection and render serialization, error cards, export menu and print-readiness logic, with Mermaid mocked |
+| Browser               | Playwright Chromium against `dist/`, `offline-package/`, and the Docker image | Real Mermaid rendering, layout, navigation, image states, native OS light/dark theme, hostile input, CSP enforcement, network isolation, and light PDF and PowerPoint files |
 | Offline server        | `node:test` with the real Node and Python launchers                           | Serving, script types, query handling, path containment, and the loopback-only default over HTTP                     |
 | Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links                              |
 
@@ -25,7 +25,7 @@ jobs are deferred in [DECISIONS.md](DECISIONS.md#ideas-not-built).
 | Parser, utility, or hook logic        | Focused Vitest test                                                                                   |
 | React state or interaction            | React Testing Library test using visible roles, labels, and outcomes                                  |
 | Successful Mermaid rendering          | Playwright with the real Mermaid library                                                              |
-| Layout, grid, auto-hide, or theme     | Playwright structural assertions and a targeted screenshot when needed                                |
+| Layout, grid, auto-hide, or theme     | Playwright structural and computed-style assertions (light and `colorScheme: 'dark'`) and a targeted screenshot when needed |
 | CSP, injection, or untrusted Markdown | Playwright against a production build with hostile input                                              |
 | Offline server                        | Start the real server and send normal and hostile HTTP requests                                       |
 | Workflow or release configuration     | Repository invariant test and actionlint                                                              |
@@ -101,8 +101,9 @@ test that raised one. Export tests stub `window.print` to record how many slides
 when printing started, then generate the PDF with Chromium's print engine.
 
 Each browser assertion fails when the behavior it protects breaks. Loose Mermaid security,
-string-built image markup, printing before slides settle, and HTML labels in PowerPoint pictures each
-make a test fail.
+string-built image markup, printing before slides settle, dark-mode styles leaking into PDF or
+PowerPoint exports, author frontmatter overrides lost to dark mode, and HTML labels in PowerPoint
+pictures each make a test fail.
 
 ## Browser and visual policy
 
