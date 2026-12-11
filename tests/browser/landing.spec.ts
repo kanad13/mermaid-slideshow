@@ -66,7 +66,8 @@ test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape'
   await page.getByRole('button', { name: 'Privacy Notice' }).click();
   const privacyDialog = page.getByRole('dialog', { name: 'Privacy Notice' });
   await expect(privacyDialog).toBeVisible();
-  await expect(privacyDialog).toContainText('Art. 6(1)(f) GDPR');
+  await expect(privacyDialog).toContainText('We hold no user data');
+  await expect(privacyDialog).toContainText('Cloudflare');
   await expect(privacyDialog).toContainText('remote image');
   await page.keyboard.press('Escape');
   await expect(privacyDialog).toHaveCount(0);

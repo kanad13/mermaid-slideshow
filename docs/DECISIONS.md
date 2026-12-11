@@ -244,20 +244,20 @@ and keeps public wording strictly aligned with what the code and hosting enforce
   (commercial services) does not apply while the site has no income, ads, donations, or affiliate
   links. The maintainer accepts the low administrative risk of omitting a home address rather than
   publishing private contact data.
-- **Privacy notice:** Because the hosting providers, Cloudflare (proxy) and GitHub Pages (origin),
-  receive every web visitor's IP address, the GDPR applies to `mermaid-slides.com`. The notice stays
-  short and covers:
-  - what stays on the user's device (Markdown parsing, Mermaid rendering, PDF and PowerPoint export;
-    no app cookies, browser storage, accounts, analytics, or uploads);
+- **Privacy notice:** Because the hosting providers, Cloudflare (CDN) and GitHub Pages (static
+  host), receive every web visitor's IP address, the app keeps a plain-language privacy notice
+  separate from the legal notice and covers:
+  - that the app holds no user data (local Markdown parsing, Mermaid rendering, and PDF/PowerPoint
+    export; no backend, accounts, analytics, tracking, cookies, or browser storage);
   - what leaves the device on the web channel (IP address and standard request metadata received by
-    Cloudflare and GitHub Pages for secure delivery under Art. 6(1)(f) GDPR, legitimate interest,
-    with US transfers under the EU-U.S. Data Privacy Framework and standard contractual clauses; the
-    offline package and Docker image avoid third-party hosting requests);
-  - remote image URLs in user Markdown (the browser requests those third-party hosts directly when
-    viewing and again when exporting PowerPoint);
-  - GDPR visitor rights (access, correction, deletion, objection, and complaint to a supervisory
-    authority), the controller's name and GitHub Issues contact (without a home address or personal
-    email), and the revision date.
+    Cloudflare and GitHub Pages to deliver the page; the offline package and Docker image avoid
+    these hosting requests);
+  - remote image URLs in user Markdown (requested directly by the user's browser when viewing and
+    again when exporting PowerPoint, never visible to Mermaid Slides because the complete app runs
+    in the browser);
+  - GitHub Issues as the contact channel for any questions, plus the revision date. By explicit
+    maintainer decision, formal GDPR boilerplate (such as Art. 6(1)(f) citations and supervisory
+    authority complaint text) is omitted because the project collects and holds no user data.
 - **Claim wording:** Public text states only what the code or hosting enforces. "Nothing is
   uploaded", "no account, analytics, or tracking", and "the app stores nothing in browser storage or
   cookies" hold. Unqualified "no data collection" and "never leaves your browser" do not, because

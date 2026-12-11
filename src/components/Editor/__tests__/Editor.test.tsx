@@ -121,11 +121,13 @@ describe('Editor', () => {
     const dialog = screen.getByRole('dialog', { name: 'Privacy Notice' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(dialog).not.toHaveTextContent('## Privacy Policy');
+    expect(dialog).toHaveTextContent(/We hold no user data/i);
     expect(dialog).toHaveTextContent(/Cloudflare/i);
     expect(dialog).toHaveTextContent(/GitHub Pages/i);
-    expect(dialog).toHaveTextContent(/Art\. 6\(1\)\(f\) GDPR/i);
     expect(dialog).toHaveTextContent(/remote image/i);
+    expect(dialog).toHaveTextContent(/we never see them/i);
     expect(dialog).toHaveTextContent(/PDF and PowerPoint/i);
+    expect(dialog).toHaveTextContent(/GitHub Issues/i);
     expect(dialog).toHaveTextContent(/Last updated:/i);
     expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
 
@@ -190,6 +192,12 @@ describe('Editor', () => {
     ).toHaveAttribute(
       'href',
       'https://github.com/kanad13/mermaid-slideshow/releases/latest'
+    );
+    expect(
+      screen.getByRole('link', { name: /docker image/i })
+    ).toHaveAttribute(
+      'href',
+      'https://hub.docker.com/r/kunalpathak13/mermaid-slides'
     );
     expect(
       screen.getByRole('link', { name: 'Mermaid Slideshow' })

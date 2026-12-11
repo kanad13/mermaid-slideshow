@@ -82,7 +82,14 @@ export const Instructions = () => {
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
               ·
             </span>
-            <span className="whitespace-nowrap">Docker image</span>
+            <a
+              href="https://hub.docker.com/r/kunalpathak13/mermaid-slides"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="whitespace-nowrap font-medium text-blue-600 hover:underline dark:text-blue-400"
+            >
+              Docker image
+            </a>
           </div>
         </div>
 

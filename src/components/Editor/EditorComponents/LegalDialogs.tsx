@@ -113,12 +113,13 @@ export const LegalDialogs = () => {
 
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">
-                      What stays on your device
+                      We hold no user data
                     </h3>
                     <p>
-                      Markdown parsing, Mermaid rendering, and PDF and PowerPoint exports run inside
-                      your browser. Mermaid Slides has no application backend, accounts, analytics,
-                      telemetry, cookies, or browser storage.
+                      Markdown parsing, Mermaid rendering, and PDF and PowerPoint exports run
+                      locally inside your browser. Mermaid Slides has no backend, accounts,
+                      analytics, tracking, cookies, or browser storage. We do not collect or store
+                      any personal data.
                     </p>
                   </section>
 
@@ -127,12 +128,10 @@ export const LegalDialogs = () => {
                       Web hosting (mermaid-slides.com)
                     </h3>
                     <p>
-                      When you open the hosted web app, Cloudflare (CDN proxy) and GitHub Pages
-                      (static origin) receive your IP address and standard request metadata to
-                      deliver the site securely under Art. 6(1)(f) GDPR (legitimate interest). Both
-                      providers operate in the United States under the EU-U.S. Data Privacy
-                      Framework and standard contractual clauses. Running the offline package or
-                      Docker image avoids these hosting requests.
+                      When you open the hosted web app, Cloudflare (CDN) and GitHub Pages (static
+                      host) receive your IP address and standard request metadata to deliver the
+                      page. Running the offline package or Docker image avoids these hosting
+                      requests.
                     </p>
                   </section>
 
@@ -141,20 +140,19 @@ export const LegalDialogs = () => {
                       Remote images in your Markdown
                     </h3>
                     <p>
-                      If your Markdown references a remote image URL, your browser requests that
+                      If your Markdown links to a remote image URL, your browser requests that
                       image directly from the external host when showing the slide and again when
-                      building a PowerPoint export.
+                      building a PowerPoint export. Because the entire app runs inside your
+                      browser, those requests go directly from your browser and we never see them.
                     </p>
                   </section>
 
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">
-                      Your rights and contact
+                      Questions
                     </h3>
                     <p>
-                      Under the GDPR, you may request access, correction, or deletion of personal
-                      data, object to processing, or lodge a complaint with a supervisory authority.
-                      Controller: Kunal Pathak. For privacy questions, open an issue on{' '}
+                      For any questions, raise an issue on{' '}
                       <a
                         href={ISSUES_URL}
                         target="_blank"
@@ -182,7 +180,8 @@ export const LegalDialogs = () => {
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">Purpose</h3>
                     <p>
                       Mermaid Slides is a free, non-commercial, open-source tool released under the
-                      MIT License for turning Markdown Mermaid diagrams and images into slides.
+                      MIT License for turning Markdown Mermaid diagrams and images into slides,
+                      PDFs, and PowerPoint decks.
                     </p>
                   </section>
 
@@ -191,7 +190,7 @@ export const LegalDialogs = () => {
                       Contact and source code
                     </h3>
                     <p>
-                      For questions, bug reports, or legal inquiries, contact the maintainer via{' '}
+                      For questions, bug reports, or legal inquiries, raise an issue on{' '}
                       <a
                         href={ISSUES_URL}
                         target="_blank"
