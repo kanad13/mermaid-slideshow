@@ -191,39 +191,50 @@ documented `docker run` publishes the port as `127.0.0.1:3000:3000`.
 
 ### Selected approach
 
-The maintainer lives in Germany and the web app is public, so German and EU rules apply even though
-the app is free and earns nothing.
+The maintainer lives in Germany and the web app is public, so German and EU rules are evaluated even
+though the app is free and earns nothing. The app publishes concise, transparent notices in React
+dialogs and keeps public wording strictly aligned with what the code and hosting do.
 
-- **Legal notice:** § 18(1) of the state media treaty
-  ([MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18)) applies to every public site
-  that does not serve only personal or family purposes. The notice names the maintainer and gives a
-  postal address in Germany where legal mail reaches them. A post-office box does not qualify; a
-  c/o address qualifies only when mail delivered there reaches the maintainer. An email address
-  also covers § 5 DDG, which applies if the site ever carries ads, donations, or affiliate links.
-- **Privacy notice:** The hosting providers, Cloudflare (proxy) and GitHub Pages (origin), receive
-  every visitor's IP address, and the maintainer chose them, so the GDPR applies and the maintainer
-  is the controller. The notice names the controller and a contact address, the purpose (secure
-  delivery of the site), the legal basis (Art. 6(1)(f) GDPR, legitimate interest), the recipients,
-  the transfer to the United States, the storage period, the visitor's rights, and the right to
-  complain to a supervisory authority. It also discloses that remote image URLs in a user's
-  Markdown make the browser contact those hosts, and that exports are built and saved on the
-  device. Each revision carries its date.
+- **Legal notice:** Names the maintainer, states the non-commercial open-source purpose, links to
+  the GitHub repository, and provides GitHub Issues as the public contact channel. By explicit
+  maintainer decision, **no private home postal address or personal email is published**. While §
+  18(1) of the state media treaty ([MStV](https://www.gesetze-bayern.de/Content/Document/MStV-18))
+  formally asks for a name and reachable postal address for public sites outside purely personal or
+  family circles (statutory cap up to 50,000 euros, enforced by state media authorities), § 5 DDG
+  (commercial services) does not apply while the site has no income, ads, donations, or affiliate
+  links. The maintainer accepts the low administrative risk of omitting a home address rather than
+  publishing private contact data.
+- **Privacy notice:** Because the hosting providers, Cloudflare (proxy) and GitHub Pages (origin),
+  receive every web visitor's IP address, the GDPR applies to `mermaid-slides.com`. The notice stays
+  short and covers:
+  - what stays on the user's device (Markdown parsing, Mermaid rendering, PDF and PowerPoint export;
+    no app cookies, browser storage, accounts, analytics, or uploads);
+  - what leaves the device on the web channel (IP address and standard request metadata received by
+    Cloudflare and GitHub Pages for secure delivery under Art. 6(1)(f) GDPR, legitimate interest,
+    with US transfers under the EU-U.S. Data Privacy Framework and standard contractual clauses; the
+    offline package and Docker image avoid third-party hosting requests);
+  - remote image URLs in user Markdown (the browser requests those third-party hosts directly when
+    viewing and again when exporting PowerPoint);
+  - GDPR visitor rights (access, correction, deletion, objection, and complaint to a supervisory
+    authority), the controller's name and GitHub Issues contact (without a home address or personal
+    email), and the revision date.
 - **Claim wording:** Public text states only what the code or hosting enforces. "Nothing is
   uploaded", "no account, analytics, or tracking", and "the app stores nothing in browser storage or
-  cookies" hold. "No data collection" and "never leaves your browser" do not, because the hosting
-  providers log IP addresses and remote image hosts receive requests; qualify them with "your
-  Markdown" or "your content".
+  cookies" hold. Unqualified "no data collection" and "never leaves your browser" do not, because
+  the web hosting providers receive IP addresses and remote image hosts receive requests; qualify
+  them with "your Markdown" or "your content".
 - **Not applicable while the app stays as it is:** a cookie banner (the app sets no cookies and the
   site serves none), the Digital Services Act (the app hosts no user content), and the accessibility
   law BFSG (it covers commercial services for consumers).
 
 ### Rejected approaches
 
-- `No legal notice because the site is non-commercial`: the MStV duty depends on public reach, not
-  on income. Omitting name or address is an administrative offence under § 115(1) sentence 2 no. 1
-  MStV, with a fine of up to 50,000 euros, enforced by the state media authority.
-- `A post-office box as the notice address`: German guidance and courts do not accept it, because
-  legal documents cannot be served there.
+- `Publishing a private home address or personal email in the legal notice`: disproportionate
+  personal-privacy risk for a zero-revenue open-source project; the maintainer prefers transparency
+  through name and GitHub Issues unless a c/o address or official request warrants a change.
+- `Removing the privacy notice altogether`: inaccurate for the hosted web channel, because
+  Cloudflare and GitHub Pages log visitor IP addresses and Markdown remote images contact external
+  hosts.
 - `Broad claims such as "we collect no data"`: they are false for the hosted channel and weaken
   trust in the accurate claims.
 
@@ -231,14 +242,18 @@ the app is free and earns nothing.
 
 - The site adds ads, donations, affiliate links, accounts, analytics, or any server that receives
   user content.
-- The hosting provider changes, or the maintainer moves outside Germany.
+- The maintainer adopts a c/o mailing service, receives an official notice regarding § 18(1) MStV,
+  changes hosting providers, or moves outside Germany.
 
 ## Ideas not built
 
-| Idea                                                          | Verdict | Why not now                                                                                                                                            | Reopen when                                                                    |
-| ------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------ |
-| Rename folders to numbered layout (`010-docs/`, `090-tests/`) | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value | The repository adopts a multi-project layout                                   |
-| Prettier format check in validation                           | Defer   | Most files do not match `.prettierrc`; enforcing it reformats them in one unreviewable change                                                          | A refactor touches most files anyway                                           |
-| Speaker notes in PowerPoint export                            | Defer   | Markdown has no agreed notes syntax in this app                                                                                                        | Users request notes and a syntax is chosen                                     |
-| Firefox and WebKit browser projects on every change           | Defer   | Release smoke tests cover them at lower CI cost                                                                                                        | A browser-specific defect escapes the Chromium suite                           |
-| Replace PptxGenJS to clear the `image-size` advisory          | Reject  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                            | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |
+| Idea                                                               | Verdict | Why not now                                                                                                                                               | Reopen when                                                                    |
+| ------------------------------------------------------------------ | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
+| Rename folders to numbered layout (`010-docs/`, `090-tests/`)      | Reject  | Vite, Playwright, Knip, CI, and the documentation validator depend on `public/`, `src/`, `docs/`, and `tests/`; renaming adds churn without user value    | The repository adopts a multi-project layout                                   |
+| Split validation into fast, full, and release gates                | Reject  | `validate:all` and focused scripts already exist in `package.json`; adding tiered gates and synthetic defect checks adds CI churn without product value   | `validate:all` becomes too slow for routine local or CI runs                   |
+| Full landing-page layout restructure                               | Reject  | Surgical copy fixes remove inaccurate privacy wording and the redundant self-link without redesign churn                                                  | User feedback shows visitors struggle to start a deck with the current layout  |
+| Prettier format check in validation                                | Defer   | Most files do not match `.prettierrc`; enforcing it reformats them in one unreviewable change                                                             | A refactor touches most files anyway                                           |
+| Speaker notes in PowerPoint export                                 | Defer   | Markdown has no agreed notes syntax in this app                                                                                                           | Users request notes and a syntax is chosen                                     |
+| Windows offline-launcher CI job                                    | Defer   | Node and Python launchers are tested over HTTP in `test:server`; adding Windows CI runners adds maintenance for a small batch wrapper                     | A Windows-specific launcher defect escapes local checks                        |
+| Firefox and WebKit browser projects in CI                          | Defer   | Adding extra browser engines increases CI runtime and flake maintenance; Chromium exercises every shipped channel                                         | A browser-specific defect escapes the Chromium suite                           |
+| Replace PptxGenJS to clear the `image-size` advisory               | Reject  | PptxGenJS's `browser` field excludes `image-size`, so the vulnerable parsers never reach the shipped bundle                                               | PptxGenJS bundles `image-size` for browsers, or a release drops the dependency |

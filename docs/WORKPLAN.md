@@ -7,47 +7,50 @@ the constraints and choices behind it live in [DECISIONS.md](DECISIONS.md), impl
 ## Active milestone
 
 **Goal:** Release `v1.7.0`: a hardened app whose web, offline, and Docker channels pass the full
-fixture deck and export it as PDF and PowerPoint.
+fixture deck, preserve editor text across viewer navigation, fix viewer header controls, export PDF
+and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notices.
 
 **Acceptance:**
 
 - `npm run validate:all` and `npm run test:docker` pass on the Node version in `.nvmrc`.
 - `npm audit --omit=dev` lists only the items recorded in
   [DECISIONS.md](DECISIONS.md#ideas-not-built).
-- A Content Security Policy protects every channel, and a browser test fails when it is removed.
-- The privacy and legal notices render through React, close with Escape, and describe remote image
-  requests, exports, and hosting accurately.
-- A generated `.pptx` opens in PowerPoint, Keynote, and Google Slides, and the result is recorded in
-  [TESTING.md](TESTING.md#release-evidence).
+- Returning from the viewer to the editor preserves the loaded or pasted Markdown.
+- The auto-hidden viewer header yields full slide height, and Escape closes Settings without leaving
+  the slideshow.
+- The privacy and legal notices render through React, close with Escape, and match
+  [ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces).
+- A build-time `<meta>` Content Security Policy protects the web, offline, and Docker channels, and
+  a browser test fails when it is removed.
+- A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
+  result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Split validation into fast, full, and release gates in `package.json` and CI. Make
-each gate reject a representative defect, and update the command contract in
-[TESTING.md](TESTING.md#command-contract).
+**Next action:** Lift `markdownText` state into `src/App.tsx` so returning from the viewer to the
+editor preserves the user's Markdown, with a failing-first test in `src/App.test.tsx`.
 
-**Blockers:** The PowerPoint, Keynote, and Google Slides check needs a person with those apps.
-Publishing needs the maintainer's authorization.
+**Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
+needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Split validation into fast, full, and release gates in `package.json` and CI, each rejecting a
-   representative defect (the next action).
-2. On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version, which
-   clears a critical Windows advisory in development tooling; 7.1.2 is younger than the 14-day
-   release-age rule allows today.
-3. Add a Content Security Policy to the web build, the offline package, and the Docker image.
-4. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with React
-   dialogs, and update their text: name the controller and a private contact address, state that
-   Cloudflare and GitHub Pages process IP addresses and on which legal basis, disclose remote image
-   requests and exports, and date each revision, as
+1. Preserve Markdown text when returning from the viewer to the editor (`src/App.tsx`,
+   `src/components/Editor/Editor.tsx`, and tests) — the next action.
+2. Fix the auto-hide layout of the viewer header so hiding it frees vertical space for slides, and
+   make Escape close `SettingsPanel` without exiting the slideshow
+   (`src/components/Viewer/ViewerHeader.tsx`, `src/components/Settings/SettingsPanel.tsx`, and
+   tests).
+3. Replace the string-built privacy and legal modals in `src/components/Editor/Editor.tsx` with a
+   shared React dialog (closing on Escape and backdrop click) using the concise, honest text in
    [ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces)
-   requires. The maintainer supplies the identity and contact details and reviews the final text.
-5. Restructure the landing page into a short value statement, a three-step "load, present, export"
-   guide, the input area, and a privacy summary, with one `h1` and `h2` sections. Replace "Upload"
-   and "No analytics or data collection" with wording that ADR-080 allows.
-6. Correct the auto-hide layout of the viewer header.
-7. Add a Windows offline-launcher smoke job and Firefox and WebKit release smoke projects.
-8. Open a generated deck in PowerPoint, Keynote, and Google Slides, and record the result.
-9. Tag `v1.7.0` after the maintainer approves the release.
+   (no home postal address). In the same pass, make the surgical landing-page copy fixes in
+   `EditorHeader.tsx` and `Instructions.tsx` ("Load" instead of "Upload", "No analytics or
+   tracking", and remove the redundant self-link to `mermaid-slides.com`).
+4. Inject one build-time `<meta http-equiv="Content-Security-Policy">` tag via `config/vite.config.js`
+   so web, offline, and Docker all share it without breaking `npm run dev`, and add a browser test
+   that fails if the policy is missing or weak.
+5. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
+   `npm update cross-spawn` on or after 2026-12-13, full release gate (`npm run validate:all` and
+   `npm run test:docker`), and tag `v1.7.0` after maintainer approval.
 
 ## Next milestone: theme
 
@@ -63,9 +66,12 @@ Publishing needs the maintainer's authorization.
 
 ## Backlog
 
-- Upgrade Vitest and `@vitest/coverage-v8` from 3 to the current major version. Critical and moderate
-  advisories in `vitest`, `tinypool`, `glob`, and `minimatch` affect only the test tooling and have no
-  fix within Vitest 3.
+- On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version to clear a
+  Windows advisory in dev tooling (`eslint` and `@vitest/coverage-v8`), if not already done during
+  release prep.
+- Upgrade Vitest and `@vitest/coverage-v8` from 3 to the current major version. Advisories in
+  `vitest`, `tinypool`, `glob`, and `minimatch` affect only the test tooling and have no fix within
+  Vitest 3.
 - Parse balanced parentheses in Markdown image destinations.
 - Complete an accessibility audit beyond the controls that planned work changes.
 - Show the loaded file name and use it as the export file name.

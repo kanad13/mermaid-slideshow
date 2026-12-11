@@ -15,8 +15,9 @@ The repository runs two test layers and a set of static and repository checks:
 | Static and repository | TypeScript, ESLint, Knip, actionlint, contract tests, documentation validator | Types, unused code, workflow safety, command and fixture contracts, documentation links                              |
 
 The unit setup mocks Mermaid and returns a trivial SVG, so only the browser layer proves rendering,
-real layout, print output, and downloads. Firefox, WebKit, Windows launcher, and CSP checks do not
-exist yet; [WORKPLAN.md](WORKPLAN.md) tracks them.
+real layout, print output, and downloads. CSP checks are tracked in [WORKPLAN.md](WORKPLAN.md);
+Windows launcher, Firefox, and WebKit CI jobs are deferred in
+[DECISIONS.md](DECISIONS.md#ideas-not-built).
 
 ## Evidence by change type
 
