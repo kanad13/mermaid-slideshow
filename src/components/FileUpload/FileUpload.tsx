@@ -1,6 +1,6 @@
 /**
- * Connects the drop zone and file picker to the editor. Errors go to the caller's onFileError
- * handler, so the editor shows them instead of the console swallowing them.
+ * Connects the unified drop-zone workspace, file picker, action toolbar, and optional child editor
+ * canvas. Errors go to the caller's onFileError handler so the editor shows them inline.
  */
 import React from 'react';
 import { useFileHandler } from '../../hooks/useFileHandler';
@@ -18,6 +18,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
   hasMarkdown,
   hasSlides,
   slideCount,
+  children,
 }) => {
   const { isDragging, handleFileSelect, handleDragEvents } = useFileHandler();
 
@@ -45,6 +46,7 @@ export const FileUpload: React.FC<FileUploadProps> = ({
         hasSlides={hasSlides}
         slideCount={slideCount}
       />
+      {children}
     </DropZone>
   );
 };

@@ -12,9 +12,11 @@ describe('EditorHeader', () => {
 
     const header = screen.getByRole('banner');
     expect(within(header).getByRole('heading', { level: 1 })).toHaveTextContent(
-      /PDF or PowerPoint/i
+      /PDF, and PowerPoint/i
     );
-    expect(within(header).getByText(/Vector PDF & PowerPoint \(\.pptx\) export in viewer/i)).toBeInTheDocument();
+    expect(
+      within(header).getByText(/PDF & PowerPoint \(\.pptx\) export in viewer/i)
+    ).toBeInTheDocument();
     expect(within(header).queryByRole('button', { name: /export/i })).not.toBeInTheDocument();
   });
 

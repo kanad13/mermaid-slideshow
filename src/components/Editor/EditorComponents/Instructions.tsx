@@ -1,7 +1,7 @@
 /**
- * Summarizes the presentation/export workflow and links to local distribution channels (offline
- * package, Docker, and VS Code extensions) below the main workspace. Every claim stays aligned with
- * README.md and docs/DECISIONS.md (ADR-020, ADR-080).
+ * Summarizes presentation, export, and local-privacy guarantees in an open three-column grid,
+ * followed by a compact two-column distribution bar for Offline, Docker, and VS Code channels.
+ * Every claim stays aligned with README.md and docs/DECISIONS.md (ADR-020, ADR-080).
  */
 import { Code2, Download, FileDown, HardDrive, Presentation, ShieldCheck } from 'lucide-react';
 
@@ -18,98 +18,97 @@ const VSCODE_TOOLS = [
 
 export const Instructions = () => {
   return (
-    <div className="mt-8 space-y-6">
-      <section aria-label="Capabilities" className="grid grid-cols-1 gap-4 md:grid-cols-3">
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+    <div className="mt-12 space-y-8">
+      <section
+        aria-label="Capabilities"
+        className="grid grid-cols-1 gap-8 border-t border-slate-200/90 pt-8 md:grid-cols-3 dark:border-slate-800"
+      >
+        <div>
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
             <Presentation size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <h2>Present</h2>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Click <strong>Start Slideshow</strong> for distraction-free slides with keyboard
-            navigation, grid view, slide titles, and an auto-hiding header. Press{' '}
-            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-xs text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+            Full-screen slides with keyboard navigation, grid view, and an auto-hiding header. Press{' '}
+            <kbd className="rounded border border-slate-300 bg-white px-1.5 py-0.5 font-mono text-[11px] text-slate-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200">
               ESC
             </kbd>{' '}
-            to return without losing your text.
+            to edit anytime.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+        <div>
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
             <FileDown size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
             <h2>Export PDF &amp; PowerPoint</h2>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Open <strong>Export PDF / PPTX</strong> in the viewer header to save a 16:9 vector PDF
-            with selectable text or download an editable-title PowerPoint (<code>.pptx</code>) file
-            built right in your browser.
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+            Open <strong>Export PDF / PPTX</strong> in the viewer header for 16:9 vector PDFs or
+            editable-title PowerPoint decks.
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-900/60">
+        <div>
           <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
             <ShieldCheck size={16} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
-            <h2>Private &amp; Native</h2>
+            <h2>Native &amp; Private</h2>
           </div>
-          <p className="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Your Markdown stays in your browser with no account, analytics, or tracking, and follows
-            your OS light or dark theme automatically while keeping exports crisp and light.
+          <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+            Follows your OS light or dark theme automatically with light exports. Markdown stays on
+            your device.
           </p>
         </div>
       </section>
 
       <section
         aria-label="Other ways to run Mermaid Slides"
-        className="rounded-xl border border-slate-200 bg-slate-50/70 p-5 dark:border-slate-800 dark:bg-slate-900/60"
+        className="grid grid-cols-1 gap-4 rounded-xl border border-slate-200/90 bg-white/80 px-5 py-4 text-sm md:grid-cols-2 md:divide-x md:divide-slate-200/90 dark:border-slate-800 dark:bg-slate-900/60 dark:md:divide-slate-800"
       >
-        <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
-          <div className="flex-1 space-y-1.5">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              <HardDrive size={16} className="text-slate-600 dark:text-slate-400" aria-hidden="true" />
-              <h2>Use Locally (Offline Package or Docker)</h2>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Run without internet access on loopback-only local servers via the offline zip or
-              Docker image.
-            </p>
+        <div className="space-y-1.5">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <HardDrive size={14} aria-hidden="true" />
+            <span>Run locally</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-slate-600 dark:text-slate-400">
             <a
               href="https://github.com/kanad13/mermaid-slideshow/releases/latest"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 pt-1 text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+              className="inline-flex items-center gap-1 whitespace-nowrap font-medium text-blue-600 hover:underline dark:text-blue-400"
             >
-              <Download size={14} aria-hidden="true" />
+              <Download size={13} aria-hidden="true" />
               <span>Download offline package</span>
             </a>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+              ·
+            </span>
+            <span className="whitespace-nowrap">Docker image</span>
           </div>
+        </div>
 
-          <div
-            aria-hidden="true"
-            className="hidden w-px self-stretch bg-slate-200 md:block dark:bg-slate-800"
-          />
-
-          <div className="flex-1 space-y-1.5">
-            <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-              <Code2 size={16} className="text-slate-600 dark:text-slate-400" aria-hidden="true" />
-              <h2>VS Code Tools</h2>
-            </div>
-            <p className="text-sm text-slate-600 dark:text-slate-400">
-              Present Mermaid-only or full Markdown decks inside VS Code.
-            </p>
-            <div className="flex flex-wrap gap-x-4 gap-y-1 pt-1">
-              {VSCODE_TOOLS.map((tool) => (
+        <div className="space-y-1.5 md:pl-6">
+          <div className="flex items-center gap-1.5 text-xs font-medium text-slate-500 dark:text-slate-400">
+            <Code2 size={14} aria-hidden="true" />
+            <span>VS Code extensions</span>
+          </div>
+          <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+            {VSCODE_TOOLS.map((tool, index) => (
+              <span key={tool.href} className="inline-flex items-center gap-2.5 whitespace-nowrap">
+                {index > 0 && (
+                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+                    ·
+                  </span>
+                )}
                 <a
-                  key={tool.href}
                   href={tool.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-sm font-medium text-blue-600 hover:text-blue-700 hover:underline dark:text-blue-400 dark:hover:text-blue-300"
+                  className="font-medium text-blue-600 hover:underline dark:text-blue-400"
                 >
                   {tool.label}
                 </a>
-              ))}
-            </div>
+              </span>
+            ))}
           </div>
         </div>
       </section>

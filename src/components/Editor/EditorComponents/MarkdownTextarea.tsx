@@ -1,5 +1,6 @@
 /**
- * Controlled Markdown editor input with an explicit label and native dark-mode styling.
+ * Controlled Markdown editor surface embedded inside the unified workspace card, with a screen-
+ * reader label and a single-line syntax/privacy footer bar.
  */
 import { useId } from 'react';
 import type { MarkdownTextareaProps } from '../../../types/components';
@@ -8,26 +9,21 @@ export const MarkdownTextarea = ({ markdownText, onTextChange }: MarkdownTextare
   const textareaId = useId();
 
   return (
-    <div className="space-y-2">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <label
-          htmlFor={textareaId}
-          className="text-sm font-medium text-slate-800 dark:text-slate-200"
-        >
-          Markdown source
-        </label>
-        <span className="text-xs text-slate-500 dark:text-slate-400">
-          Drop a `.md` file above or paste Markdown here — headings title the next diagram or image
-        </span>
-      </div>
-
+    <div>
+      <label htmlFor={textareaId} className="sr-only">
+        Markdown source
+      </label>
       <textarea
         id={textareaId}
         value={markdownText}
         onChange={(e) => onTextChange(e.target.value)}
-        placeholder="Paste Markdown with ```mermaid blocks or ![alt](image) links..."
-        className="h-44 w-full resize-y rounded-xl border border-slate-300 bg-white p-3.5 font-mono text-sm text-slate-900 placeholder-slate-400 shadow-inner transition-colors focus:border-blue-500 focus:outline-none focus:ring-2 focus:ring-blue-500/30 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:placeholder-slate-500 dark:focus:border-blue-400"
+        placeholder="Paste Markdown with fenced mermaid diagrams or image links..."
+        className="block h-56 w-full resize-y border-0 bg-white p-4 font-mono text-sm leading-relaxed text-slate-900 placeholder-slate-400 focus:outline-none dark:bg-slate-950/70 dark:text-slate-100 dark:placeholder-slate-500"
       />
+      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-200/80 bg-slate-50/70 px-4 py-2 text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/70 dark:text-slate-400">
+        <span>Mermaid blocks and images become slides · headings become titles</span>
+        <span>No analytics or tracking · processed locally</span>
+      </div>
     </div>
   );
 };

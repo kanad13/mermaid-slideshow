@@ -1,5 +1,6 @@
 /**
- * Renders the drag-and-drop container for Markdown files with clear light and dark drag states.
+ * Wraps the unified Markdown workspace as a full-surface drag-and-drop target so dropping a `.md`
+ * or `.markdown` file anywhere on the editor loads it immediately.
  */
 import type { DropZoneProps } from '../../../types/components';
 
@@ -12,24 +13,22 @@ export const DropZone = ({
 }: DropZoneProps) => {
   return (
     <div
-      className={`rounded-xl border-2 border-dashed p-5 transition-colors ${
+      className={`overflow-hidden rounded-2xl border bg-white shadow-sm transition-colors focus-within:border-blue-500/70 focus-within:ring-2 focus-within:ring-blue-500/20 dark:bg-slate-900 ${
         isDragging
-          ? 'border-blue-500 bg-blue-50/80 dark:border-blue-400 dark:bg-blue-950/40'
-          : 'border-slate-300 bg-slate-50/70 hover:border-slate-400 dark:border-slate-700 dark:bg-slate-900/50 dark:hover:border-slate-600'
+          ? 'border-blue-500 ring-2 ring-blue-500/30 dark:border-blue-400'
+          : 'border-slate-200 dark:border-slate-800'
       }`}
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
     >
-      <div className="space-y-4">
-        {isDragging && (
-          <p className="text-center text-sm font-medium text-blue-700 dark:text-blue-300">
-            Drop your Markdown file here
-          </p>
-        )}
+      {isDragging && (
+        <div className="border-b border-blue-200 bg-blue-50 px-4 py-2 text-center text-xs font-medium text-blue-700 dark:border-blue-900/70 dark:bg-blue-950/60 dark:text-blue-300">
+          Drop your Markdown file to load it
+        </div>
+      )}
 
-        {children}
-      </div>
+      {children}
     </div>
   );
 };

@@ -1,7 +1,6 @@
 /**
- * Owns the start screen: Markdown input from a file, the sample, or the text area, and the slides
- * derived from it. Markdown text is controlled by App so returning from the viewer preserves it,
- * and slides are derived during render with useMemo so text and slides never disagree.
+ * Owns the start screen: full-bleed editorial layout with the unified Markdown workspace above the
+ * fold, followed by concise capability highlights, local distribution links, and legal dialogs.
  */
 import React, { useMemo, useState } from 'react';
 import { FileUpload } from '../FileUpload/FileUpload';
@@ -50,34 +49,31 @@ export const Editor: React.FC<EditorProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 px-4 py-8 text-slate-900 sm:px-6 lg:px-8 dark:bg-slate-950 dark:text-slate-100">
-      <div className="mx-auto max-w-5xl">
-        <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:p-8 dark:border-slate-800 dark:bg-slate-900">
-          <EditorHeader />
+    <div className="min-h-screen bg-slate-50/70 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+      <EditorHeader />
 
-          <main className="space-y-5">
-            <FileUpload
-              onFileLoad={replaceText}
-              onFileError={setFileError}
-              onLoadSample={() => replaceText(sampleMarkdown)}
-              onViewDiagrams={handleViewDiagrams}
-              onClear={() => replaceText('')}
-              hasMarkdown={hasMarkdown}
-              hasSlides={diagrams.length > 0}
-              slideCount={diagrams.length}
-            />
-
+      <div className="mx-auto max-w-4xl px-6 pb-12">
+        <main>
+          <FileUpload
+            onFileLoad={replaceText}
+            onFileError={setFileError}
+            onLoadSample={() => replaceText(sampleMarkdown)}
+            onViewDiagrams={handleViewDiagrams}
+            onClear={() => replaceText('')}
+            hasMarkdown={hasMarkdown}
+            hasSlides={diagrams.length > 0}
+            slideCount={diagrams.length}
+          >
             <MarkdownTextarea
               markdownText={markdownText}
               onTextChange={replaceText}
             />
+          </FileUpload>
 
-            <StatusMessages error={error} />
-          </main>
+          <StatusMessages error={error} />
+        </main>
 
-          <Instructions />
-        </div>
-
+        <Instructions />
         <LegalDialogs />
       </div>
     </div>

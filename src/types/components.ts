@@ -22,6 +22,7 @@ export interface FileUploadProps {
   hasMarkdown: boolean;
   hasSlides: boolean;
   slideCount?: number;
+  children?: ReactNode;
 }
 
 // Navigation Props
