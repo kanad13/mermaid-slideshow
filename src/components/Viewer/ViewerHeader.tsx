@@ -2,6 +2,7 @@
  * Groups the viewer controls (back, navigation, progress, export, grid, settings) and hides them on
  * idle when auto-hide is on, so slides get the full height during a talk.
  */
+import { useState } from 'react';
 import { BackButton } from './HeaderControls/BackButton';
 import { HeaderNavigation } from './HeaderControls/HeaderNavigation';
 import { SettingsPanel } from '../Settings/SettingsPanel';
@@ -27,27 +28,32 @@ export const ViewerHeader = ({
   showTitles = true,
   onShowTitlesToggle
 }: ViewerHeaderProps) => {
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [isExportActive, setIsExportActive] = useState(false);
+  const hasOpenMenu = isSettingsOpen || isExportActive;
+
+  // Pause idle hiding while a header popover or export is active so open controls stay reachable.
   const { isVisible } = useAutoHide({
-    timeout: autoHideEnabled ? 2000 : 0,
+    timeout: autoHideEnabled && !hasOpenMenu ? 2000 : 0,
     initiallyVisible: true
   });
-  const isHidden = autoHideEnabled && !isVisible;
-  // Overlay when auto-hide is enabled so sliding the header off-screen gives slides full viewport height.
-  const positionClasses = autoHideEnabled ? 'absolute inset-x-0 top-0 z-30' : '';
-  const visibilityClasses = isHidden
-    ? '-translate-y-full pointer-events-none'
-    : 'translate-y-0';
+
+  const isHidden = autoHideEnabled && !hasOpenMenu && !isVisible;
+  // Overlay and transform only when auto-hide is enabled so default mode avoids unnecessary layers.
+  const autoHideClasses = autoHideEnabled
+    ? `absolute inset-x-0 top-0 z-30 transition-transform duration-300 ${
+        isHidden ? '-translate-y-full pointer-events-none' : 'translate-y-0'
+      }`
+    : '';
 
   return (
     <header
-      className={`border-b shadow-sm transition-transform duration-300 bg-white border-gray-200 ${positionClasses} ${visibilityClasses}`}
+      className={`border-b shadow-sm bg-white border-gray-200 ${autoHideClasses}`}
     >
-      {/* Main Header */}
       <div className="px-6 py-4 flex items-center justify-between">
         <BackButton onBackToEditor={onBackToEditor} />
 
-        {/* Center: Navigation controls with counter */}
-        <HeaderNavigation 
+        <HeaderNavigation
           currentIndex={currentIndex}
           totalDiagrams={totalDiagrams}
           onPrevious={onPrevious}
@@ -56,26 +62,29 @@ export const ViewerHeader = ({
           onLast={onLast}
         />
 
-        {/* Right: Controls */}
         <div className="flex items-center space-x-3">
-          <SettingsPanel 
+          <SettingsPanel
             autoHideEnabled={autoHideEnabled}
             onAutoHideToggle={onAutoHideToggle}
             showTitles={showTitles}
             onShowTitlesToggle={onShowTitlesToggle}
+            onOpenChange={setIsSettingsOpen}
           />
-          
-          <ExportMenu diagrams={diagrams} showTitles={showTitles} />
 
-          <GridViewToggle 
+          <ExportMenu
+            diagrams={diagrams}
+            showTitles={showTitles}
+            onActiveChange={setIsExportActive}
+          />
+
+          <GridViewToggle
             isGridView={isGridView}
             onToggleGridView={onToggleGridView}
           />
         </div>
       </div>
 
-      {/* Progress Bar */}
-      <ProgressBar 
+      <ProgressBar
         currentIndex={currentIndex}
         totalDiagrams={totalDiagrams}
       />

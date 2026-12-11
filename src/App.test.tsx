@@ -2,7 +2,7 @@
  * Top-level editor/viewer switching and editor state preservation across navigation.
  */
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import mermaid from 'mermaid';
 import App from './App';
 
@@ -32,7 +32,7 @@ describe('App', () => {
     expect(screen.queryByRole('button', { name: /grid view/i })).not.toBeInTheDocument();
   });
 
-  it('preserves editor Markdown when returning from the viewer', () => {
+  it('preserves editor Markdown when returning from the viewer and allows re-entering after edits', async () => {
     const deck = '# Architecture\n\n```mermaid\ngraph TD\n  A --> B\n```\n';
     render(<App />);
 
@@ -42,10 +42,28 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: /start slideshow/i }));
 
     expect(screen.getByRole('heading', { name: 'Architecture' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.querySelector('.slide-svg svg')).not.toBeNull()
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /back to editor/i }));
+
+    const textbox = screen.getByRole('textbox');
+    expect(textbox).toHaveValue(deck);
+    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+
+    fireEvent.change(textbox, {
+      target: { value: '# Revised\n\n```mermaid\ngraph TD\n  B --> C\n```\n' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /start slideshow/i }));
+    expect(screen.getByRole('heading', { name: 'Revised' })).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.querySelector('.slide-svg svg')).not.toBeNull()
+    );
 
     fireEvent.keyDown(window, { key: 'Escape' });
-
-    expect(screen.getByRole('textbox')).toHaveValue(deck);
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+    expect(screen.getByRole('textbox')).toHaveValue(
+      '# Revised\n\n```mermaid\ngraph TD\n  B --> C\n```\n'
+    );
   });
 });

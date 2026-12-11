@@ -6,7 +6,6 @@
 export const Instructions = () => {
   return (
     <div className="mt-8 space-y-6">
-      {/* Quick Start Guide */}
       <div className="p-4 border rounded-lg bg-blue-50 border-blue-200">
         <h3 className="font-medium mb-3 text-blue-900">
           🚀 Quick Start Guide
@@ -20,7 +19,6 @@ export const Instructions = () => {
         </ol>
       </div>
 
-      {/* Key Features */}
       <div className="p-4 border rounded-lg bg-purple-50 border-purple-200">
         <h3 className="font-medium mb-3 text-purple-900">
           ✨ Key Features
@@ -42,7 +40,6 @@ export const Instructions = () => {
         </div>
       </div>
 
-      {/* Help Link */}
       <div className="text-center">
         <p className="text-sm text-gray-600">
           For more help, visit the <a

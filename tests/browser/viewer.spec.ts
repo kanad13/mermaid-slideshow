@@ -1,6 +1,7 @@
 /**
  * Viewer behavior on the production builds with real Mermaid: rendering and error isolation,
- * navigation, fit, image states, hostile Markdown, network isolation, and link sanitization.
+ * navigation, fit, image states, hostile Markdown, network isolation, link sanitization,
+ * auto-hide header layout, and Settings/Export popover dismissal.
  */
 import {
   FIXTURE_DECK,
@@ -198,6 +199,7 @@ test('keeps a quote in an image destination inside the src attribute', async ({ 
 
 test('sanitizes script URLs in Mermaid links under the strict security level', async ({
   page,
+  cspViolations,
 }) => {
   await loadMarkdownText(
     page,
@@ -215,6 +217,9 @@ test('sanitizes script URLs in Mermaid links under the strict security level', a
   // Sanitized HTML labels may keep an <img>, but never an event-handler attribute.
   await expect(page.locator('.slide-svg [onerror]')).toHaveCount(0);
   expect(await page.evaluate(() => 'fixtureAttack' in window)).toBe(false);
+  // Mermaid parses the hostile onerror attribute briefly before sanitizing; CSP blocks it too.
+  expect(cspViolations.every((directive) => directive === 'script-src-attr')).toBe(true);
+  cspViolations.length = 0;
 });
 
 test('renders the bundled sample deck without errors or outside requests', async ({
@@ -234,7 +239,7 @@ test('renders the bundled sample deck without errors or outside requests', async
   expect(externalRequests).toEqual([]);
 });
 
-test('auto-hide header frees full slide height and Escape closes Settings in place', async ({
+test('auto-hide header frees full slide height and Settings/Export dismiss on Escape or main click', async ({
   page,
 }) => {
   await loadMarkdownText(
@@ -252,13 +257,25 @@ test('auto-hide header frees full slide height and Escape closes Settings in pla
   expect(initialMainBox).toBeTruthy();
   expect(initialMainBox!.y).toBeGreaterThan(0);
 
+  // Clicking on the slide stage dismisses Export and Settings even in default mode.
+  await page.getByRole('button', { name: 'Export' }).click();
+  await expect(page.getByRole('menu', { name: 'Export deck' })).toBeVisible();
+  await main.click({ position: { x: 100, y: 100 } });
+  await expect(page.getByRole('menu', { name: 'Export deck' })).toHaveCount(0);
+
   await page.getByRole('button', { name: 'Settings' }).click();
   await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
-  await page.getByTestId('auto-hide-toggle').click();
+  await page.getByRole('switch', { name: 'Auto-hide Header' }).click();
 
   await page.keyboard.press('Escape');
   await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1, name: 'Slide' })).toBeVisible();
+
+  // Clicking on the slide stage also dismisses Settings when the header uses an overlay transform.
+  await page.getByRole('button', { name: 'Settings' }).click();
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+  await main.click({ position: { x: 100, y: 200 } });
+  await expect(page.getByRole('dialog', { name: 'Settings' })).toHaveCount(0);
 
   const expandedMainBox = await main.boundingBox();
   expect(expandedMainBox).toBeTruthy();

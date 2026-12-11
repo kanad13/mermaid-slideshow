@@ -3,7 +3,7 @@
  * Content follows docs/DECISIONS.md (ADR-080): honest, concise disclosures with GitHub Issues as
  * the sole contact channel and no private home address or personal email.
  */
-import { useEffect, useId, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { X } from 'lucide-react';
 
 type NoticeKind = 'privacy' | 'legal';
@@ -15,19 +15,36 @@ const LAST_UPDATED = 'December 11, 2026';
 export const LegalDialogs = () => {
   const [activeNotice, setActiveNotice] = useState<NoticeKind | null>(null);
   const titleId = useId();
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLButtonElement | null>(null);
+
+  const openNotice = (
+    kind: NoticeKind,
+    trigger: HTMLButtonElement
+  ) => {
+    openerRef.current = trigger;
+    setActiveNotice(kind);
+  };
+
+  const closeNotice = useCallback(() => {
+    setActiveNotice(null);
+    openerRef.current?.focus();
+    openerRef.current = null;
+  }, []);
 
   useEffect(() => {
     if (!activeNotice) {
       return undefined;
     }
+    closeButtonRef.current?.focus();
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
-        setActiveNotice(null);
+        closeNotice();
       }
     };
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeNotice]);
+  }, [activeNotice, closeNotice]);
 
   const title =
     activeNotice === 'privacy' ? 'Privacy Notice' : 'Legal Notice';
@@ -38,14 +55,14 @@ export const LegalDialogs = () => {
         <div className="flex justify-center space-x-6">
           <button
             type="button"
-            onClick={() => setActiveNotice('privacy')}
+            onClick={(event) => openNotice('privacy', event.currentTarget)}
             className="hover:underline hover:text-gray-700"
           >
             Privacy Notice
           </button>
           <button
             type="button"
-            onClick={() => setActiveNotice('legal')}
+            onClick={(event) => openNotice('legal', event.currentTarget)}
             className="hover:underline hover:text-gray-700"
           >
             Legal Notice
@@ -58,7 +75,7 @@ export const LegalDialogs = () => {
           className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4"
           onClick={(event) => {
             if (event.target === event.currentTarget) {
-              setActiveNotice(null);
+              closeNotice();
             }
           }}
         >
@@ -73,9 +90,10 @@ export const LegalDialogs = () => {
                 {title}
               </h2>
               <button
+                ref={closeButtonRef}
                 type="button"
                 aria-label="Close dialog"
-                onClick={() => setActiveNotice(null)}
+                onClick={closeNotice}
                 className="p-1 rounded text-gray-500 hover:bg-gray-100 hover:text-gray-700"
               >
                 <X size={20} />

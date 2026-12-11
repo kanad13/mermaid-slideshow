@@ -4,7 +4,7 @@
  * PDF uses the browser's print dialog ("Save as PDF"), which keeps diagrams as vector graphics with
  * selectable text. PowerPoint is assembled in the page and downloaded as a `.pptx` file.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Download } from 'lucide-react';
 import { PrintDeck } from '../../Export/PrintDeck';
 import { exportPptx } from '../../../utils/pptxExport';
@@ -13,15 +13,42 @@ import type { Diagram } from '../../../types/diagram';
 interface ExportMenuProps {
   diagrams: Diagram[];
   showTitles: boolean;
+  onActiveChange?: (_isActive: boolean) => void;
 }
 
 const PPTX_FILE_NAME = 'mermaid-slides.pptx';
 
-export const ExportMenu = ({ diagrams, showTitles }: ExportMenuProps) => {
+export const ExportMenu = ({
+  diagrams,
+  showTitles,
+  onActiveChange,
+}: ExportMenuProps) => {
   const [isOpen, setIsOpen] = useState(false);
   const [isBusy, setIsBusy] = useState(false);
   const [isPrinting, setIsPrinting] = useState(false);
   const [status, setStatus] = useState('');
+  const containerRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    onActiveChange?.(isOpen || isBusy);
+  }, [isOpen, isBusy, onActiveChange]);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return undefined;
+    }
+    // Document pointerdown dismisses the menu even when an ancestor transform clips fixed layers.
+    const handlePointerDown = (event: PointerEvent) => {
+      if (
+        containerRef.current &&
+        !containerRef.current.contains(event.target as Node)
+      ) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [isOpen]);
 
   useEffect(() => {
     if (!isPrinting) {
@@ -67,6 +94,7 @@ export const ExportMenu = ({ diagrams, showTitles }: ExportMenuProps) => {
 
   return (
     <div
+      ref={containerRef}
       className="relative"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && isOpen) {
@@ -97,35 +125,29 @@ export const ExportMenu = ({ diagrams, showTitles }: ExportMenuProps) => {
       </p>
 
       {isOpen && (
-        <>
-          <div
-            className="fixed inset-0 z-10"
-            onClick={() => setIsOpen(false)}
-          />
-          <div
-            role="menu"
-            aria-label="Export deck"
-            className="absolute right-0 top-full z-20 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+        <div
+          role="menu"
+          aria-label="Export deck"
+          className="absolute right-0 top-full z-20 mt-2 w-56 rounded-lg border border-gray-200 bg-white py-1 shadow-lg"
+        >
+          <button
+            type="button"
+            role="menuitem"
+            autoFocus
+            onClick={startPdf}
+            className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
           >
-            <button
-              type="button"
-              role="menuitem"
-              autoFocus
-              onClick={startPdf}
-              className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
-            >
-              PDF (print dialog)
-            </button>
-            <button
-              type="button"
-              role="menuitem"
-              onClick={startPptx}
-              className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
-            >
-              PowerPoint (.pptx)
-            </button>
-          </div>
-        </>
+            PDF (print dialog)
+          </button>
+          <button
+            type="button"
+            role="menuitem"
+            onClick={startPptx}
+            className="block w-full px-4 py-2 text-left text-sm text-gray-700 hover:bg-gray-100 focus:bg-gray-100 focus:outline-none"
+          >
+            PowerPoint (.pptx)
+          </button>
+        </div>
       )}
 
       {isPrinting && (

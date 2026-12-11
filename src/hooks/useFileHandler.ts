@@ -13,6 +13,7 @@ interface FileResult {
 interface FileSelectionEvent {
   target: {
     files?: ArrayLike<File> | null;
+    value?: string;
   };
 }
 
@@ -66,6 +67,9 @@ export const useFileHandler = (): UseFileHandlerReturn => {
         onFileLoad(content, name);
       } catch (error) {
         onError(error instanceof Error ? error.message : 'The file could not be read.');
+      } finally {
+        // Clear the input so choosing the same file again after Clear Input still triggers change.
+        event.target.value = '';
       }
     }
   };

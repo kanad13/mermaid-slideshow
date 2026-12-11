@@ -1,3 +1,6 @@
+/**
+ * Verifies the start-screen header wording, channel links, and absence of misleading upload text.
+ */
 import { describe, expect, it } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { EditorHeader } from '../EditorHeader';

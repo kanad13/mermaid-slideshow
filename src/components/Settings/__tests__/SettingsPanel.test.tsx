@@ -1,3 +1,7 @@
+/**
+ * Verifies SettingsPanel trigger state, switch semantics, Escape/outside-click/close dismissal,
+ * focus restoration, and the About repository link.
+ */
 import { render, screen, fireEvent } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import { SettingsPanel } from '../SettingsPanel';
@@ -7,47 +11,80 @@ describe('SettingsPanel', () => {
     autoHideEnabled: false,
     onAutoHideToggle: vi.fn(),
     showTitles: true,
-    onShowTitlesToggle: vi.fn()
+    onShowTitlesToggle: vi.fn(),
   };
 
-  it('should render settings button', () => {
+  it('renders an accessible settings trigger with expanded state', () => {
     render(<SettingsPanel {...defaultProps} />);
-    
-    const settingsButton = screen.getByRole('button', { name: 'Settings' });
-    expect(settingsButton).toBeInTheDocument();
+
+    const trigger = screen.getByRole('button', { name: 'Settings' });
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+
+    fireEvent.click(trigger);
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeInTheDocument();
   });
 
-  it('should toggle auto-hide setting', () => {
-    const onAutoHideToggleMock = vi.fn();
-    
+  it('toggles Show Titles and Auto-hide Header via accessible switches', () => {
+    const onShowTitlesToggle = vi.fn();
+    const onAutoHideToggle = vi.fn();
+
     render(
-      <SettingsPanel 
-        {...defaultProps} 
-        onAutoHideToggle={onAutoHideToggleMock}
+      <SettingsPanel
+        {...defaultProps}
+        onShowTitlesToggle={onShowTitlesToggle}
+        onAutoHideToggle={onAutoHideToggle}
       />
     );
 
-    // Open settings panel
-    const settingsButton = screen.getByRole('button', { name: 'Settings' });
-    fireEvent.click(settingsButton);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
 
-    // Find the auto-hide toggle by test id
-    const autoHideToggleButton = screen.getByTestId('auto-hide-toggle');
-    fireEvent.click(autoHideToggleButton);
-    
-    expect(onAutoHideToggleMock).toHaveBeenCalledWith(true);
+    const showTitlesSwitch = screen.getByRole('switch', { name: 'Show Titles' });
+    expect(showTitlesSwitch).toHaveAttribute('aria-checked', 'true');
+    fireEvent.click(showTitlesSwitch);
+    expect(onShowTitlesToggle).toHaveBeenCalledWith(false);
+
+    const autoHideSwitch = screen.getByRole('switch', { name: 'Auto-hide Header' });
+    expect(autoHideSwitch).toHaveAttribute('aria-checked', 'false');
+    fireEvent.click(autoHideSwitch);
+    expect(onAutoHideToggle).toHaveBeenCalledWith(true);
   });
 
-  it('should show about button', () => {
+  it('closes via the close button, Escape, and outside pointerdown while notifying onOpenChange', () => {
+    const onOpenChange = vi.fn();
+    render(<SettingsPanel {...defaultProps} onOpenChange={onOpenChange} />);
+
+    const trigger = screen.getByRole('button', { name: 'Settings' });
+
+    fireEvent.click(trigger);
+    expect(onOpenChange).toHaveBeenLastCalledWith(true);
+    fireEvent.click(screen.getByRole('button', { name: 'Close settings' }));
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+    expect(onOpenChange).toHaveBeenLastCalledWith(false);
+
+    fireEvent.click(trigger);
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+
+    fireEvent.click(trigger);
+    fireEvent.pointerDown(document.body);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('opens the repository link from About Mermaid Slides', () => {
+    const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(<SettingsPanel {...defaultProps} />);
 
-    // Open settings panel
-    const settingsButton = screen.getByRole('button', { name: 'Settings' });
-    fireEvent.click(settingsButton);
+    fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
+    fireEvent.click(screen.getByRole('button', { name: 'About Mermaid Slides' }));
 
-    // Check for about button
-    const aboutButton = screen.getByText('About Mermaid Slides');
-    expect(aboutButton).toBeInTheDocument();
+    expect(openSpy).toHaveBeenCalledWith(
+      'https://github.com/kanad13/mermaid-slideshow',
+      '_blank',
+      'noopener,noreferrer'
+    );
+    openSpy.mockRestore();
   });
-
 });

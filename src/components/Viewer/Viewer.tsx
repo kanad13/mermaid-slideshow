@@ -73,7 +73,6 @@ export const Viewer: React.FC<ViewerProps> = ({
         )}
       </main>
 
-      {/* Keyboard shortcuts help - only show in single view */}
       {!isGridView && <KeyboardShortcutsHelp currentIndex={currentIndex} />}
     </div>
   );

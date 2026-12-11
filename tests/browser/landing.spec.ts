@@ -1,6 +1,6 @@
 /**
- * The landing page is the app's only page, so search engines, link previews, and AI assistants learn
- * what the tool does from its metadata and crawler files. These checks keep them in every build.
+ * Verifies the start screen's crawler metadata, static files, React legal/privacy dialogs, and
+ * build-time Content Security Policy enforcement across production channels.
  */
 import { expect, test } from './harness';
 
@@ -77,6 +77,7 @@ test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape'
 
 test('enforces a strict Content Security Policy that blocks inline script execution', async ({
   page,
+  cspViolations,
 }) => {
   await page.goto('/');
 
@@ -85,8 +86,10 @@ test('enforces a strict Content Security Policy that blocks inline script execut
   const csp = await cspMeta.getAttribute('content');
   expect(csp).toBeTruthy();
   expect(csp).toContain("script-src 'self'");
+  expect(csp).toContain("frame-src 'none'");
   expect(csp).toContain("object-src 'none'");
   expect(csp).toContain("base-uri 'none'");
+  expect(csp).toContain("form-action 'none'");
 
   // Prove the browser actually enforces the policy rather than only checking meta text.
   const result = await page.evaluate(
@@ -119,4 +122,7 @@ test('enforces a strict Content Security Policy that blocks inline script execut
 
   expect(result.executed).toBe(false);
   expect(result.violationDirective).toMatch(/script-src/);
+  // Clear the intentional inline-script probe violation before the harness teardown assertion.
+  expect(cspViolations.length).toBeGreaterThanOrEqual(1);
+  cspViolations.length = 0;
 });

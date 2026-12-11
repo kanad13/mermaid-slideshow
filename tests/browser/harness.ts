@@ -22,6 +22,8 @@ interface Harness {
   externalRequests: string[];
   /** Uncaught page errors; every test asserts this stays empty. */
   pageErrors: string[];
+  /** Unexpected Content Security Policy violations; tests may pop intentional probes. */
+  cspViolations: string[];
 }
 
 export const test = base.extend<Harness>({
@@ -65,6 +67,26 @@ export const test = base.extend<Harness>({
     page.on('pageerror', (error) => errors.push(error.message));
     await use(errors);
     expect(errors, 'uncaught page errors').toEqual([]);
+    },
+    { auto: true },
+  ],
+
+  cspViolations: [
+    async ({ page }, use) => {
+    const violations: string[] = [];
+    await page.exposeFunction('__recordCspViolation', (directive: string) => {
+      violations.push(directive);
+    });
+    await page.addInitScript(() => {
+      document.addEventListener('securitypolicyviolation', (event) => {
+        const record = (
+          window as unknown as { __recordCspViolation?: (_directive: string) => void }
+        ).__recordCspViolation;
+        record?.(event.effectiveDirective || event.violatedDirective);
+      });
+    });
+    await use(violations);
+    expect(violations, 'unexpected CSP violations').toEqual([]);
     },
     { auto: true },
   ],

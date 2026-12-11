@@ -1,55 +1,51 @@
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { render, screen, act } from '@testing-library/react'
-import { KeyboardShortcutsHelp } from '../KeyboardShortcutsHelp'
-
-// Mock timers
-vi.useFakeTimers()
+/**
+ * Verifies the viewer keyboard shortcut hint renders, styles cleanly, and auto-hides after 3s.
+ */
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
+import { render, screen, act, cleanup } from '@testing-library/react';
+import { KeyboardShortcutsHelp } from '../KeyboardShortcutsHelp';
 
 describe('KeyboardShortcutsHelp', () => {
   beforeEach(() => {
-    vi.clearAllTimers()
-  })
+    vi.useFakeTimers();
+  });
 
   afterEach(() => {
-    vi.runOnlyPendingTimers()
-    vi.useRealTimers()
-    vi.useFakeTimers()
-  })
+    cleanup();
+    vi.clearAllTimers();
+    vi.useRealTimers();
+  });
 
   it('renders navigation hints initially', () => {
-    render(<KeyboardShortcutsHelp />)
-    
-    expect(screen.getByText('← → ↑ ↓ Navigate • ESC Exit')).toBeInTheDocument()
-  })
+    render(<KeyboardShortcutsHelp />);
 
+    expect(screen.getByText('← → ↑ ↓ Navigate • ESC Exit')).toBeInTheDocument();
+  });
 
   it('applies light mode styles correctly', () => {
-    render(<KeyboardShortcutsHelp />)
-    
-    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit')
-    expect(hint).toHaveClass('bg-white/80', 'border-gray-200', 'text-gray-600')
-  })
+    render(<KeyboardShortcutsHelp />);
 
-  it('auto-hides after 3 seconds', async () => {
-    render(<KeyboardShortcutsHelp />)
-    
-    // Initially visible
-    expect(screen.getByText('← → ↑ ↓ Navigate • ESC Exit')).toBeInTheDocument()
-    
-    // Fast-forward time by 3 seconds
+    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
+    expect(hint).toHaveClass('bg-white/80', 'border-gray-200', 'text-gray-600');
+  });
+
+  it('auto-hides after 3 seconds', () => {
+    render(<KeyboardShortcutsHelp />);
+
+    expect(screen.getByText('← → ↑ ↓ Navigate • ESC Exit')).toBeInTheDocument();
+
     act(() => {
-      vi.advanceTimersByTime(3000)
-    })
-    
-    // Should be hidden (opacity-0 class applied)
-    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit')
-    expect(hint).toHaveClass('opacity-0')
-  })
+      vi.advanceTimersByTime(3000);
+    });
+
+    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
+    expect(hint).toHaveClass('opacity-0');
+  });
 
   it('has smooth transition classes', () => {
-    render(<KeyboardShortcutsHelp />)
-    
-    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit')
-    expect(hint).toHaveClass('transition-all', 'duration-500')
-  })
-})
+    render(<KeyboardShortcutsHelp />);
+
+    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
+    expect(hint).toHaveClass('transition-all', 'duration-500');
+  });
+});

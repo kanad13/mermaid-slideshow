@@ -1,6 +1,5 @@
 /**
- * Editor state: slides derive once from the text, the no-slides state disables Start, and a rejected
- * file shows an alert.
+ * Editor state, legal and privacy dialogs, and landing-page copy alignment with ADR-080.
  */
 import { useState } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -134,10 +133,11 @@ describe('Editor', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('opens the Legal Notice as a React dialog with GitHub Issues contact and closes on Escape', () => {
+  it('opens the Legal Notice as a React dialog with GitHub Issues contact and closes on Escape, button, or backdrop', () => {
     renderControlledEditor();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Legal Notice' }));
+    const trigger = screen.getByRole('button', { name: 'Legal Notice' });
+    fireEvent.click(trigger);
 
     const dialog = screen.getByRole('dialog', { name: 'Legal Notice' });
     expect(dialog).toHaveAttribute('aria-modal', 'true');
@@ -146,8 +146,34 @@ describe('Editor', () => {
     expect(dialog).toHaveTextContent(/GitHub Issues/i);
     expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
 
+    const issuesLink = screen.getByRole('link', { name: 'GitHub Issues' });
+    expect(issuesLink).toHaveAttribute(
+      'href',
+      'https://github.com/kanad13/mermaid-slideshow/issues'
+    );
+    expect(issuesLink).toHaveAttribute('target', '_blank');
+    expect(issuesLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    // Clicking inside the dialog keeps it open; clicking the backdrop closes it.
+    fireEvent.click(dialog);
+    expect(screen.getByRole('dialog', { name: 'Legal Notice' })).toBeInTheDocument();
+    fireEvent.click(dialog.parentElement as HTMLElement);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+
+    // Close button closes the dialog and restores focus to the opener.
+    fireEvent.click(trigger);
+    const closeButton = screen.getByRole('button', { name: 'Close dialog' });
+    expect(document.activeElement).toBe(closeButton);
+    fireEvent.click(closeButton);
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
+
+    // Escape closes the dialog and restores focus to the opener.
+    fireEvent.click(trigger);
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+    expect(document.activeElement).toBe(trigger);
   });
 
   it('keeps landing-page privacy wording aligned with ADR-080', () => {

@@ -1,6 +1,7 @@
 /**
- * Viewer state with Mermaid mocked: navigation, error cards, grid selection, export-menu Escape, and
- * print readiness. Real rendering and print output live in tests/browser/.
+ * Viewer state with Mermaid mocked: navigation, error cards, grid selection, Settings and Export
+ * dismissal, auto-hide overlay and pause behavior, and print readiness. Real rendering and print
+ * output live in tests/browser/.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
@@ -38,8 +39,15 @@ const diagrams: Diagram[] = [
   },
 ];
 
-const renderViewer = (onBackToEditor = vi.fn()) =>
-  render(<Viewer diagrams={diagrams} onBackToEditor={onBackToEditor} />);
+const renderViewer = async (onBackToEditor = vi.fn()) => {
+  const result = render(
+    <Viewer diagrams={diagrams} onBackToEditor={onBackToEditor} />
+  );
+  await waitFor(() =>
+    expect(document.querySelector('.slide-svg svg')).not.toBeNull()
+  );
+  return result;
+};
 
 describe('Viewer', () => {
   beforeEach(() => {
@@ -55,16 +63,14 @@ describe('Viewer', () => {
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     vi.restoreAllMocks();
   });
 
   it('renders the current slide and moves with the header controls and keys', async () => {
-    renderViewer();
+    await renderViewer();
 
     expect(screen.getByRole('heading', { name: 'First' })).toBeInTheDocument();
-    await waitFor(() =>
-      expect(document.querySelector('.slide-svg svg')).not.toBeNull()
-    );
 
     fireEvent.click(screen.getByTitle(/Next diagram/));
     expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument();
@@ -82,7 +88,7 @@ describe('Viewer', () => {
   });
 
   it('opens a slide from the grid with the keyboard-operable card', async () => {
-    renderViewer();
+    await renderViewer();
 
     fireEvent.click(screen.getByRole('button', { name: /grid/i }));
     const third = screen
@@ -94,9 +100,9 @@ describe('Viewer', () => {
     expect(screen.getByRole('heading', { name: 'Third' })).toBeInTheDocument();
   });
 
-  it('closes the export menu with Escape without leaving the viewer', () => {
+  it('closes the export menu with Escape or outside pointerdown without leaving the viewer', async () => {
     const onBackToEditor = vi.fn();
-    renderViewer(onBackToEditor);
+    await renderViewer(onBackToEditor);
 
     fireEvent.click(screen.getByRole('button', { name: 'Export' }));
     const menu = screen.getByRole('menu', { name: 'Export deck' });
@@ -106,11 +112,16 @@ describe('Viewer', () => {
 
     expect(screen.queryByRole('menu')).not.toBeInTheDocument();
     expect(onBackToEditor).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export' }));
+    expect(screen.getByRole('menu', { name: 'Export deck' })).toBeInTheDocument();
+    fireEvent.pointerDown(screen.getByRole('main'));
+    expect(screen.queryByRole('menu')).not.toBeInTheDocument();
   });
 
-  it('closes the settings panel with Escape without leaving the viewer', () => {
+  it('closes the settings panel with Escape without leaving the viewer', async () => {
     const onBackToEditor = vi.fn();
-    renderViewer(onBackToEditor);
+    await renderViewer(onBackToEditor);
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
     expect(screen.getByText('Auto-hide Header')).toBeInTheDocument();
@@ -121,21 +132,39 @@ describe('Viewer', () => {
     expect(onBackToEditor).not.toHaveBeenCalled();
   });
 
-  it('switches the header into an overlay when auto-hide is enabled', () => {
-    renderViewer();
+  it('overlays and auto-hides the header after inactivity, pausing while Settings is open', async () => {
+    await renderViewer();
+    vi.useFakeTimers();
 
     const header = screen.getByRole('banner');
     expect(header.className).not.toContain('absolute');
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    fireEvent.click(screen.getByTestId('auto-hide-toggle'));
-
+    fireEvent.click(screen.getByRole('switch', { name: 'Auto-hide Header' }));
     expect(header.className).toContain('absolute');
+
+    // Auto-hide stays paused while Settings remains open.
+    act(() => {
+      vi.advanceTimersByTime(3000);
+    });
+    expect(header.className).not.toContain('-translate-y-full');
+
+    // Once Settings closes, 2 seconds of idle hides the header and activity brings it back.
+    fireEvent.keyDown(window, { key: 'Escape' });
+    act(() => {
+      vi.advanceTimersByTime(2000);
+    });
+    expect(header.className).toContain('-translate-y-full');
+
+    act(() => {
+      fireEvent.mouseMove(document);
+    });
+    expect(header.className).not.toContain('-translate-y-full');
   });
 
   it('prints only after every slide in the print deck has settled', async () => {
     const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
-    renderViewer();
+    await renderViewer();
 
     fireEvent.click(screen.getByRole('button', { name: 'Export' }));
     fireEvent.click(screen.getByRole('menuitem', { name: /PDF/ }));

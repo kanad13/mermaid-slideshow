@@ -20,13 +20,13 @@ describe('useFileHandler', () => {
     expect(result.current.isDragging).toBe(false)
   })
 
-  it('handles file selection correctly', async () => {
+  it('handles file selection correctly and resets input value for re-selection', async () => {
     const { result } = renderHook(() => useFileHandler())
     const mockOnFileLoad = vi.fn()
 
     const mockFile = new File(['test content'], 'test.md', { type: 'text/markdown' })
     const mockEvent = {
-      target: { files: [mockFile] }
+      target: { files: [mockFile], value: 'C:\\fakepath\\test.md' }
     }
 
     await act(async () => {
@@ -34,6 +34,7 @@ describe('useFileHandler', () => {
     })
 
     expect(result.current.fileName).toBe('test.md')
+    expect(mockEvent.target.value).toBe('')
     expect(mockOnFileLoad).toHaveBeenCalledWith('mock file content', 'test.md')
   })
 
