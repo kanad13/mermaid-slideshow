@@ -47,30 +47,43 @@ export const LegalDialogs = () => {
 
   return (
     <>
-      <footer className="mt-8 border-t border-slate-200 pt-5 text-center text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
-        <div className="flex flex-wrap items-center justify-center gap-6">
-          <button
-            type="button"
-            onClick={(event) => openNotice('privacy', event.currentTarget)}
-            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
-          >
-            Privacy Notice
-          </button>
-          <button
-            type="button"
-            onClick={(event) => openNotice('legal', event.currentTarget)}
-            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
-          >
-            Legal Notice
-          </button>
-          <a
-            href={REPOSITORY_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
-          >
-            GitHub Repository
-          </a>
+      <footer className="mt-16 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
+        <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
+          <p className="text-xs text-slate-500 dark:text-slate-400">
+            Mermaid Slides · Free &amp; open-source under the MIT License
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <button
+              type="button"
+              onClick={(event) => openNotice('privacy', event.currentTarget)}
+              className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+            >
+              Privacy Notice
+            </button>
+            <button
+              type="button"
+              onClick={(event) => openNotice('legal', event.currentTarget)}
+              className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+            >
+              Legal Notice
+            </button>
+            <a
+              href={REPOSITORY_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+            >
+              GitHub Repository
+            </a>
+            <a
+              href={`${REPOSITORY_URL}/releases/latest`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+            >
+              Releases
+            </a>
+          </div>
         </div>
       </footer>
 

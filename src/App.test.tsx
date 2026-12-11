@@ -73,4 +73,25 @@ describe('App', () => {
       '# Revised\n\n```mermaid\ngraph TD\n  B --> C\n```\n'
     );
   });
+
+  it('launches the sample deck from Try Live Demo and keeps the sample editable on return', async () => {
+    render(<App />);
+
+    fireEvent.click(screen.getByRole('button', { name: /try live demo/i }));
+
+    expect(
+      screen.getByRole('heading', {
+        name: 'Each Mermaid block and each image becomes one slide',
+      })
+    ).toBeInTheDocument();
+    await waitFor(() =>
+      expect(document.querySelector('.slide-svg svg')).not.toBeNull()
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /back to editor/i }));
+
+    expect(screen.getByRole('textbox')).not.toHaveValue('');
+    expect(screen.getByText('9 slides ready')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+  });
 });

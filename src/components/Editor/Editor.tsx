@@ -1,6 +1,9 @@
 /**
- * Owns the start screen: full-bleed editorial layout with the unified Markdown workspace above the
- * fold, followed by concise capability highlights, local distribution links, and legal dialogs.
+ * Start-screen editor and landing layout.
+ *
+ * Coordinates Markdown input state, pure slide parsing during render, one-click demo launch into
+ * the viewer, and the landing sections below the workspace. Parsing runs via useMemo so typing or
+ * loading a file derives slides without an extra effect pass.
  */
 import React, { useMemo, useState } from 'react';
 import { FileUpload } from '../FileUpload/FileUpload';
@@ -29,7 +32,7 @@ export const Editor: React.FC<EditorProps> = ({
 }) => {
   const [fileError, setFileError] = useState<string>('');
   const hasMarkdown = markdownText.trim().length > 0;
-  // Parsing is pure and fast, so it is derived during render rather than synchronized by an effect.
+  // Derive slides during render because parsing is pure and synchronous; avoids effect-induced double passes.
   const diagrams = useMemo(
     () => (hasMarkdown ? parseMermaidDiagrams(markdownText) : []),
     [hasMarkdown, markdownText]
@@ -48,11 +51,20 @@ export const Editor: React.FC<EditorProps> = ({
     }
   };
 
+  const handleTryDemo = (): void => {
+    // Update parent state before entering the viewer so returning via Back or Escape keeps the sample editable.
+    replaceText(sampleMarkdown);
+    const sampleSlides = parseMermaidDiagrams(sampleMarkdown);
+    if (sampleSlides.length > 0) {
+      onViewDiagrams(sampleSlides);
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-50/70 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <EditorHeader />
+      <EditorHeader onTryDemo={handleTryDemo} />
 
-      <div className="mx-auto max-w-4xl px-6 pb-12">
+      <div className="mx-auto max-w-5xl px-6 pb-16">
         <main>
           <FileUpload
             onFileLoad={replaceText}
@@ -71,9 +83,9 @@ export const Editor: React.FC<EditorProps> = ({
           </FileUpload>
 
           <StatusMessages error={error} />
+          <Instructions />
         </main>
 
-        <Instructions />
         <LegalDialogs />
       </div>
     </div>

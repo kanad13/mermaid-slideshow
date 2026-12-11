@@ -49,13 +49,9 @@ export const ActionButtons = ({
       </div>
 
       <div className="flex items-center gap-3">
-        {hasSlides && slideCount > 0 ? (
-          <span className="text-xs font-medium text-slate-600 tabular-nums dark:text-slate-400">
+        {hasSlides && slideCount > 0 && (
+          <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-xs font-medium text-emerald-700 tabular-nums dark:bg-emerald-950/70 dark:text-emerald-300">
             {slideCount} {slideCount === 1 ? 'slide' : 'slides'} ready
-          </span>
-        ) : (
-          <span className="hidden text-xs text-slate-500 sm:inline dark:text-slate-400">
-            Drop a .md file anywhere
           </span>
         )}
         <button
@@ -65,7 +61,7 @@ export const ActionButtons = ({
           className={`inline-flex items-center justify-center gap-1.5 rounded-lg px-4 py-1.5 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900 ${
             hasSlides
               ? 'bg-blue-600 text-white shadow-sm hover:bg-blue-700 dark:bg-blue-600 dark:hover:bg-blue-500'
-              : 'cursor-not-allowed bg-slate-200 text-slate-400 dark:bg-slate-800 dark:text-slate-500'
+              : 'cursor-not-allowed bg-slate-200 text-slate-500 dark:bg-slate-800 dark:text-slate-500'
           }`}
         >
           <Play size={14} aria-hidden="true" />

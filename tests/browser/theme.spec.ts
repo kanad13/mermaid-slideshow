@@ -44,6 +44,25 @@ test.describe('native OS dark theme', () => {
     );
     expect(luminance(parseRgb(bodyBg)), `body bg ${bodyBg}`).toBeLessThan(40);
 
+    // Showcase <picture> elements automatically pick dark-mode previews via prefers-color-scheme.
+    await page.locator('#showcase').scrollIntoViewIfNeeded();
+    await expect
+      .poll(() =>
+        page.getByAltText(/full-screen viewer/i).evaluate((img: HTMLImageElement) => ({
+          width: img.naturalWidth,
+          src: img.currentSrc,
+        }))
+      )
+      .toEqual({ width: 1280, src: expect.stringMatching(/previews\/viewer-dark\.png$/) });
+    await expect
+      .poll(() =>
+        page.getByAltText(/grid overview/i).evaluate((img: HTMLImageElement) => ({
+          width: img.naturalWidth,
+          src: img.currentSrc,
+        }))
+      )
+      .toEqual({ width: 1280, src: expect.stringMatching(/previews\/grid-dark\.png$/) });
+
     // Legal dialogs adopt the dark surface as well.
     await page.getByRole('button', { name: 'Privacy Notice' }).click();
     const dialog = page.getByRole('dialog', { name: 'Privacy Notice' });

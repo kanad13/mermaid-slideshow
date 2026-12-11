@@ -1,16 +1,32 @@
 /**
- * Renders the full-width top bar and centered hero for the start screen, advertising slideshow
- * presentation plus PDF and PowerPoint export without duplicating the viewer's export menu
- * (ADR-020, ADR-080).
+ * Start-screen navigation bar and hero header.
+ *
+ * Surfaces presentation plus PDF and PowerPoint export in the banner without mounting a duplicate
+ * interactive export menu outside the viewer, and offers a one-click path into the sample deck.
  */
-import { FileDown, Presentation } from 'lucide-react';
+import { ArrowDown, Play, Presentation } from 'lucide-react';
 
-export const EditorHeader = () => {
+interface EditorHeaderProps {
+  onTryDemo?: () => void;
+}
+
+const SECTION_LINKS = [
+  { href: '#showcase', label: 'Preview' },
+  { href: '#how-it-works', label: 'How it works' },
+  { href: '#features', label: 'Features' },
+  { href: '#run-locally', label: 'Run locally' },
+  { href: '#faq', label: 'FAQ' },
+];
+
+export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
   return (
     <header>
-      <div className="border-b border-slate-200/80 bg-white/80 backdrop-blur-sm dark:border-slate-800/80 dark:bg-slate-950/80">
-        <div className="mx-auto flex max-w-4xl flex-wrap items-center justify-between gap-3 px-6 py-3.5">
-          <div className="flex items-center gap-2.5">
+      <div className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
+        <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
+          <a
+            href="#top"
+            className="flex items-center gap-2.5 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500"
+          >
             <div
               aria-hidden="true"
               className="flex h-8 w-8 items-center justify-center rounded-lg bg-blue-600 text-white shadow-sm"
@@ -20,33 +36,66 @@ export const EditorHeader = () => {
             <span className="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">
               Mermaid Slides
             </span>
-          </div>
+          </a>
 
-          <div className="flex items-center gap-5 text-xs font-medium">
-            <span className="inline-flex items-center gap-1.5 text-blue-700 dark:text-blue-400">
-              <FileDown size={14} aria-hidden="true" />
-              <span>PDF &amp; PowerPoint (.pptx) export in viewer</span>
-            </span>
+          <nav
+            aria-label="Primary"
+            className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400"
+          >
+            {SECTION_LINKS.map((item) => (
+              <a
+                key={item.href}
+                href={item.href}
+                className="transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-100"
+              >
+                {item.label}
+              </a>
+            ))}
             <a
               href="https://github.com/kanad13/mermaid-slideshow"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-slate-600 transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-400 dark:hover:text-slate-100"
+              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
               GitHub
             </a>
-          </div>
+          </nav>
         </div>
       </div>
 
-      <div className="mx-auto max-w-3xl px-6 pt-12 pb-8 text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl dark:text-white">
-          Markdown Mermaid diagrams to slides, PDF, and PowerPoint
-        </h1>
-        <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-600 [text-wrap:balance] dark:text-slate-400">
-          Load a Markdown file or paste Mermaid diagrams and images to present full-screen in your
-          browser, then export vector PDF or editable .pptx decks. Nothing is uploaded.
+      <div id="top" className="mx-auto max-w-5xl px-6 pt-12 pb-8 text-center">
+        <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-900/80 dark:bg-blue-950/60 dark:text-blue-300">
+          Free · Open Source · Runs in your browser
         </p>
+
+        <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl dark:text-white">
+          Turn Markdown Mermaid diagrams into slides, PDF, and PowerPoint
+        </h1>
+
+        <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+          Load a Markdown file or paste Mermaid diagrams and images to present full-screen, then
+          export 16:9 vector PDF or editable .pptx decks. Nothing is uploaded.
+        </p>
+
+        <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+          {onTryDemo && (
+            <button
+              type="button"
+              onClick={onTryDemo}
+              className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 dark:bg-blue-600 dark:hover:bg-blue-500 dark:focus-visible:ring-offset-slate-950"
+            >
+              <Play size={14} aria-hidden="true" />
+              <span>Try Live Demo</span>
+            </button>
+          )}
+          <a
+            href="#showcase"
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+          >
+            <span>See preview</span>
+            <ArrowDown size={14} aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </header>
   );

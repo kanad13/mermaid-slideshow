@@ -213,6 +213,39 @@ describe('Editor', () => {
     );
   });
 
+  it('launches the 9-slide sample slideshow in one click from Try Live Demo', () => {
+    const onViewDiagrams = vi.fn();
+    renderControlledEditor(onViewDiagrams);
+
+    fireEvent.click(screen.getByRole('button', { name: /try live demo/i }));
+
+    expect(onViewDiagrams).toHaveBeenCalledTimes(1);
+    const slides = onViewDiagrams.mock.calls[0][0] as Diagram[];
+    expect(slides).toHaveLength(9);
+  });
+
+  it('renders the visual showcase, workflow, capabilities, and FAQ sections', () => {
+    renderControlledEditor();
+
+    expect(screen.getByAltText(/full-screen viewer/i)).toHaveAttribute(
+      'src',
+      'previews/viewer-light.png'
+    );
+    expect(screen.getByAltText(/grid overview/i)).toHaveAttribute(
+      'src',
+      'previews/grid-light.png'
+    );
+    expect(
+      screen.getByRole('heading', { name: /three steps from markdown to slides/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /frequently asked questions/i })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/does mermaid slides upload or store my markdown/i)
+    ).toBeInTheDocument();
+  });
+
   it('shows the ready slide count as Markdown is loaded and cleared', () => {
     renderControlledEditor();
 
