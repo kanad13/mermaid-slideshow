@@ -38,11 +38,11 @@ if (!commit) {
 try {
     execFileSync(
         'git',
-        ['merge-base', '--is-ancestor', commit, 'refs/remotes/origin/master'],
+        ['merge-base', '--is-ancestor', commit, 'refs/remotes/origin/main'],
         { stdio: 'ignore' },
     );
 } catch {
-    fail(`tagged commit ${commit} does not belong to master history`);
+    fail(`tagged commit ${commit} does not belong to main history`);
 }
 
 if (process.env.GITHUB_OUTPUT) {

@@ -96,7 +96,7 @@ test('publishing depends on validated release metadata', () => {
         /^    if: github\.ref_type == 'tag' && startsWith\(github\.ref_name, 'v'\)$/m,
     );
     assert.match(releaseCheck, /fetch-depth: 0/);
-    assert.match(releaseCheck, /git fetch --no-tags origin master:refs\/remotes\/origin\/master/);
+    assert.match(releaseCheck, /git fetch --no-tags origin main:refs\/remotes\/origin\/main/);
     assert.match(releaseCheck, /node scripts\/validate-release-tag\.cjs/);
 
     for (const publishingJob of [
@@ -150,7 +150,7 @@ test('third-party actions are pinned to immutable commits with version comments'
 });
 
 const fixtureRoot = mkdtempSync(join(tmpdir(), 'mermaid-slides-release-'));
-let masterCommit;
+let mainCommit;
 let featureCommit;
 
 function git(...args) {
@@ -165,7 +165,7 @@ function runReleaseValidator(overrides = {}) {
             ...process.env,
             GITHUB_REF_TYPE: 'tag',
             GITHUB_REF_NAME: 'v1.2.1',
-            GITHUB_SHA: masterCommit,
+            GITHUB_SHA: mainCommit,
             GITHUB_OUTPUT: '',
             ...overrides,
         },
@@ -173,14 +173,14 @@ function runReleaseValidator(overrides = {}) {
 }
 
 before(() => {
-    git('init', '--initial-branch=master');
+    git('init', '--initial-branch=main');
     git('config', 'user.name', 'Workflow Test');
     git('config', 'user.email', 'workflow@example.com');
     writeFileSync(join(fixtureRoot, 'package.json'), '{"version":"1.2.1"}\n');
     git('add', 'package.json');
     git('commit', '-m', 'initial');
-    masterCommit = git('rev-parse', 'HEAD');
-    git('update-ref', 'refs/remotes/origin/master', masterCommit);
+    mainCommit = git('rev-parse', 'HEAD');
+    git('update-ref', 'refs/remotes/origin/main', mainCommit);
     git('switch', '--quiet', '-c', 'feature');
     writeFileSync(join(fixtureRoot, 'feature.txt'), 'feature\n');
     git('add', 'feature.txt');
@@ -190,7 +190,7 @@ before(() => {
 
 after(() => rmSync(fixtureRoot, { recursive: true, force: true }));
 
-test('release validator accepts a matching tag on master history', () => {
+test('release validator accepts a matching tag on main history', () => {
     const outputPath = join(fixtureRoot, 'github-output');
     const result = runReleaseValidator({ GITHUB_OUTPUT: outputPath });
 
@@ -206,9 +206,9 @@ test('release validator rejects a tag that does not match package.json', () => {
     assert.match(result.stderr, /must match package\.json version 1\.2\.1/);
 });
 
-test('release validator rejects a commit outside master history', () => {
+test('release validator rejects a commit outside main history', () => {
     const result = runReleaseValidator({ GITHUB_SHA: featureCommit });
 
     assert.notEqual(result.status, 0);
-    assert.match(result.stderr, /does not belong to master history/);
+    assert.match(result.stderr, /does not belong to main history/);
 });

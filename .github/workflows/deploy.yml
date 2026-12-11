@@ -92,8 +92,8 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Fetch master history
-        run: git fetch --no-tags origin master:refs/remotes/origin/master
+      - name: Fetch main history
+        run: git fetch --no-tags origin main:refs/remotes/origin/main
 
       - name: Validate tag, version, and ancestry
         id: release

@@ -117,14 +117,14 @@ erDiagram
     }
 \`\`\`
 
-## A version tag on master publishes every channel
+## A version tag on main publishes every channel
 
 \`\`\`mermaid
 ---
 title: "Release branching"
 config:
   gitGraph:
-    mainBranchName: master
+    mainBranchName: main
 ---
 gitGraph
     commit id: "v1.6.0 release"
@@ -132,7 +132,7 @@ gitGraph
     checkout development
     commit id: "add export"
     commit id: "add browser tests"
-    checkout master
+    checkout main
     merge development id: "v1.7.0 release" tag: "v1.7.0"
 \`\`\`
 

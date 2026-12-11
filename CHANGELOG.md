@@ -4,11 +4,15 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.7.2] - 2026-12-11
+
 ### Changed
 
 - Updated the site icon (`favicon.svg`, `favicon.ico`, and `apple-touch-icon.png`) to the clean
   presentation-easel mark matching the app header, with automatic light/dark adaptation in
   `favicon.svg`.
+- Renamed the repository default branch from `master` to `main` across release workflows,
+  validators, and documentation.
 
 ## [1.7.1] - 2026-12-11
 

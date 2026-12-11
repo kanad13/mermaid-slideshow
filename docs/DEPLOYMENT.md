@@ -43,7 +43,7 @@ published port on this computer.
 ## Validation and publishing workflow
 
 `.github/workflows/deploy.yml` validates every branch push and pull request, including pushes to
-`master`:
+`main`:
 
 - **Environment:**
   - The job uses the Node version in `.nvmrc` and installs from the lockfile.
@@ -59,7 +59,7 @@ Publishing starts only for a pushed `v*` tag. Before any channel can publish, th
 that:
 
 - the tag is exactly `v` followed by the version in `package.json`;
-- the tagged commit is contained in `origin/master` history;
+- the tagged commit is contained in `origin/main` history;
 - the normal validation, both production builds, and the Docker browser test pass.
 
 The publishing jobs then deploy `dist/` to GitHub Pages, create a GitHub release with generated notes
@@ -80,12 +80,12 @@ Before publication:
 2. update `package.json` and its lockfile together;
 3. run the release gate defined in [TESTING.md](TESTING.md#release-evidence);
 4. review the complete diff and generated web/offline artifacts;
-5. merge the reviewed release commit into `master`;
+5. merge the reviewed release commit into `main`;
 6. confirm GitHub Pages configuration;
 7. obtain explicit approval to publish;
 8. create the matching `v<package-version>` tag on that commit and push only that tag.
 
-Pushing the tag is the release operation. A branch push, pull request, or push to `master` only
+Pushing the tag is the release operation. A branch push, pull request, or push to `main` only
 validates. Never reuse a Git tag or tag an unreviewed commit.
 
 ## Post-release checks
