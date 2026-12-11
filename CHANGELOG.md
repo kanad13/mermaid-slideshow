@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Rebuilt the landing page on a unified layout grid with section navigation, a one-click **Try Live Demo** button, bundled light/dark viewer and grid previews, a three-step workflow, a six-card feature overview, local/Docker/VS Code cards, and an interactive FAQ.
+- Upgraded crawler and link-preview metadata with a branded `og-image.png`, `SoftwareApplication` + `FAQPage` JSON-LD `@graph`, expanded pre-hydration fallback HTML, light/dark `theme-color` tags, and a structured `llms.txt`.
+- Refactored `README.md` with light/dark app screenshots and removed the legacy 4.8 MB demo GIF.
+
 ## [1.7.2] - 2026-12-11
 
 ### Changed
