@@ -113,4 +113,50 @@ describe('Editor', () => {
 
     expect(screen.getByRole('alert')).toHaveTextContent(/markdown/i);
   });
+
+  it('opens the Privacy Notice as a React dialog with accurate disclosures and closes on Escape', () => {
+    renderControlledEditor();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Privacy Notice' }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Privacy Notice' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).not.toHaveTextContent('## Privacy Policy');
+    expect(dialog).toHaveTextContent(/Cloudflare/i);
+    expect(dialog).toHaveTextContent(/GitHub Pages/i);
+    expect(dialog).toHaveTextContent(/Art\. 6\(1\)\(f\) GDPR/i);
+    expect(dialog).toHaveTextContent(/remote image/i);
+    expect(dialog).toHaveTextContent(/PDF and PowerPoint/i);
+    expect(dialog).toHaveTextContent(/Last updated:/i);
+    expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('opens the Legal Notice as a React dialog with GitHub Issues contact and closes on Escape', () => {
+    renderControlledEditor();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Legal Notice' }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Legal Notice' });
+    expect(dialog).toHaveAttribute('aria-modal', 'true');
+    expect(dialog).toHaveTextContent(/Kunal Pathak/i);
+    expect(dialog).toHaveTextContent(/non-commercial, open-source/i);
+    expect(dialog).toHaveTextContent(/GitHub Issues/i);
+    expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
+
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+  });
+
+  it('keeps landing-page privacy wording aligned with ADR-080', () => {
+    renderControlledEditor();
+
+    expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
+    expect(
+      screen.queryByText(/no analytics or data collection/i)
+    ).not.toBeInTheDocument();
+    expect(screen.getByText(/no analytics or tracking/i)).toBeInTheDocument();
+  });
 });

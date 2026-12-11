@@ -22,7 +22,7 @@ export const EditorHeader = () => {
             Mermaid Slides
           </h1>
           <p className="text-lg mb-3 text-gray-600">
-            Upload <b>markdown</b> files with <b>mermaid</b> diagrams, and present the visuals in a <b>slideshow</b>.
+            Load <b>markdown</b> files with <b>mermaid</b> diagrams, and present the visuals in a <b>slideshow</b>.
           </p>
         </div>
       </div>
@@ -37,16 +37,11 @@ export const EditorHeader = () => {
             🌐 Web App
           </div>
           <div className="text-sm text-gray-600">
-            Start creating slides instantly
+            Start creating slides right here in your browser
           </div>
-          <a
-            href="https://mermaid-slides.com/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs underline mt-1 inline-block text-blue-600 hover:text-blue-800"
-          >
-            Visit mermaid-slides.com
-          </a>
+          <div className="text-xs mt-1 text-gray-500">
+            Nothing is uploaded
+          </div>
         </div>
 
         <div className="text-lg font-bold text-gray-500">OR</div>

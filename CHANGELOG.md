@@ -51,6 +51,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Changed
 
+- The Privacy Notice and Legal Notice render as accessible React dialogs that close with Escape,
+  disclose Cloudflare and GitHub Pages hosting plus remote image requests accurately, and use
+  GitHub Issues for contact; landing-page copy now says "Load" instead of "Upload" and "No
+  analytics or tracking".
 - The site icon is a blue flowchart mark instead of the mermaid emoji, which each operating system
   drew differently. It ships as SVG, ICO, and an Apple touch icon.
 - The Docker image uses Python 3.14, runs as a non-root user, and no longer installs Node.js, which

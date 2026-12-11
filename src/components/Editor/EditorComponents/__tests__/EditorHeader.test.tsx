@@ -29,4 +29,15 @@ describe('EditorHeader', () => {
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool'
     );
   });
+
+  it('describes local loading instead of uploading and omits the redundant self-link', () => {
+    render(<EditorHeader />);
+
+    expect(screen.getByText(/^load/i)).toBeInTheDocument();
+    expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/nothing is uploaded/i)).toBeInTheDocument();
+    expect(
+      screen.queryByRole('link', { name: /visit mermaid-slides\.com/i })
+    ).not.toBeInTheDocument();
+  });
 });

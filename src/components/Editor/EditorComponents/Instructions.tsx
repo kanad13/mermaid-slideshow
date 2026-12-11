@@ -34,8 +34,8 @@ export const Instructions = () => {
             <div>• <strong>PDF and PowerPoint</strong> - Export the deck in your browser</div>
           </div>
           <div>
-            <div>• <strong>Zero Tracking</strong> - No analytics or data collection</div>
-            <div>• <strong>Local Processing</strong> - Everything runs in your browser</div>
+            <div>• <strong>Zero Tracking</strong> - No analytics or tracking</div>
+            <div>• <strong>Local Processing</strong> - Your Markdown stays in your browser</div>
             <div>• <strong>Desktop First</strong> - Designed for desktop browsers</div>
             <div>• <strong>Offline Package</strong> - Runs without internet from the offline package or Docker</div>
           </div>

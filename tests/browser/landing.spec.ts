@@ -52,3 +52,25 @@ test('serves the preview image and crawler files', async ({ request }) => {
   }
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
 });
+
+test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape', async ({
+  page,
+}) => {
+  await page.goto('/');
+
+  await page.getByRole('button', { name: 'Privacy Notice' }).click();
+  const privacyDialog = page.getByRole('dialog', { name: 'Privacy Notice' });
+  await expect(privacyDialog).toBeVisible();
+  await expect(privacyDialog).toContainText('Art. 6(1)(f) GDPR');
+  await expect(privacyDialog).toContainText('remote image');
+  await page.keyboard.press('Escape');
+  await expect(privacyDialog).toHaveCount(0);
+
+  await page.getByRole('button', { name: 'Legal Notice' }).click();
+  const legalDialog = page.getByRole('dialog', { name: 'Legal Notice' });
+  await expect(legalDialog).toBeVisible();
+  await expect(legalDialog).toContainText('Kunal Pathak');
+  await expect(legalDialog).toContainText('GitHub Issues');
+  await page.keyboard.press('Escape');
+  await expect(legalDialog).toHaveCount(0);
+});
