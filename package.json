@@ -1,6 +1,6 @@
 {
 	"name": "mermaid-slides",
-	"version": "1.2.1",
+	"version": "1.7.0",
 	"description": "Transform your markdown mermaid diagrams into beautiful presentation slides",
 	"type": "module",
 	"scripts": {

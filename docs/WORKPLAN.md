@@ -6,53 +6,34 @@ the constraints and choices behind it live in [DECISIONS.md](DECISIONS.md), impl
 
 ## Active milestone
 
-**Goal:** Release `v1.7.0`: a hardened, visually refreshed app whose web, offline, and Docker
-channels pass the full fixture deck, follow the OS light/dark theme natively, showcase slideshow
-plus PDF and PowerPoint export cleanly in both headers, preserve editor text across viewer
-navigation, fix viewer header controls, export light PDF and PowerPoint decks cleanly, and ship
-accurate React-rendered privacy and legal notices.
+**Goal:** Complete `v1.7.0` post-release verification and keep dev tooling free of known
+advisories.
 
 **Acceptance:**
 
-- `npm run validate:all` and `npm run test:docker` pass on the Node version in `.nvmrc`.
-- `npm audit --omit=dev` lists only the items recorded in
-  [DECISIONS.md](DECISIONS.md#ideas-not-built).
-- The app follows the OS `prefers-color-scheme` on first paint without violating the Content
-  Security Policy or using browser storage; Mermaid diagrams match the OS theme on screen while PDF
-  and PowerPoint exports remain light.
-- The landing page and viewer header present a cohesive light/dark design that advertises PDF and
-  PowerPoint export in both headers while operating export from the viewer.
-- Returning from the viewer to the editor preserves the loaded or pasted Markdown.
-- The auto-hidden viewer header yields full slide height, and Escape closes Settings without leaving
-  the slideshow.
-- The privacy and legal notices render through React, close with Escape, and match
-  [ADR-080](DECISIONS.md#adr-080---publish-a-legal-notice-and-a-privacy-notice-and-claim-only-what-the-code-enforces).
-- A build-time `<meta>` Content Security Policy protects the web, offline, and Docker channels, and
-  a browser test fails when it is removed.
-- A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
-  result is recorded in [TESTING.md](TESTING.md#release-evidence).
+- Post-release checks in [DEPLOYMENT.md](DEPLOYMENT.md#post-release-checks) pass across the live web
+  app, offline release zip, and GitHub Packages container image (`ghcr.io/kanad13/mermaid-slideshow`),
+  including confirming the GHCR package is public and linked to the repository.
+- A generated `.pptx` is visually verified in Keynote and Google Slides (plus PowerPoint if
+  available), and the result is recorded in [TESTING.md](TESTING.md#release-evidence).
+- `npm audit` clears dev-tooling advisories in `cross-spawn`, `vitest`, `tinypool`, `glob`, and
+  `minimatch` once stability windows allow, and `npm run validate:all` plus `npm run test:docker`
+  remain green.
 
-**Next action:** Open a generated `.pptx` in Keynote and Google Slides (plus PowerPoint if
-available) and record the result in [TESTING.md](TESTING.md#release-evidence), then follow
-[DEPLOYMENT.md](DEPLOYMENT.md#release-operation) to optionally run `npm update cross-spawn` (on or
-after 2026-12-13), bump `package.json` and `package-lock.json` to `1.7.0`, finalize `CHANGELOG.md`,
-run `npm run validate:all` and `npm run test:docker`, merge to `master`, and tag `v1.7.0` after
-maintainer approval.
+**Next action:** Complete the `v1.7.0` post-release checks in
+[DEPLOYMENT.md](DEPLOYMENT.md#post-release-checks) (confirm `ghcr.io/kanad13/mermaid-slideshow` is
+public and linked, verify the live web app and offline zip checksum) and manually open a generated
+`.pptx` in Keynote and Google Slides.
 
-**Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
-needs the maintainer's authorization.
+**Blockers:** Confirming GHCR package visibility and inspecting `.pptx` files in presentation apps
+require manual checks.
 
 ## Remaining work for this milestone
 
-1. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
-   `npm update cross-spawn` on or after 2026-12-13, bump `package.json` and `package-lock.json` to
-   `1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
-   `master`, and tag `v1.7.0` after maintainer approval — the next action.
-
-## Backlog
-
-- On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version to clear a
-  Windows advisory in dev tooling (`eslint` and `@vitest/coverage-v8`), if not already done during
-  release prep.
-- Upgrade Vitest and `@vitest/coverage-v8` from 3 to 5 (`5.1.2` or later) to clear dev-tooling
-  advisories in `vitest`, `tinypool`, `glob`, and `minimatch`.
+1. Confirm `v1.7.0` post-release checks (live site, offline zip + checksum, GHCR package visibility
+   and pull) and manual `.pptx` inspection in Keynote / Google Slides — the next action.
+2. On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version to clear
+   Windows dev-tooling advisories (`eslint` and `@vitest/coverage-v8`).
+3. Upgrade Vitest and `@vitest/coverage-v8` from 3 to 5 (`5.1.2` or later) in a dedicated
+   maintenance commit to clear dev-tooling advisories in `vitest`, `tinypool`, `glob`, and
+   `minimatch`.

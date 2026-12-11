@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-11
+
 ### Added
 
 - The landing page describes the tool to search engines and AI assistants through structured data,
