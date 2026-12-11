@@ -197,7 +197,7 @@ describe('Editor', () => {
       screen.getByRole('link', { name: /docker image/i })
     ).toHaveAttribute(
       'href',
-      'https://hub.docker.com/r/kunalpathak13/mermaid-slides'
+      'https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow'
     );
     expect(
       screen.getByRole('link', { name: 'Mermaid Slideshow' })

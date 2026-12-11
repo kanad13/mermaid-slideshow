@@ -11,7 +11,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 - Native OS light/dark theme support adapts the interface and Mermaid 12 diagrams (`redux-dark-color`)
   automatically via `prefers-color-scheme` with zero browser storage or CSP relaxation, while
   keeping PDF and PowerPoint exports light.
-- The Docker image is also published to GitHub Packages as `ghcr.io/kanad13/mermaid-slideshow`.
+- The Docker image now publishes to GitHub Packages (`ghcr.io/kanad13/mermaid-slideshow`) instead of
+  Docker Hub, removing external registry credentials from the release workflow.
 - Export the deck as a PDF through the browser print dialog, with one numbered 16:9 page per slide.
 - Export the deck as a PowerPoint (`.pptx`) file with editable titles and one picture per slide.
 - Grid cards are buttons, so the keyboard can open a slide from the grid.

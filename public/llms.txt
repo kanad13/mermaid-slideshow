@@ -16,7 +16,6 @@
 
 - [Web app](https://mermaid-slides.com/)
 - [Offline package releases](https://github.com/kanad13/mermaid-slideshow/releases/latest)
-- [Docker image on Docker Hub](https://hub.docker.com/r/kunalpathak13/mermaid-slides)
 - [Docker image on GitHub Packages](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow)
 
 ## Docs

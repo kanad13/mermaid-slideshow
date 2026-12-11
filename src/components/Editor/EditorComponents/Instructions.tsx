@@ -83,7 +83,7 @@ export const Instructions = () => {
               ·
             </span>
             <a
-              href="https://hub.docker.com/r/kunalpathak13/mermaid-slides"
+              href="https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow"
               target="_blank"
               rel="noopener noreferrer"
               className="whitespace-nowrap font-medium text-blue-600 hover:underline dark:text-blue-400"

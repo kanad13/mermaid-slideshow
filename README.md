@@ -7,7 +7,7 @@ Export the deck as a light PDF or PowerPoint file without leaving the browser.
 
 [Live app](https://mermaid-slides.com/) ·
 [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) ·
-[Docker image](https://hub.docker.com/r/kunalpathak13/mermaid-slides) ·
+[Docker image](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow) ·
 [Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
 
 ![Mermaid Slides demo](docs/assets/mermai-slides-demo.gif)
@@ -38,10 +38,9 @@ and security details.
 
 ### Docker
 
-Pull the image from Docker Hub or from GitHub Packages; both hold the same image.
+Pull the image from GitHub Packages:
 
 ```bash
-docker run --rm -p 127.0.0.1:3000:3000 kunalpathak13/mermaid-slides:latest
 docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/kanad13/mermaid-slideshow:latest
 ```
 

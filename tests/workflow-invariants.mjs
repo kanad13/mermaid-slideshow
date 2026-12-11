@@ -124,13 +124,13 @@ test('workflow permissions are read-only except at the publishing job that needs
     );
 });
 
-test('the Docker image publishes to Docker Hub and to this repository on GitHub Packages', () => {
+test('the Docker image publishes only to this repository on GitHub Packages', () => {
     const dockerJob = job('docker-build-push');
 
     assert.match(dockerJob, /registry: ghcr\.io/);
     assert.match(dockerJob, /password: \$\{\{ secrets\.GITHUB_TOKEN \}\}/);
-    assert.match(dockerJob, /^            kunalpathak13\/mermaid-slides$/m);
     assert.match(dockerJob, /^            ghcr\.io\/\$\{\{ github\.repository \}\}$/m);
+    assert.doesNotMatch(dockerJob, /DOCKER_USERNAME|DOCKER_PASSWORD|kunalpathak13\/mermaid-slides/);
 });
 
 test('third-party actions are pinned to immutable commits with version comments', () => {

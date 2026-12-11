@@ -6,7 +6,7 @@ Mermaid Slides ships the same application through three channels.
 | ------- | -------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
 | Web     | `npm run build` → `dist/`                    | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/)                                       |
 | Offline | `npm run build:offline` → `offline-package/` | Versioned zip in GitHub Releases                                                                        |
-| Docker  | Dockerfile plus generated `offline-package/` | `kunalpathak13/mermaid-slides` on Docker Hub and `ghcr.io/kanad13/mermaid-slideshow` on GitHub Packages |
+| Docker  | Dockerfile plus generated `offline-package/` | `ghcr.io/kanad13/mermaid-slideshow` on GitHub Packages |
 
 `package.json` owns the application version. A release must build all channels from the same commit
 and version.
@@ -63,13 +63,13 @@ that:
 - the normal validation, both production builds, and the Docker browser test pass.
 
 The publishing jobs then deploy `dist/` to GitHub Pages, create a GitHub release with generated notes
-and a checksummed offline zip, and push `latest` plus the package version to Docker Hub and GitHub
-Packages. Actions are pinned to immutable commits. Workflow permissions default to read-only; only
-the Pages job receives Pages and OIDC write access, only the GitHub release job receives
-repository-content write access, and only the Docker job receives package write access.
+and a checksummed offline zip, and push `latest` plus the package version to GitHub Packages.
+Actions are pinned to immutable commits. Workflow permissions default to read-only; only the Pages
+job receives Pages and OIDC write access, only the GitHub release job receives repository-content
+write access, and only the Docker job receives package write access.
 
-The workflow requires GitHub Pages configured for GitHub Actions and the `DOCKER_USERNAME` and
-`DOCKER_PASSWORD` secrets. GitHub Packages uses the workflow's own `GITHUB_TOKEN`.
+The workflow requires GitHub Pages configured for GitHub Actions. GitHub Packages uses the
+workflow's own `GITHUB_TOKEN`, so no external registry secrets are needed.
 
 ## Release operation
 
@@ -80,7 +80,7 @@ Before publication:
 3. run the release gate defined in [TESTING.md](TESTING.md#release-evidence);
 4. review the complete diff and generated web/offline artifacts;
 5. merge the reviewed release commit into `master`;
-6. confirm Docker credentials and Pages configuration;
+6. confirm GitHub Pages configuration;
 7. obtain explicit approval to publish;
 8. create the matching `v<package-version>` tag on that commit and push only that tag.
 
@@ -93,11 +93,11 @@ After the workflow completes:
 
 - open the live web application and load the shared fixture deck;
 - download the offline zip, verify its checksum, extract it, and test both Python and Node launchers;
-- pull the versioned Docker tag from both registries and confirm the application is served;
+- pull the versioned Docker tag from GitHub Packages and confirm the application is served;
 - after the first GitHub Packages push, confirm the package is public and linked to the repository
   in its package settings;
-- confirm the deployed web build, versioned offline zip and checksum, and Docker Hub and GitHub
-  Packages image tags match the released version;
+- confirm the deployed web build, versioned offline zip and checksum, and GitHub Packages image
+  tags match the released version;
 - record any channel or platform not checked.
 
 ## Offline and container safety
