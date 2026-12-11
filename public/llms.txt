@@ -1,24 +1,46 @@
 # Mermaid Slides
 
-> Mermaid Slides is a free, open-source web app that turns the Mermaid diagrams and images in a
-> Markdown file into a slide deck. It runs in the browser, presents the deck with keyboard
-> navigation, and exports it as PDF or PowerPoint. Markdown is never uploaded.
+> Mermaid Slides is a free, MIT-licensed browser app that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and editable PowerPoint (`.pptx`) decks. Markdown stays on the user's device and is never uploaded.
 
-- Each fenced `mermaid` block becomes a diagram slide, and each Markdown image becomes an image slide.
-- The nearest heading above a diagram or image becomes its slide title.
-- PDF export prints one 16:9 page per slide through the browser's print dialog.
-- PowerPoint export downloads a `.pptx` file with editable titles and one picture per slide.
-- The UI and Mermaid diagrams follow the OS light/dark color scheme natively, while PDF and PowerPoint exports stay light.
-- The app has no account, analytics, or tracking, and stores nothing in browser storage or cookies.
-- It is also available as an offline package (Python or Node.js launcher) and a Docker image.
+## How it works
 
-## Use it
+- **Markdown parsing:**
+  - Each fenced `mermaid` block (three or more backticks or tildes) becomes a diagram slide.
+  - Each Markdown image becomes an image slide.
+  - The nearest preceding heading becomes that slide's title, while prose stays out of the slides.
+  - Headings, images, and Mermaid blocks quoted inside other fenced code blocks stay literal text.
+- **Viewer and rendering:**
+  - Renders diagrams with Mermaid 12 and ELK layout, honoring per-diagram YAML frontmatter settings.
+  - Supports keyboard navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`, `Escape`), a thumbnail grid overview, toggleable slide titles, and an optional auto-hiding header.
+  - Matches the OS light or dark color scheme via `prefers-color-scheme` without a manual toggle or browser storage.
+  - Runs Mermaid with `securityLevel: 'strict'` and isolates syntax or image failures to individual error cards.
+- **Exports:**
+  - PDF export opens the browser print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors (selectable text in Chrome and Edge; use Chrome, Edge, or Firefox for exact 16:9 sizing).
+  - PowerPoint export builds a `.pptx` file in the browser with editable slide titles and high-DPI diagram pictures.
+  - Both exports always use white slide backgrounds and Mermaid light colors.
 
-- [Web app](https://mermaid-slides.com/)
-- [Offline package releases](https://github.com/kanad13/mermaid-slideshow/releases/latest)
-- [Docker image on GitHub Packages](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow)
+## Privacy and network behavior
+
+- **Local processing:**
+  - Markdown parsing, diagram rendering, and PDF or PowerPoint creation run inside the browser.
+  - The app has no backend, account system, analytics, telemetry, cookies, or browser storage.
+- **External requests:**
+  - Opening `https://mermaid-slides.com/` sends a standard page request to Cloudflare (CDN) and GitHub Pages (static host), which receive visitor IP addresses.
+  - Remote image URLs in user Markdown are requested directly by the browser during viewing and again during PowerPoint export.
+  - Running the offline zip package or Docker image with local images avoids all external network requests.
+
+## Distribution channels
+
+- **Run Mermaid Slides:**
+  - Web app: https://mermaid-slides.com/
+  - Offline zip package (Windows, macOS, and Linux launchers bound to `127.0.0.1`): https://github.com/kanad13/mermaid-slideshow/releases/latest
+  - Docker container on GitHub Packages: `docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/kanad13/mermaid-slideshow:latest` (https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow)
+- **Related VS Code extensions:**
+  - Mermaid Slideshow: https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow
+  - Markdown Presentation Tool: https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool
 
 ## Docs
 
 - [README: features, Markdown format, export, privacy](https://github.com/kanad13/mermaid-slideshow#readme)
 - [Source code (MIT license)](https://github.com/kanad13/mermaid-slideshow)
+- [Issues and support](https://github.com/kanad13/mermaid-slideshow/issues)

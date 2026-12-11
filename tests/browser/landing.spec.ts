@@ -1,10 +1,11 @@
 /**
- * Verifies the start screen's crawler metadata, static files, React legal/privacy dialogs, and
- * build-time Content Security Policy enforcement across production channels.
+ * Verifies the start screen's crawler metadata, static assets, OG image dimensions, JSON-LD/FAQ
+ * parity, in-page navigation, light-mode showcase previews, one-click demo round-trip, React
+ * legal/privacy dialogs, and build-time Content Security Policy enforcement across channels.
  */
-import { expect, test } from './harness';
+import { expect, test, waitForSlidesToSettle } from './harness';
 
-test('describes the tool to crawlers before and after JavaScript runs', async ({
+test('describes the tool to crawlers before and after JavaScript runs and keeps FAQ JSON-LD in sync', async ({
   page,
   request,
 }) => {
@@ -22,20 +23,45 @@ test('describes the tool to crawlers before and after JavaScript runs', async ({
     'href',
     'https://mermaid-slides.com/'
   );
+  await expect(
+    page.locator('meta[name="theme-color"][media="(prefers-color-scheme: light)"]')
+  ).toHaveAttribute('content', '#f8fafc');
+  await expect(
+    page.locator('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]')
+  ).toHaveAttribute('content', '#020617');
 
   const structuredData = JSON.parse(
     (await page.locator('script[type="application/ld+json"]').textContent()) ??
       '{}'
   );
-  expect(structuredData).toMatchObject({
+  const graph = Array.isArray(structuredData['@graph'])
+    ? structuredData['@graph']
+    : [structuredData];
+
+  const appNode = graph.find((node) => node['@type'] === 'SoftwareApplication');
+  const faqNode = graph.find((node) => node['@type'] === 'FAQPage');
+  expect(appNode).toMatchObject({
     '@type': 'SoftwareApplication',
     name: 'Mermaid Slides',
     isAccessibleForFree: true,
   });
+  expect(faqNode).toBeTruthy();
+
+  // Keep FAQPage structured data in exact 1:1 parity with the rendered FAQ summaries.
+  const jsonLdQuestions = (faqNode.mainEntity as Array<{ name: string }>).map(
+    (item) => item.name
+  );
+  const renderedQuestions = await page
+    .locator('#faq details summary')
+    .allTextContents();
+  expect(renderedQuestions.map((text) => text.trim())).toEqual(jsonLdQuestions);
 
   // React replaced the static summary with the app and advertises export in the start header.
   await expect(
     page.getByRole('button', { name: /load sample/i })
+  ).toBeVisible();
+  await expect(
+    page.getByRole('button', { name: /try live demo/i })
   ).toBeVisible();
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('banner')).toContainText(/PDF/i);
@@ -45,9 +71,16 @@ test('describes the tool to crawlers before and after JavaScript runs', async ({
   ).toHaveCount(0);
 });
 
-test('serves the preview image and crawler files', async ({ request }) => {
+test('serves preview images, crawler files, and an OG card matching its declared dimensions', async ({
+  page,
+  request,
+}) => {
   for (const path of [
     '/og-image.png',
+    '/previews/viewer-light.png',
+    '/previews/viewer-dark.png',
+    '/previews/grid-light.png',
+    '/previews/grid-dark.png',
     '/robots.txt',
     '/sitemap.xml',
     '/llms.txt',
@@ -56,6 +89,91 @@ test('serves the preview image and crawler files', async ({ request }) => {
     expect(response.status(), path).toBe(200);
   }
   expect(await (await request.get('/robots.txt')).text()).toContain('Sitemap:');
+
+  await page.goto('/');
+  const declaredWidth = Number(
+    await page.locator('meta[property="og:image:width"]').getAttribute('content')
+  );
+  const declaredHeight = Number(
+    await page.locator('meta[property="og:image:height"]').getAttribute('content')
+  );
+  const ogBytes = await (await request.get('/og-image.png')).body();
+  const actual = await page.evaluate(async (base64) => {
+    const img = new Image();
+    img.src = `data:image/png;base64,${base64}`;
+    await img.decode();
+    return { width: img.naturalWidth, height: img.naturalHeight };
+  }, ogBytes.toString('base64'));
+  expect(actual).toEqual({ width: declaredWidth, height: declaredHeight });
+});
+
+test('resolves primary nav anchors, decodes light preview images, and toggles FAQ disclosures', async ({
+  page,
+  externalRequests,
+}) => {
+  await page.goto('/');
+
+  // Every in-page anchor in the primary navigation must target an existing section id.
+  const navHrefs = await page
+    .locator('nav[aria-label="Primary"] a[href^="#"]')
+    .evaluateAll((links) =>
+      links.map((link) => link.getAttribute('href') ?? '')
+    );
+  expect(navHrefs.length).toBeGreaterThanOrEqual(5);
+  for (const href of navHrefs) {
+    const targetId = href.slice(1);
+    await expect(page.locator(`#${targetId}`), href).toHaveCount(1);
+  }
+
+  // Scroll to the showcase so lazy-loaded <picture> images decode, and verify light assets load.
+  await page.locator('#showcase').scrollIntoViewIfNeeded();
+  const viewerPreview = page.getByAltText(/full-screen viewer/i);
+  const gridPreview = page.getByAltText(/grid overview/i);
+  await expect
+    .poll(() =>
+      viewerPreview.evaluate((img: HTMLImageElement) => ({
+        width: img.naturalWidth,
+        src: img.currentSrc,
+      }))
+    )
+    .toEqual({ width: 1280, src: expect.stringMatching(/previews\/viewer-light\.png$/) });
+  await expect
+    .poll(() =>
+      gridPreview.evaluate((img: HTMLImageElement) => ({
+        width: img.naturalWidth,
+        src: img.currentSrc,
+      }))
+    )
+    .toEqual({ width: 1280, src: expect.stringMatching(/previews\/grid-light\.png$/) });
+
+  // FAQ disclosures start collapsed and reveal their answer when clicked.
+  const firstFaq = page.locator('#faq details').first();
+  await expect(firstFaq).not.toHaveAttribute('open', '');
+  await firstFaq.locator('summary').click();
+  await expect(firstFaq).toHaveAttribute('open', '');
+  await expect(firstFaq.locator('p')).toBeVisible();
+
+  expect(externalRequests).toEqual([]);
+});
+
+test('launches the 9-slide demo in one click and returns to editable sample Markdown on Escape', async ({
+  page,
+  externalRequests,
+}) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /try live demo/i }).click();
+  await expect(page.getByRole('button', { name: 'Export PDF / PPTX' })).toBeVisible();
+  await waitForSlidesToSettle(page);
+
+  await page.getByRole('button', { name: /grid/i }).click();
+  await waitForSlidesToSettle(page);
+  await expect(page.locator('[data-slide-state]')).toHaveCount(9);
+  await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
+
+  await page.keyboard.press('Escape');
+  await expect(page.getByText('9 slides ready')).toBeVisible();
+  await expect(page.getByRole('textbox')).not.toHaveValue('');
+  expect(externalRequests).toEqual([]);
 });
 
 test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape', async ({
