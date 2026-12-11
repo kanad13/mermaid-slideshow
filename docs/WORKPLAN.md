@@ -6,15 +6,22 @@ the constraints and choices behind it live in [DECISIONS.md](DECISIONS.md), impl
 
 ## Active milestone
 
-**Goal:** Release `v1.7.0`: a hardened app whose web, offline, and Docker channels pass the full
-fixture deck, preserve editor text across viewer navigation, fix viewer header controls, export PDF
-and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notices.
+**Goal:** Release `v1.7.0`: a hardened, visually refreshed app whose web, offline, and Docker
+channels pass the full fixture deck, follow the OS light/dark theme natively, showcase slideshow
+plus PDF and PowerPoint export cleanly in both headers, preserve editor text across viewer
+navigation, fix viewer header controls, export light PDF and PowerPoint decks cleanly, and ship
+accurate React-rendered privacy and legal notices.
 
 **Acceptance:**
 
 - `npm run validate:all` and `npm run test:docker` pass on the Node version in `.nvmrc`.
 - `npm audit --omit=dev` lists only the items recorded in
   [DECISIONS.md](DECISIONS.md#ideas-not-built).
+- The app follows the OS `prefers-color-scheme` on first paint without violating the Content
+  Security Policy or using browser storage; Mermaid diagrams match the OS theme on screen while PDF
+  and PowerPoint exports remain light.
+- The landing page and viewer header present a cohesive light/dark design that advertises PDF and
+  PowerPoint export in both headers while operating export from the viewer.
 - Returning from the viewer to the editor preserves the loaded or pasted Markdown.
 - The auto-hidden viewer header yields full slide height, and Escape closes Settings without leaving
   the slideshow.
@@ -25,47 +32,29 @@ and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notic
 - A generated `.pptx` opens in Keynote and Google Slides (and PowerPoint if available), and the
   result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
-**Next action:** Open a generated `.pptx` in Keynote and Google Slides (plus PowerPoint if
-available) and record the result in [TESTING.md](TESTING.md#release-evidence), then follow
-[DEPLOYMENT.md](DEPLOYMENT.md#release-operation) to bump `package.json` and `package-lock.json` to
-`1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
-`master`, and tag `v1.7.0` after maintainer approval.
+**Next action:** Implement native OS light/dark theming (CSS, Tailwind print-isolated media
+variant, and serialized OS-aware Mermaid rendering with light exports), then execute the full
+landing-page and viewer UI redesign.
 
 **Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
 needs the maintainer's authorization.
 
 ## Remaining work for this milestone
 
-1. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
+1. Native OS light/dark theme across CSS, Tailwind, and Mermaid 12 rendering (with light PDF/PPTX
+   export isolation and browser tests).
+2. Full light/dark UI redesign of the landing page, Editor, and Viewer with PDF and PowerPoint
+   export advertised in both headers (operated from the viewer) and updated test coverage.
+3. Full repository evergreen sync (`repo-evergreen-sync`) and verification gates.
+4. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
    `npm update cross-spawn` on or after 2026-12-13, bump `package.json` and `package-lock.json` to
    `1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
-   `master`, and tag `v1.7.0` after maintainer approval — the next action.
-
-## Next milestone: theme
-
-**Goal:** Users choose `System`, `Light`, or `Dark`, held only in React memory.
-
-**Acceptance:**
-
-- The app follows live `prefers-color-scheme` changes while `System` is selected.
-- The first paint uses the correct theme without violating the Content Security Policy.
-- Mermaid re-renders on a theme change; editor, viewer, grid, controls, legal UI, and errors follow
-  the theme.
-- No storage API is used, and a dark app still produces light PDF and PowerPoint exports.
+   `master`, and tag `v1.7.0` after maintainer approval.
 
 ## Backlog
 
 - On or after 2026-12-13, update `cross-spawn` to 7.1.2 or later within its major version to clear a
   Windows advisory in dev tooling (`eslint` and `@vitest/coverage-v8`), if not already done during
   release prep.
-- Upgrade Vitest and `@vitest/coverage-v8` from 3 to the current major version. Advisories in
-  `vitest`, `tinypool`, `glob`, and `minimatch` affect only the test tooling and have no fix within
-  Vitest 3.
-- Parse balanced parentheses in Markdown image destinations.
-- Complete an accessibility audit beyond the controls that planned work changes.
-- Show the loaded file name and use it as the export file name.
-- Make header buttons and keyboard wrap-around agree at the first and last slide.
-- Stop shipping `public/test-fixtures/` in production builds once browser tests can serve fixtures
-  another way.
-- Reconsider SVG caching only after correctness work; any design must pass the duplicate
-  sequence-diagram browser test and account for every generated ID and reference.
+- Upgrade Vitest and `@vitest/coverage-v8` from 3 to 5 (`5.1.2` or later) to clear dev-tooling
+  advisories in `vitest`, `tinypool`, `glob`, and `minimatch`.

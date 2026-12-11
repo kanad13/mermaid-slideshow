@@ -105,4 +105,4 @@ After the workflow completes:
 The bundled launchers are convenience static-file servers, not public web servers. They listen on
 `127.0.0.1` unless `--host` says otherwise, and the Docker image runs as a non-root user.
 [`public/offline-template/README.md`](../public/offline-template/README.md) documents the precautions
-for users, and [ADR-070](DECISIONS.md#adr-070---serve-offline-launchers-on-loopback-only) records why.
+for users, and [ADR-090](DECISIONS.md#adr-090---serve-offline-launchers-on-loopback-only) records why.
