@@ -159,7 +159,7 @@ flowchart LR
     classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
     Source["App source"] -->|"npm run build"| Web["Web app<br/>━━━<br/>GitHub Pages"]
     Source -->|"npm run build:offline"| Offline["Offline package<br/>━━━<br/>Release zip"]
-    Offline -->|"copied into"| Docker["Docker image<br/>━━━<br/>Docker Hub"]
+    Offline -->|"copied into"| Docker["Docker image<br/>━━━<br/>Docker Hub & GHCR"]
     class Source c2
     class Web,Offline,Docker c1
 \`\`\`

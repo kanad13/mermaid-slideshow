@@ -69,7 +69,7 @@ sequenceDiagram
 
 ## Architecture image
 
-![Architecture](public/examples/assets/320×213-pixels.jpg)
+![Architecture](examples/assets/320×213-pixels.jpg)
 ````
 
 - A Mermaid block may open with three or more backticks or tildes.
@@ -133,8 +133,8 @@ flowchart LR
   - The browser builds PDF and PowerPoint exports and saves them; no file is uploaded.
   - The app stores no content or settings in browser storage or cookies.
 - **Leaves your device:**
-  - Opening the web app sends an ordinary page request to its hosting provider, which sees your IP
-    address. The offline package and Docker image avoid this.
+  - Opening the web app sends an ordinary page request to its hosting providers (Cloudflare and
+    GitHub Pages), which receive your IP address. The offline package and Docker image avoid this.
   - Each remote image URL in your Markdown makes the browser request that image from its host.
   - A PowerPoint export requests each remote image again to embed it.
 - **Avoid all outside requests:**

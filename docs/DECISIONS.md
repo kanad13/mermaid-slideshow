@@ -245,6 +245,36 @@ dialogs and keeps public wording strictly aligned with what the code and hosting
 - The maintainer adopts a c/o mailing service, receives an official notice regarding § 18(1) MStV,
   changes hosting providers, or moves outside Germany.
 
+## ADR-090 - Inject a build-time meta Content Security Policy across all channels
+
+### Selected approach
+
+A build-only Vite plugin in [`config/vite.config.js`](../config/vite.config.js) prepends one
+`<meta http-equiv="Content-Security-Policy">` tag to built `index.html`. Because the web app,
+offline package, and Docker image all serve Vite's built HTML, every channel enforces the same
+policy without duplicating header config across Cloudflare, Node, Python, and Docker, while
+`npm run dev` keeps Vite HMR working.
+
+- Scripts stay restricted to bundled origin files (`script-src 'self'`), and plugins, frames, base
+  overrides, and form posts are disabled (`object-src 'none'`, `frame-src 'none'`,
+  `base-uri 'none'`, `form-action 'none'`).
+- `style-src 'self' 'unsafe-inline'` stays allowed because Mermaid 12 injects inline `<style>`
+  elements inside rendered SVGs and inline layout styles on controls.
+- `img-src 'self' data: blob: https: http:` and `connect-src 'self' blob: data:` allow PowerPoint
+  SVG blob rasterization, PNG data URLs, and remote image URLs named in user Markdown.
+
+### Rejected approaches
+
+- `Per-channel HTTP response headers`: GitHub Pages cannot set custom headers without Cloudflare
+  rules, and repeating the policy across Cloudflare, `start-server.js`, `start-server.py`, and
+  Docker creates four places to drift.
+- `Hard-coding the meta tag in source index.html`: breaks Vite dev-server inline HMR scripts.
+
+### Revisit when
+
+- A channel needs directives unsupported in `<meta>` tags (such as `frame-ancestors` or reporting),
+  or Mermaid stops requiring inline SVG styles.
+
 ## Ideas not built
 
 | Idea                                                               | Verdict | Why not now                                                                                                                                               | Reopen when                                                                    |

@@ -27,7 +27,9 @@ function createRepositoryFixture(t) {
     writeFixtureFile(root, 'README.md', `# Project
 
 - [Agents](AGENTS.md)
+- [Changelog](CHANGELOG.md)
 - [Contributing](docs/CONTRIBUTING.md)
+- [Decisions](docs/DECISIONS.md)
 - [Testing](docs/TESTING.md)
 - [Unit tests](docs/TESTING.md#unit-tests)
 - [Deployment](docs/DEPLOYMENT.md)
@@ -36,12 +38,15 @@ function createRepositoryFixture(t) {
     writeFixtureFile(root, 'AGENTS.md', `# Agents
 
 - [Work plan](docs/WORKPLAN.md)
+- [Decisions](docs/DECISIONS.md)
 - [Contributing](docs/CONTRIBUTING.md)
 - [Testing](docs/TESTING.md)
 - [Deployment](docs/DEPLOYMENT.md)
 - [Implementation reference](docs/IMPLEMENTATION_REFERENCE.md)
 `);
+    writeFixtureFile(root, 'CHANGELOG.md', '# Changelog\n');
     writeFixtureFile(root, 'docs/WORKPLAN.md', '# Work plan\n');
+    writeFixtureFile(root, 'docs/DECISIONS.md', '# Decisions\n');
     writeFixtureFile(root, 'docs/CONTRIBUTING.md', '# Contributing\n');
     writeFixtureFile(root, 'docs/TESTING.md', `# Testing
 

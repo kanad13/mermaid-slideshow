@@ -5,7 +5,7 @@ coverage are supporting signals, not substitutes for behavioral assertions.
 
 ## Current test boundary
 
-The repository runs two test layers and a set of static and repository checks:
+The repository runs three test layers and a set of static and repository checks:
 
 | Layer                 | Tools                                                                         | What it proves                                                                                                       |
 | --------------------- | ----------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------- |
@@ -137,6 +137,7 @@ These commands exist in `package.json`:
 
 ```text
 npm run typecheck          strict TypeScript
+npm run lint               ESLint with zero warnings allowed
 npm run test:unit          Vitest once
 npm run test:coverage      Vitest once with enforced V8 thresholds
 npm run test:commands      package-script contracts
@@ -149,6 +150,7 @@ npm run test:dead-code     Knip file, export, dependency, and import checks
 npm run test:docs          documentation integrity
 npm run test:workflows     workflow invariants and actionlint
 npm run build:all          web and offline builds
+npm run validate:compatibility offline-package portability and offline asset checks
 npm run validate:all       every configured check, both builds, then browser tests
 ```
 
@@ -182,8 +184,8 @@ Before creating a version tag:
    [DECISIONS.md](DECISIONS.md#ideas-not-built).
 3. Review the complete release diff independently.
 4. Open a generated `.pptx` in PowerPoint, Keynote, and Google Slides, and record the result.
-5. Start the offline package on Windows by hand, and open a deck in Firefox and Safari, until
-   automated jobs cover them.
+5. Start the offline package on Windows by hand, and open a deck in Firefox and Safari, because
+   automated CI covers Chromium on Linux.
 
 After publication, open the live app, verify the release checksum and extracted offline package, and
 pull and run the versioned Docker image. Record any channel not checked.

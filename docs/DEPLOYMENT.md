@@ -60,7 +60,7 @@ that:
 
 - the tag is exactly `v` followed by the version in `package.json`;
 - the tagged commit is contained in `origin/master` history;
-- the normal validation and both production builds pass.
+- the normal validation, both production builds, and the Docker browser test pass.
 
 The publishing jobs then deploy `dist/` to GitHub Pages, create a GitHub release with generated notes
 and a checksummed offline zip, and push `latest` plus the package version to Docker Hub and GitHub
@@ -96,7 +96,8 @@ After the workflow completes:
 - pull the versioned Docker tag from both registries and confirm the application is served;
 - after the first GitHub Packages push, confirm the package is public and linked to the repository
   in its package settings;
-- compare displayed version information across channels;
+- confirm the deployed web build, versioned offline zip and checksum, and Docker Hub and GitHub
+  Packages image tags match the released version;
 - record any channel or platform not checked.
 
 ## Offline and container safety

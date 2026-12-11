@@ -47,7 +47,8 @@ flowchart LR
 - `src/styles/` contains shared and print styles.
 - `public/` contains assets copied into web and offline builds.
 - `scripts/` contains build preparation and repository validators.
-- `config/` contains TypeScript, Vite, Tailwind, PostCSS, and ESLint configuration.
+- `config/` contains TypeScript, Vite, Tailwind, PostCSS, ESLint, Playwright, and Knip
+  configuration.
 
 `dist/`, `offline-package/`, test reports, screenshots, and generated PDFs are disposable outputs, not
 source files.
@@ -83,7 +84,7 @@ source files.
 - Show useful, bounded error states without exposing raw markup.
 - Do not swallow unexpected errors to keep execution or tests green.
 - Names describe what code does. Comments explain a non-obvious reason, invariant, browser behavior,
-  or tradeoff.
+  or trade-off.
 - Do not narrate syntax or preserve development history in code comments.
 - Update or remove comments when their underlying behavior changes.
 - Avoid claims such as “always”, “exact”, or “cannot fail” unless an enforced and tested invariant is

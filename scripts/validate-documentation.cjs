@@ -16,7 +16,9 @@ const ignoredPaths = new Set(['tests/fixtures']);
 const requiredDocuments = [
     'README.md',
     'AGENTS.md',
+    'CHANGELOG.md',
     'docs/WORKPLAN.md',
+    'docs/DECISIONS.md',
     'docs/CONTRIBUTING.md',
     'docs/TESTING.md',
     'docs/DEPLOYMENT.md',

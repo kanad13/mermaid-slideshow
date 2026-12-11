@@ -26,8 +26,10 @@ and PowerPoint cleanly, and ship accurate React-rendered privacy and legal notic
   result is recorded in [TESTING.md](TESTING.md#release-evidence).
 
 **Next action:** Open a generated `.pptx` in Keynote and Google Slides (plus PowerPoint if
-available), record the result in [TESTING.md](TESTING.md#release-evidence), run `npm run
-validate:all` and `npm run test:docker`, and tag `v1.7.0` after maintainer approval.
+available) and record the result in [TESTING.md](TESTING.md#release-evidence), then follow
+[DEPLOYMENT.md](DEPLOYMENT.md#release-operation) to bump `package.json` and `package-lock.json` to
+`1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
+`master`, and tag `v1.7.0` after maintainer approval.
 
 **Blockers:** The `.pptx` visual check needs manual inspection in presentation apps. Publishing
 needs the maintainer's authorization.
@@ -35,8 +37,9 @@ needs the maintainer's authorization.
 ## Remaining work for this milestone
 
 1. Manual `.pptx` check in Keynote / Google Slides (plus PowerPoint if available), optional
-   `npm update cross-spawn` on or after 2026-12-13, full release gate (`npm run validate:all` and
-   `npm run test:docker`), and tag `v1.7.0` after maintainer approval — the next action.
+   `npm update cross-spawn` on or after 2026-12-13, bump `package.json` and `package-lock.json` to
+   `1.7.0`, finalize `CHANGELOG.md`, run `npm run validate:all` and `npm run test:docker`, merge to
+   `master`, and tag `v1.7.0` after maintainer approval — the next action.
 
 ## Next milestone: theme
 

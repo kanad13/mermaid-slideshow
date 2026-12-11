@@ -18,10 +18,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 ### Fixed
 
 - Returning from the viewer to the editor now keeps the loaded or pasted Markdown instead of
-  clearing it.
+  clearing it, and re-selecting the same Markdown file after clearing works again.
 - Turning on Auto-hide Header now gives slides the full viewport height instead of leaving a blank
-  top strip, and pressing Escape while Settings is open closes Settings without exiting the
-  slideshow.
+  top strip, pauses hiding while Settings or Export is open, lets clicks on the slide area dismiss
+  Settings and Export, and lets Escape close Settings without exiting the slideshow.
 - Link previews show a picture of the app; the previous preview image returned 404.
 - The offline package and Docker image make every file readable, even when the working copy holds
   owner-only files.
@@ -42,9 +42,9 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ### Security
 
-- Production builds inject a `<meta>` Content Security Policy (`script-src 'self'`, `object-src
-  'none'`, `base-uri 'none'`) across the web app, offline package, and Docker image so injected
-  inline scripts cannot execute.
+- Production builds inject a `<meta>` Content Security Policy (`script-src 'self'`, `frame-src
+  'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`) across the web app,
+  offline package, and Docker image so injected inline scripts cannot execute.
 - Mermaid 12 replaces Mermaid 11. Together with DOMPurify and `uuid` updates, this fixes advisories
   for HTML and CSS injection through diagram source, prototype pollution in KaTeX, and denial of
   service.
