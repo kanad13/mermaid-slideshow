@@ -133,6 +133,12 @@ test('the Docker image publishes only to this repository on GitHub Packages', ()
     assert.doesNotMatch(dockerJob, /DOCKER_USERNAME|DOCKER_PASSWORD|kunalpathak13\/mermaid-slides/);
 });
 
+test('GitHub release creation passes --repo explicitly because the job skips git checkout', () => {
+    const releaseJob = job('create-release');
+
+    assert.match(releaseJob, /--repo "\$GITHUB_REPOSITORY"/);
+});
+
 test('third-party actions are pinned to immutable commits with version comments', () => {
     const actionReferences = [...workflow.matchAll(/^\s+-?\s*uses:\s*(\S+)(?:\s+#\s*(\S+))?$/gm)];
 

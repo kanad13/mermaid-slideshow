@@ -68,7 +68,8 @@ Actions are pinned to immutable commits. Workflow permissions default to read-on
 job receives Pages and OIDC write access, only the GitHub release job receives repository-content
 write access, and only the Docker job receives package write access.
 
-The workflow requires GitHub Pages configured for GitHub Actions. GitHub Packages uses the
+The workflow requires GitHub Pages configured for GitHub Actions with `v*` tag deployments allowed
+in the `github-pages` environment's deployment branch and tag policies. GitHub Packages uses the
 workflow's own `GITHUB_TOKEN`, so no external registry secrets are needed.
 
 ## Release operation

@@ -4,6 +4,13 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.7.1] - 2026-12-11
+
+### Fixed
+
+- Pass `--repo "$GITHUB_REPOSITORY"` to `gh release create` in the tag release workflow so GitHub
+  Releases succeed without a git checkout in the release job.
+
 ## [1.7.0] - 2026-12-11
 
 ### Added

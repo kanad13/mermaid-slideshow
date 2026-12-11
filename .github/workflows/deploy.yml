@@ -157,6 +157,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release create "$GITHUB_REF_NAME" \
+            --repo "$GITHUB_REPOSITORY" \
             "$ARCHIVE_NAME" \
             "$ARCHIVE_NAME.sha256" \
             --generate-notes \
