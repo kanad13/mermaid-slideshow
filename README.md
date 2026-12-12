@@ -181,16 +181,13 @@ These extensions live in separate repositories and bring similar workflows into 
 
 ## Documentation and development
 
-Read [Contributing and code standards](docs/CONTRIBUTING.md) for local setup, architecture, and development rules.
+Read [Development, testing, and releases](docs/DEVELOPMENT.md) for local setup, architecture, verification commands, and release steps.
 
 - **Repository guides:**
-  - [Contributing and code standards](docs/CONTRIBUTING.md)
-  - [Testing strategy](docs/TESTING.md)
-  - [Build and deployment](docs/DEPLOYMENT.md)
-  - [Work plan](docs/WORKPLAN.md)
-  - [Context and decisions](docs/DECISIONS.md)
+  - [Development, testing, and releases](docs/DEVELOPMENT.md)
+  - [Context and architectural decisions](docs/DECISIONS.md)
   - [Changelog](CHANGELOG.md)
-  - [Agent operating guide](AGENTS.md)
+  - [Agent guide](AGENTS.md)
 
 ## Project and license
 
