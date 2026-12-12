@@ -1,6 +1,6 @@
 {
 	"name": "mermaid-slides",
-	"version": "1.8.0",
+	"version": "1.8.1",
 	"description": "Turn Markdown Mermaid diagrams and images into browser slides, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks",
 	"type": "module",
 	"scripts": {

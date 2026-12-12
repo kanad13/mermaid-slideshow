@@ -4,12 +4,15 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-12
+
 ### Fixed
 
 - Fixed the landing-page top navigation bar so it stays pinned while scrolling down the page.
 - Constrained portrait image slides inside the full-screen viewer and print layout so tall images fit within the viewport without overflowing.
 - Updated the Grid/Single view toggle to switch its icon alongside its label, offset Export and Settings popovers below the viewer progress bar, prevented mid-token line breaks in the Docker command card, allowed two-line titles in Grid View, and made the enabled **Clear Input** button visually distinct.
 - Normalized self-reference copy across the landing page, FAQ, and dialogs to refer to "this app" in-page while keeping "Mermaid Slides" on identity anchors, and fixed capitalization and phrasing inconsistencies.
+- Removed 870 KB of unused example images and moved `offline-template/` out of `public/` so standalone offline launchers no longer ship in the web build or duplicate inside the offline package.
 
 ## [1.8.0] - 2026-12-11
 
