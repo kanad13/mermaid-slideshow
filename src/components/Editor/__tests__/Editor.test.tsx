@@ -277,7 +277,7 @@ describe('Editor', () => {
       screen.getByRole('heading', { name: /frequently asked questions/i })
     ).toBeInTheDocument();
     expect(
-      screen.getByText(/does mermaid slides upload or store my markdown/i)
+      screen.getByText(/does this app upload or store my markdown/i)
     ).toBeInTheDocument();
   });
 

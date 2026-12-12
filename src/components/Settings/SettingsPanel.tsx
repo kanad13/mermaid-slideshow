@@ -93,7 +93,7 @@ export const SettingsPanel = ({
         <div
           role="dialog"
           aria-label="Settings"
-          className="absolute right-0 top-full z-20 mt-2 w-80 rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute right-0 top-full z-30 mt-11 w-80 rounded-xl border border-slate-200 bg-white shadow-xl dark:border-slate-700 dark:bg-slate-900"
         >
           <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3 dark:border-slate-800">
             <h3 className="text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -140,7 +140,7 @@ export const SettingsPanel = ({
                 </button>
               </div>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Display markdown headers as titles above diagrams and images
+                Display Markdown headings as titles above diagrams and images
               </p>
             </div>
 
@@ -178,7 +178,7 @@ export const SettingsPanel = ({
                 </button>
               </div>
               <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                Header will hide after 2 seconds of inactivity
+                Hide the header after 2 seconds of inactivity
               </p>
             </div>
 

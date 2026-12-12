@@ -236,6 +236,21 @@ test('renders the bundled sample deck without errors or outside requests', async
   await expect(page.locator('[data-slide-state]')).toHaveCount(9);
   await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
   await expect(page.locator('.slide-svg > svg')).toHaveCount(8);
+
+  // Portrait photo (673x1024) on Slide 9 must fit completely inside the desktop viewport.
+  await page.getByRole('button').filter({ hasText: /^Images are slides too/ }).click();
+  const sampleImage = page.getByAltText('Flowering plant growing in sand');
+  await expect(sampleImage).toBeVisible();
+  await expect
+    .poll(() => sampleImage.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+  const imageBox = await sampleImage.boundingBox();
+  const viewport = page.viewportSize();
+  expect(imageBox && viewport).toBeTruthy();
+  if (imageBox && viewport) {
+    expect(imageBox.y + imageBox.height).toBeLessThanOrEqual(viewport.height);
+    expect(imageBox.x + imageBox.width).toBeLessThanOrEqual(viewport.width);
+  }
   expect(externalRequests).toEqual([]);
 });
 

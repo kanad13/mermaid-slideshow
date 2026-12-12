@@ -1,8 +1,9 @@
 /**
  * Start-screen navigation bar and hero header.
  *
- * Surfaces presentation plus PDF and PowerPoint export in the banner without mounting a duplicate
- * interactive export menu outside the viewer, and offers a one-click path into the sample deck.
+ * Keeps the sticky top bar as a direct sibling of the hero `<header>` so `position: sticky` stays
+ * pinned across the full landing page scroll while `<header>` (banner) retains the hero headline
+ * and PDF/PowerPoint export messaging without mounting a duplicate export menu.
  */
 import { ArrowDown, Play, Presentation } from 'lucide-react';
 
@@ -20,7 +21,7 @@ const SECTION_LINKS = [
 
 export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
   return (
-    <header>
+    <>
       <div className="sticky top-0 z-20 border-b border-slate-200/80 bg-white/85 backdrop-blur-md dark:border-slate-800/80 dark:bg-slate-950/85">
         <div className="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-4 px-6 py-3.5">
           <a
@@ -63,7 +64,7 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
         </div>
       </div>
 
-      <div id="top" className="mx-auto max-w-5xl px-6 pt-12 pb-8 text-center">
+      <header id="top" className="mx-auto max-w-5xl scroll-mt-20 px-6 pt-12 pb-8 text-center">
         <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-900/80 dark:bg-blue-950/60 dark:text-blue-300">
           Free · Open Source · Runs in your browser
         </p>
@@ -92,11 +93,11 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
             href="#showcase"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <span>See preview</span>
+            <span>See Preview</span>
             <ArrowDown size={14} aria-hidden="true" />
           </a>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 };

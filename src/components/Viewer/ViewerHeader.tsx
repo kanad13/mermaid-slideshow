@@ -4,7 +4,7 @@
  * viewport height during a presentation.
  */
 import { useState } from 'react';
-import { ArrowLeft, Grid } from 'lucide-react';
+import { ArrowLeft, Grid, Presentation } from 'lucide-react';
 import { HeaderNavigation } from './HeaderControls/HeaderNavigation';
 import { ExportMenu } from './HeaderControls/ExportMenu';
 import { SettingsPanel } from '../Settings/SettingsPanel';
@@ -102,7 +102,11 @@ export const ViewerHeader = ({
             }`}
             title={isGridView ? 'Switch to single view' : 'Switch to grid view'}
           >
-            <Grid size={16} aria-hidden="true" />
+            {isGridView ? (
+              <Presentation size={16} aria-hidden="true" />
+            ) : (
+              <Grid size={16} aria-hidden="true" />
+            )}
             <span>{isGridView ? 'Single' : 'Grid'}</span>
           </button>
 

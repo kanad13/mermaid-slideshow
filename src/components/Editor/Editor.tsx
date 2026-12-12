@@ -22,7 +22,7 @@ interface EditorProps {
 }
 
 const NO_SLIDES_MESSAGE =
-  'No mermaid diagrams or images found in the markdown text.';
+  'No Mermaid diagrams or images found in the Markdown text.';
 
 export const Editor: React.FC<EditorProps> = ({
   markdownText,

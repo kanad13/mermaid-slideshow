@@ -60,8 +60,10 @@
 }
 
 .print-body {
+  display: flex;
   flex: 1 1 auto;
   min-height: 0;
+  overflow: hidden;
 }
 
 /* Sits in the slide's bottom padding, so it never overlaps the diagram. */

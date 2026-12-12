@@ -26,7 +26,7 @@ const WORKFLOW_STEPS = [
     step: '01',
     title: 'Load your Markdown',
     description:
-      'Choose a .md file, drop it onto the editor, or paste text. Each fenced mermaid block and image becomes one slide, titled by its nearest heading.',
+      'Choose a .md file, drop it onto the editor, or paste text. Each fenced Mermaid block and image becomes one slide, titled by its nearest heading.',
   },
   {
     step: '02',
@@ -102,14 +102,14 @@ const VSCODE_TOOLS = [
 
 const FAQ_ITEMS = [
   {
-    question: 'Does Mermaid Slides upload or store my Markdown?',
+    question: 'Does this app upload or store my Markdown?',
     answer:
-      'No. Markdown parsing, Mermaid rendering, and PDF or PowerPoint exports run locally in your browser. Mermaid Slides has no backend, accounts, analytics, tracking, cookies, or browser storage. On the hosted web app, Cloudflare and GitHub Pages receive standard page-request metadata (including your IP address), and remote image URLs in your Markdown are requested directly by your browser.',
+      'No. Markdown parsing, Mermaid rendering, and PDF or PowerPoint exports run locally in your browser. This app has no backend, accounts, analytics, tracking, cookies, or browser storage. On the hosted web version, Cloudflare and GitHub Pages receive standard page-request metadata (including your IP address), and remote image URLs in your Markdown are requested directly by your browser.',
   },
   {
     question: 'What Markdown syntax becomes a slide?',
     answer:
-      'Each fenced mermaid block (backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes the slide title, while prose and blocks quoted inside other fenced code blocks stay untouched.',
+      'Each fenced Mermaid block (backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes the slide title, while prose and blocks quoted inside other fenced code blocks stay untouched.',
   },
   {
     question: 'What is the difference between PDF and PowerPoint (.pptx) export?',
@@ -119,17 +119,17 @@ const FAQ_ITEMS = [
   {
     question: 'How do dark mode and exports work together?',
     answer:
-      'Mermaid Slides follows your operating system light or dark theme automatically without a manual switch or browser storage. PDF and PowerPoint exports always use white slide backgrounds and Mermaid light colors so printed and shared decks stay readable.',
+      'This app follows your operating system light or dark theme automatically without a manual switch or browser storage. PDF and PowerPoint exports always use white slide backgrounds and Mermaid light colors so printed and shared decks stay readable.',
   },
   {
-    question: 'Can I use Mermaid Slides completely offline or behind a firewall?',
+    question: 'Can I run this app completely offline or behind a firewall?',
     answer:
       'Yes. Download the offline package zip (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests.',
   },
   {
     question: 'Which Mermaid diagram types and versions are supported?',
     answer:
-      'Mermaid Slides bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, ER, class, state, Gantt, pie, gitGraph, and other diagram types in Mermaid 12. Any theme or layout set in a diagram YAML frontmatter block takes precedence.',
+      'This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, ER, class, state, Gantt, pie, gitGraph, and other diagram types in Mermaid 12. Any theme or layout set in a diagram YAML frontmatter block takes precedence.',
   },
 ];
 
@@ -151,8 +151,8 @@ export const Instructions = () => {
             What your Markdown becomes
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Keep diagrams and images in your Markdown files. Mermaid Slides extracts each one into a
-            slide you can present or export.
+            Keep diagrams and images in your existing Markdown files. This app extracts each one
+            into a slide you can present or export.
           </p>
         </div>
 
@@ -264,7 +264,7 @@ export const Instructions = () => {
             id="features-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            What Mermaid Slides supports
+            What this app supports
           </h2>
         </div>
 
@@ -323,8 +323,8 @@ export const Instructions = () => {
                 <h3>Web app</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Open this page in current Chrome, Edge, Firefox, or Safari. Paste or drop a file
-                above to start.
+                Open this app in current Chrome, Edge, Firefox, or Safari. Paste Markdown or drop a
+                file above to start.
               </p>
             </div>
             <div className="mt-5">
@@ -380,7 +380,7 @@ export const Instructions = () => {
                 Run the non-root image from GitHub Packages on{' '}
                 <code className="font-mono text-xs">127.0.0.1</code>:
               </p>
-              <pre className="mt-3 whitespace-pre-wrap break-all rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
+              <pre className="mt-3 overflow-x-auto whitespace-pre rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
                 <code className="select-all">{DOCKER_COMMAND}</code>
               </pre>
             </div>

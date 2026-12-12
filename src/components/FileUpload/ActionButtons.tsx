@@ -53,10 +53,10 @@ export const ActionButtons = ({
           type="button"
           onClick={onClear}
           disabled={!hasMarkdown}
-          className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
+          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
             hasMarkdown
-              ? 'text-slate-600 hover:bg-red-50 hover:text-red-700 dark:text-slate-300 dark:hover:bg-red-950/50 dark:hover:text-red-300'
-              : 'cursor-not-allowed text-slate-400 dark:text-slate-600'
+              ? 'border-slate-300 bg-white text-slate-700 shadow-sm hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-300'
+              : 'cursor-not-allowed border-transparent text-slate-400 dark:text-slate-600'
           }`}
         >
           <Trash2 size={14} aria-hidden="true" />

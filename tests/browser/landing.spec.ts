@@ -148,6 +148,13 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
 
   // FAQ disclosures start collapsed and reveal their answer when clicked.
   const firstFaq = page.locator('#faq details').first();
+  await firstFaq.scrollIntoViewIfNeeded();
+  // The primary navigation bar remains pinned at the top of the viewport after scrolling to #faq.
+  const navBox = await page.locator('nav[aria-label="Primary"]').boundingBox();
+  expect(navBox).toBeTruthy();
+  expect(navBox!.y).toBeGreaterThanOrEqual(0);
+  expect(navBox!.y).toBeLessThan(60);
+
   await expect(firstFaq).not.toHaveAttribute('open', '');
   await firstFaq.locator('summary').click();
   await expect(firstFaq).toHaveAttribute('open', '');

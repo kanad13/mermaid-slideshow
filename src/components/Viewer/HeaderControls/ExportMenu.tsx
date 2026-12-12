@@ -118,7 +118,7 @@ export const ExportMenu = ({
       <p
         role="status"
         aria-live="polite"
-        className="absolute right-0 top-full mt-1 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400"
+        className="absolute right-0 top-full z-30 mt-11 whitespace-nowrap text-xs text-slate-600 dark:text-slate-400"
       >
         {status}
       </p>
@@ -127,7 +127,7 @@ export const ExportMenu = ({
         <div
           role="menu"
           aria-label="Export deck"
-          className="absolute right-0 top-full z-20 mt-2 w-60 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
+          className="absolute right-0 top-full z-30 mt-11 w-60 rounded-xl border border-slate-200 bg-white py-1.5 shadow-xl dark:border-slate-700 dark:bg-slate-900"
         >
           <button
             type="button"

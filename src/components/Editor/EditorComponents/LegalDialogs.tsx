@@ -130,9 +130,9 @@ export const LegalDialogs = () => {
                     </h3>
                     <p>
                       Markdown parsing, Mermaid rendering, and PDF and PowerPoint exports run
-                      locally inside your browser. Mermaid Slides has no backend, accounts,
-                      analytics, tracking, cookies, or browser storage. We do not collect or store
-                      any personal data.
+                      locally inside your browser. This app has no backend, accounts, analytics,
+                      tracking, cookies, or browser storage. We do not collect or store any personal
+                      data.
                     </p>
                   </section>
 

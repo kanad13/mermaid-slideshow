@@ -142,7 +142,7 @@ const ImageSlide = ({ diagram, variant, onSettled }: SlideContentProps) => {
 
   return (
     <div
-      className="flex h-full w-full items-center justify-center"
+      className="flex h-full w-full min-h-0 min-w-0 items-center justify-center overflow-hidden"
       data-slide-state={state}
     >
       <img

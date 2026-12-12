@@ -33,8 +33,8 @@ export const GridView = ({
             }`}
             onClick={() => onDiagramSelect(index)}
           >
-            <div className="mb-3 flex items-center justify-between gap-2">
-              <span className="truncate text-sm font-semibold text-slate-800 dark:text-slate-100">
+            <div className="mb-3 flex min-h-[2.5rem] items-start justify-between gap-2">
+              <span className="line-clamp-2 text-sm font-semibold leading-snug text-slate-800 dark:text-slate-100">
                 {showTitles && diagram.title
                   ? diagram.title
                   : `${diagram.type === 'image' ? 'Image' : 'Diagram'} ${index + 1}`}

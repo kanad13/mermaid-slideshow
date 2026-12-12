@@ -23,7 +23,7 @@ export const DiagramViewer = ({
       </div>
     )}
 
-    <div className="min-h-0 flex-1 p-4">
+    <div className="flex min-h-0 flex-1 overflow-hidden p-4">
       <SlideContent key={diagram.id} diagram={diagram} variant="screen" />
     </div>
   </div>
