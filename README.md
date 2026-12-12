@@ -197,5 +197,5 @@ Read [Development, testing, and releases](docs/DEVELOPMENT.md) for local setup, 
 Mermaid Slides is an independent community project built with [Mermaid](https://github.com/mermaid-js/mermaid), React, TypeScript, Vite, and Tailwind CSS. It is not an official Mermaid project.
 
 - **Maintainer and license:**
-  - Maintainer: [Kunal Pathak](https://www.kunal-pathak.com)
+  - Maintainer: [Kunal Pathak](https://www.kunal-pathak.com/) ([blog](https://www.kunal-pathak.com/blog/) · [Mermaid Slides write-up](https://www.kunal-pathak.com/blog/mermaid-slides-pdf-powerpoint-mermaid-12/))
   - License: [MIT License](LICENSE)

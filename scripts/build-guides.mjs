@@ -18,6 +18,7 @@ const CONTENT_DIR = path.join(REPO_ROOT, 'content', 'guides');
 const BASE_LLMS_PATH = path.join(REPO_ROOT, 'public', 'llms.txt');
 const SITE_ORIGIN = 'https://mermaid-slides.com';
 const REPOSITORY_URL = 'https://github.com/kanad13/mermaid-slideshow';
+const AUTHOR_URL = 'https://www.kunal-pathak.com/';
 
 // Guide pages run no scripts and load only same-origin stylesheets and bundled images.
 const GUIDE_CSP = [
@@ -482,7 +483,7 @@ function renderFooter(depth, isRelativeBase) {
 <footer class="mt-20 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
   <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
     <p class="text-xs text-slate-500 dark:text-slate-400">
-      Mermaid Slides · Free &amp; open-source under the MIT License
+      Mermaid Slides by <a href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 transition-colors hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-100">Kunal Pathak</a> · Free &amp; open-source under the MIT License
     </p>
     <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
       <a href="${escapeHtml(homeHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Open App</a>

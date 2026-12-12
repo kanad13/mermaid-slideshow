@@ -18,6 +18,7 @@ import {
   FileCode2,
   FileDown,
   FileText,
+  Globe,
   HardDrive,
   Image as ImageIcon,
   Layers,
@@ -456,9 +457,17 @@ export const Instructions = () => {
             Companion VS Code extensions
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Separate open-source extensions by the same author for previewing and presenting
-            Markdown inside VS Code, Cursor, and VSCodium. They are independent editor tools and do
-            not export PDF or PowerPoint.
+            Separate open-source extensions by{' '}
+            <a
+              href="https://www.kunal-pathak.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
+            >
+              Kunal Pathak
+            </a>{' '}
+            for previewing and presenting Markdown inside VS Code, Cursor, and VSCodium. They are
+            independent editor tools and do not export PDF or PowerPoint.
           </p>
         </div>
 
@@ -550,6 +559,64 @@ export const Instructions = () => {
               </p>
             </details>
           ))}
+        </div>
+      </section>
+
+      <section
+        id="author"
+        aria-labelledby="author-heading"
+        className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
+      >
+        <div className="flex flex-col justify-between gap-6 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm sm:flex-row sm:items-center dark:border-slate-800 dark:bg-slate-900/70">
+          <div className="max-w-2xl">
+            <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+              Author
+            </p>
+            <h2
+              id="author-heading"
+              className="mt-1 text-lg font-semibold tracking-tight text-slate-900 dark:text-white"
+            >
+              Built by Kunal Pathak
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+              Mermaid Slides is an independent open-source project by Kunal Pathak, a Data &amp; AI
+              platform leader writing about data platforms, applied AI, cloud architecture, and
+              local-first developer tools.
+            </p>
+          </div>
+
+          <div className="flex shrink-0 flex-wrap items-center gap-x-5 gap-y-2.5 text-sm font-medium sm:flex-col sm:items-end">
+            <a
+              href="https://www.kunal-pathak.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-blue-600 hover:underline dark:text-blue-400"
+            >
+              <Globe size={14} aria-hidden="true" />
+              <span>kunal-pathak.com</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.kunal-pathak.com/blog/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+            >
+              <BookOpen size={14} aria-hidden="true" />
+              <span>Technical blog</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+            <a
+              href="https://www.kunal-pathak.com/blog/mermaid-slides-pdf-powerpoint-mermaid-12/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+            >
+              <FileText size={14} aria-hidden="true" />
+              <span>Project write-up</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </section>
     </div>

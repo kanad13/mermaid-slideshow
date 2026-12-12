@@ -47,6 +47,11 @@ test('serves the /guides/ hub with all six guides, strict CSP, and zero overflow
   );
   expect(overflow).toBe(false);
 
+  const authorFooterLink = page.locator('footer').getByRole('link', { name: 'Kunal Pathak' });
+  await expect(authorFooterLink).toHaveAttribute('href', 'https://www.kunal-pathak.com/');
+  await expect(authorFooterLink).toHaveAttribute('target', '_blank');
+  await expect(authorFooterLink).toHaveAttribute('rel', 'noopener noreferrer');
+
   const privacyFooterLink = page.getByRole('link', { name: 'Privacy & Legal' });
   await expect(privacyFooterLink).toBeVisible();
   await privacyFooterLink.click();

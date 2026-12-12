@@ -165,6 +165,18 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
   await expect(page.locator('#run-offline pre')).toHaveCount(0);
   await expect(page.locator('#vscode-extensions article')).toHaveCount(3);
 
+  // Author card and footer link to kunal-pathak.com in a new tab with zero external load requests.
+  const authorSection = page.locator('#author');
+  await expect(authorSection).toBeVisible();
+  await expect(authorSection.getByRole('link', { name: /kunal-pathak\.com/i })).toHaveAttribute(
+    'target',
+    '_blank'
+  );
+  await expect(page.locator('#legal').getByRole('link', { name: 'Kunal Pathak' })).toHaveAttribute(
+    'href',
+    'https://www.kunal-pathak.com/'
+  );
+
   expect(externalRequests).toEqual([]);
 });
 

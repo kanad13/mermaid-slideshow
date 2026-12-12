@@ -191,6 +191,14 @@ describe('Editor', () => {
     expect(issuesLink).toHaveAttribute('target', '_blank');
     expect(issuesLink).toHaveAttribute('rel', 'noopener noreferrer');
 
+    const maintainerLinks = screen.getAllByRole('link', { name: 'Kunal Pathak' });
+    expect(maintainerLinks.length).toBeGreaterThanOrEqual(2);
+    for (const link of maintainerLinks) {
+      expect(link).toHaveAttribute('href', 'https://www.kunal-pathak.com/');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
     // Clicking inside the dialog keeps it open; clicking the backdrop closes it.
     fireEvent.click(dialog);
     expect(screen.getByRole('dialog', { name: 'Legal Notice' })).toBeInTheDocument();
@@ -334,6 +342,27 @@ describe('Editor', () => {
     expect(
       screen.getByText(/does this app upload or store my markdown/i)
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { name: /built by kunal pathak/i })
+    ).toBeInTheDocument();
+
+    const websiteLink = screen.getByRole('link', { name: /kunal-pathak\.com/i });
+    expect(websiteLink).toHaveAttribute('href', 'https://www.kunal-pathak.com/');
+    expect(websiteLink).toHaveAttribute('target', '_blank');
+    expect(websiteLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const blogLink = screen.getByRole('link', { name: /technical blog/i });
+    expect(blogLink).toHaveAttribute('href', 'https://www.kunal-pathak.com/blog/');
+    expect(blogLink).toHaveAttribute('target', '_blank');
+    expect(blogLink).toHaveAttribute('rel', 'noopener noreferrer');
+
+    const writeupLink = screen.getByRole('link', { name: /project write-up/i });
+    expect(writeupLink).toHaveAttribute(
+      'href',
+      'https://www.kunal-pathak.com/blog/mermaid-slides-pdf-powerpoint-mermaid-12/'
+    );
+    expect(writeupLink).toHaveAttribute('target', '_blank');
+    expect(writeupLink).toHaveAttribute('rel', 'noopener noreferrer');
   });
 
   it('shows the ready slide count as Markdown is loaded and cleared', () => {

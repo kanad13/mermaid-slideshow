@@ -10,7 +10,8 @@ type NoticeKind = 'privacy' | 'legal';
 
 const REPOSITORY_URL = 'https://github.com/kanad13/mermaid-slideshow';
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
-const LAST_UPDATED = 'December 11, 2026';
+const AUTHOR_URL = 'https://www.kunal-pathak.com/';
+const LAST_UPDATED = 'December 12, 2026';
 
 export const LegalDialogs = () => {
   const [activeNotice, setActiveNotice] = useState<NoticeKind | null>(null);
@@ -50,7 +51,16 @@ export const LegalDialogs = () => {
       <footer id="legal" className="mt-16 scroll-mt-20 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
         <div className="flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-xs text-slate-500 dark:text-slate-400">
-            Mermaid Slides · Free &amp; open-source under the MIT License
+            Mermaid Slides by{' '}
+            <a
+              href={AUTHOR_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-slate-700 transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:text-slate-100"
+            >
+              Kunal Pathak
+            </a>{' '}
+            · Free &amp; open-source under the MIT License
           </p>
           <div className="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
             <button
@@ -194,7 +204,17 @@ export const LegalDialogs = () => {
 
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">Maintainer</h3>
-                    <p>Kunal Pathak</p>
+                    <p>
+                      <a
+                        href={AUTHOR_URL}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                      >
+                        Kunal Pathak
+                      </a>{' '}
+                      (kunal-pathak.com)
+                    </p>
                   </section>
 
                   <section className="space-y-1">

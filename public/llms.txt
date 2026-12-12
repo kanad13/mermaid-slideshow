@@ -45,3 +45,5 @@
 - [README: features, Markdown format, export, privacy](https://github.com/kanad13/mermaid-slideshow#readme)
 - [Source code (MIT license)](https://github.com/kanad13/mermaid-slideshow)
 - [Issues and support](https://github.com/kanad13/mermaid-slideshow/issues)
+- [Author: Kunal Pathak (Data & AI platforms, technical blog, and open-source tools)](https://www.kunal-pathak.com/)
+- [Project write-up on kunal-pathak.com](https://www.kunal-pathak.com/blog/mermaid-slides-pdf-powerpoint-mermaid-12/)
