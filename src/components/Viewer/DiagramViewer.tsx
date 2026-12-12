@@ -3,9 +3,17 @@
  * mounts a fresh SlideContent and never shows the previous diagram while the next one renders.
  */
 import { SlideContent } from '../Slide/SlideContent';
-import type { DiagramViewerProps } from '../../types/components';
+import type { Diagram } from '../../types/diagram';
 
-export const DiagramViewer = ({ diagram, showTitles = true }: DiagramViewerProps) => (
+interface DiagramViewerProps {
+  diagram: Diagram;
+  showTitles?: boolean;
+}
+
+export const DiagramViewer = ({
+  diagram,
+  showTitles = true,
+}: DiagramViewerProps) => (
   <div className="flex min-h-0 flex-1 flex-col">
     {showTitles && diagram.title && (
       <div className="flex-shrink-0 px-6 pt-7 pb-3 text-center">

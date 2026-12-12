@@ -1,9 +1,9 @@
 /**
  * Start-screen editor and landing layout.
  *
- * Coordinates Markdown input state, pure slide parsing during render, one-click demo launch into
- * the viewer, and the landing sections below the workspace. Parsing runs via useMemo so typing or
- * loading a file derives slides without an extra effect pass.
+ * Coordinates Markdown input state, pure slide parsing during render, inline file/parse error
+ * alerts, one-click demo launch into the viewer, and the landing sections below the workspace.
+ * Parsing runs via useMemo so typing or loading a file derives slides without an extra effect pass.
  */
 import React, { useMemo, useState } from 'react';
 import { FileUpload } from '../FileUpload/FileUpload';
@@ -11,15 +11,14 @@ import { sampleMarkdown } from '../../utils/sampleData';
 import { parseMermaidDiagrams } from '../../utils/mermaidParser';
 import { EditorHeader } from './EditorComponents/EditorHeader';
 import { MarkdownTextarea } from './EditorComponents/MarkdownTextarea';
-import { StatusMessages } from './EditorComponents/StatusMessages';
 import { Instructions } from './EditorComponents/Instructions';
 import { LegalDialogs } from './EditorComponents/LegalDialogs';
-import { Diagram } from '../../types/diagram';
+import type { Diagram } from '../../types/diagram';
 
 interface EditorProps {
   markdownText: string;
-  onMarkdownChange: (_text: string) => void;
-  onViewDiagrams: (_diagrams: Diagram[]) => void;
+  onMarkdownChange: (text: string) => void;
+  onViewDiagrams: (diagrams: Diagram[]) => void;
 }
 
 const NO_SLIDES_MESSAGE =
@@ -82,7 +81,15 @@ export const Editor: React.FC<EditorProps> = ({
             />
           </FileUpload>
 
-          <StatusMessages error={error} />
+          {error && (
+            <div
+              role="alert"
+              className="mt-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700 dark:border-red-900/70 dark:bg-red-950/50 dark:text-red-300"
+            >
+              <p>{error}</p>
+            </div>
+          )}
+
           <Instructions />
         </main>
 

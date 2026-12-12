@@ -1,10 +1,16 @@
 /**
- * Shows every slide as a thumbnail card. Cards are buttons, so a keyboard user can open any slide,
- * and aria-current marks the slide the viewer returns to.
+ * Shows every slide as a thumbnail card. Cards are buttons so a keyboard user can open any slide,
+ * and `aria-current` marks the slide the viewer returns to.
  */
 import { SlideContent } from '../Slide/SlideContent';
-import { getDiagramType } from '../../utils/mermaidParser';
-import type { GridViewProps } from '../../types/components';
+import type { Diagram } from '../../types/diagram';
+
+interface GridViewProps {
+  diagrams: Diagram[];
+  currentIndex: number;
+  onDiagramSelect: (index: number) => void;
+  showTitles?: boolean;
+}
 
 export const GridView = ({
   diagrams,
@@ -34,7 +40,7 @@ export const GridView = ({
                   : `${diagram.type === 'image' ? 'Image' : 'Diagram'} ${index + 1}`}
               </span>
               <span className="flex-shrink-0 rounded-md bg-slate-100 px-2 py-0.5 text-xs font-medium text-slate-600 dark:bg-slate-800 dark:text-slate-300">
-                {diagram.type === 'image' ? 'image' : getDiagramType(diagram.code)}
+                {diagram.type ?? 'diagram'}
               </span>
             </div>
             <div className="h-48 overflow-hidden rounded-lg border border-slate-200/80 bg-slate-50 p-2 dark:border-slate-800 dark:bg-slate-950">

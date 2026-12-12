@@ -5,7 +5,7 @@
 import { useState } from 'react';
 import { Editor } from './components/Editor/Editor';
 import { Viewer } from './components/Viewer/Viewer';
-import { Diagram } from './types/diagram';
+import type { Diagram } from './types/diagram';
 
 function App() {
   const [isViewMode, setIsViewMode] = useState(false);
@@ -23,11 +23,7 @@ function App() {
 
   if (isViewMode && diagrams.length > 0) {
     return (
-      <Viewer
-        diagrams={diagrams}
-        onBackToEditor={handleBackToEditor}
-        autoHideEnabled={false}
-      />
+      <Viewer diagrams={diagrams} onBackToEditor={handleBackToEditor} />
     );
   }
 

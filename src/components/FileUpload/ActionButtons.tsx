@@ -1,9 +1,17 @@
 /**
- * Renders the top toolbar of the unified workspace: file picker, sample loader, clear control,
- * ready slide count, and the primary Start Slideshow action.
+ * Compact workspace toolbar for choosing a local Markdown file, loading the built-in sample deck,
+ * clearing the editor, inspecting the ready slide count, and starting the slideshow.
  */
 import { BookOpen, FolderOpen, Play, Trash2 } from 'lucide-react';
-import type { FileUploadActionButtonsProps } from '../../../types/components';
+
+interface ActionButtonsProps {
+  onLoadSample: () => void;
+  onViewDiagrams: () => void;
+  onClear: () => void;
+  hasMarkdown: boolean;
+  hasSlides: boolean;
+  slideCount?: number;
+}
 
 export const ActionButtons = ({
   onLoadSample,
@@ -12,7 +20,7 @@ export const ActionButtons = ({
   hasMarkdown,
   hasSlides,
   slideCount = 0,
-}: FileUploadActionButtonsProps) => {
+}: ActionButtonsProps) => {
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200/90 bg-slate-50/80 px-4 py-3 dark:border-slate-800 dark:bg-slate-900/90">
       <div className="flex flex-wrap items-center gap-2">
@@ -20,7 +28,11 @@ export const ActionButtons = ({
           htmlFor="fileInput"
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-100 focus-within:ring-2 focus-within:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          <FolderOpen size={15} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
+          <FolderOpen
+            size={15}
+            className="text-blue-600 dark:text-blue-400"
+            aria-hidden="true"
+          />
           <span>Choose File</span>
         </label>
 
@@ -29,7 +41,11 @@ export const ActionButtons = ({
           onClick={onLoadSample}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          <BookOpen size={15} className="text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+          <BookOpen
+            size={15}
+            className="text-emerald-600 dark:text-emerald-400"
+            aria-hidden="true"
+          />
           <span>Load Sample</span>
         </button>
 

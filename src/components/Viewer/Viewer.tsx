@@ -2,21 +2,22 @@
  * Presentation mode: owns the current slide, grid mode, and viewer settings, and wires keyboard and
  * header navigation to them. The Escape key leaves the viewer unless an open menu consumes it first.
  */
-import React, { useState } from 'react';
+import { useState } from 'react';
 import { ViewerHeader } from './ViewerHeader';
 import { DiagramViewer } from './DiagramViewer';
 import { GridView } from './GridView';
 import { KeyboardShortcutsHelp } from './ViewerComponents/KeyboardShortcutsHelp';
 import { useKeyboardNavigation } from '../../hooks/useKeyboardNavigation';
 import { useViewerNavigation } from '../../hooks/useViewerNavigation';
-import { ViewerProps } from '../../types/components';
+import type { Diagram } from '../../types/diagram';
 
-export const Viewer: React.FC<ViewerProps> = ({
-  diagrams,
-  onBackToEditor,
-  autoHideEnabled = false,
-}) => {
-  const [autoHideState, setAutoHideState] = useState(autoHideEnabled);
+interface ViewerProps {
+  diagrams: Diagram[];
+  onBackToEditor: () => void;
+}
+
+export const Viewer = ({ diagrams, onBackToEditor }: ViewerProps) => {
+  const [autoHideEnabled, setAutoHideEnabled] = useState(false);
   const [showTitles, setShowTitles] = useState(true);
   const {
     currentIndex,
@@ -51,8 +52,8 @@ export const Viewer: React.FC<ViewerProps> = ({
         onNext={goToNext}
         onFirst={goToFirst}
         onLast={goToLast}
-        autoHideEnabled={autoHideState}
-        onAutoHideToggle={setAutoHideState}
+        autoHideEnabled={autoHideEnabled}
+        onAutoHideToggle={setAutoHideEnabled}
         showTitles={showTitles}
         onShowTitlesToggle={setShowTitles}
       />

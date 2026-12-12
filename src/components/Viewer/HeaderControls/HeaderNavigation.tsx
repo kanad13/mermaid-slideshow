@@ -2,7 +2,15 @@
  * Renders slide-stepping controls and the current slide counter in the viewer header.
  */
 import { ChevronLeft, ChevronRight, SkipBack, SkipForward } from 'lucide-react';
-import type { HeaderNavigationProps } from '../../../types/components';
+
+interface HeaderNavigationProps {
+  currentIndex: number;
+  totalDiagrams: number;
+  onPrevious: () => void;
+  onNext: () => void;
+  onFirst: () => void;
+  onLast: () => void;
+}
 
 export const HeaderNavigation = ({
   currentIndex,
@@ -45,7 +53,8 @@ export const HeaderNavigation = ({
           {currentIndex + 1}
         </span>
         <span className="text-sm text-slate-600 dark:text-slate-400">
-          {' '}of {totalDiagrams}
+          {' '}
+          of {totalDiagrams}
         </span>
       </div>
 

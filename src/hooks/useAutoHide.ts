@@ -1,20 +1,22 @@
+/**
+ * Tracks pointer and keyboard activity so the viewer header can hide during idle presentation
+ * periods when auto-hide is enabled. Passing `timeout: 0` disables idle hiding while keeping the
+ * controls visible (for example, while a popover menu or export is active).
+ */
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 interface UseAutoHideOptions {
-  timeout?: number; // milliseconds
+  timeout?: number;
   initiallyVisible?: boolean;
 }
 
 interface UseAutoHideReturn {
   isVisible: boolean;
-  showControls: () => void;
-  hideControls: () => void;
-  resetTimer: () => void;
 }
 
 export const useAutoHide = ({
   timeout = 5000,
-  initiallyVisible = true
+  initiallyVisible = true,
 }: UseAutoHideOptions = {}): UseAutoHideReturn => {
   const [isVisible, setIsVisible] = useState(initiallyVisible);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -26,21 +28,10 @@ export const useAutoHide = ({
     }
   }, []);
 
-  const hideControls = useCallback(() => {
-    setIsVisible(false);
-    clearExistingTimeout();
-  }, [clearExistingTimeout]);
-
-  const showControls = useCallback(() => {
-    setIsVisible(true);
-    clearExistingTimeout();
-  }, [clearExistingTimeout]);
-
   const resetTimer = useCallback(() => {
     clearExistingTimeout();
     setIsVisible(true);
-    
-    // Only set timeout if timeout > 0
+
     if (timeout > 0) {
       timeoutRef.current = setTimeout(() => {
         setIsVisible(false);
@@ -48,34 +39,21 @@ export const useAutoHide = ({
     }
   }, [timeout, clearExistingTimeout]);
 
-  // Set up activity listeners
   useEffect(() => {
-    const handleActivity = () => {
-      resetTimer();
-    };
-
-    // Listen for mouse movement, clicks, and key presses
     const events = ['mousemove', 'mousedown', 'keydown', 'wheel', 'touchstart'];
-    
-    events.forEach(event => {
-      document.addEventListener(event, handleActivity, { passive: true });
+    events.forEach((event) => {
+      document.addEventListener(event, resetTimer, { passive: true });
     });
 
-    // Start the initial timer
     resetTimer();
 
     return () => {
       clearExistingTimeout();
-      events.forEach(event => {
-        document.removeEventListener(event, handleActivity);
+      events.forEach((event) => {
+        document.removeEventListener(event, resetTimer);
       });
     };
   }, [resetTimer, clearExistingTimeout]);
 
-  return {
-    isVisible,
-    showControls,
-    hideControls,
-    resetTimer
-  };
+  return { isVisible };
 };
