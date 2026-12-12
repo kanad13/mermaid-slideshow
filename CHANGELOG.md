@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.9.2] - 2026-12-12
+
 ### Added
 
 - Added an understated **Built by Kunal Pathak** author card below the FAQ with links to `kunal-pathak.com`, the technical blog, and the Mermaid Slides project write-up, plus author attribution links in the landing-page footer, Legal Notice dialog, static guide footers, `README.md`, and `llms.txt`.
