@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.9.1] - 2026-12-12
+
 ### Changed
 
 - Redesigned the built-in sample deck into a 6-slide benefit-focused narrative demonstrating five Mermaid 12 diagram types (ELK flowchart, sequence, mindmap, gitGraph, and hand-drawn YAML frontmatter flowchart) plus an early bundled portrait image on Slide 3, removing redundant Mermaid `title:` frontmatter and fitting all six slides cleanly in the 2x3 Grid View preview.
