@@ -3,7 +3,7 @@
   "entry": [
     "config/*.config.js",
     "tests/*.mjs",
-    "public/offline-template/start-server.js"
+    "offline-template/start-server.js"
   ],
   "project": [
     "src/**/*.{ts,tsx}",

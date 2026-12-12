@@ -1,94 +1,28 @@
-# Project-specific
-google_rsa
-google_rsa.pub
-.opencards
-.markdownlint.json
-paste.
-
 # Dependencies
 node_modules/
-jspm_packages/
 
 # Build outputs
 dist/
-dist-ssr/
 offline-package/
-build/
 
-# Logs
-logs/
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-lerna-debug.log*
-.pnpm-debug.log*
-
-# Environment variables
-.env
-.env.test
-.env.production
-.env.local
-.env*.local
-
-# Testing
+# Test and coverage outputs
 coverage/
 test-results/
 playwright-report/
 
-# TypeScript
+# Logs and caches
+*.log
 *.tsbuildinfo
-
-# Caches
-.cache/
-.parcel-cache/
-.npm/
 .eslintcache
-.rpt2_cache/
-.rts2_cache_cjs/
-.rts2_cache_es/
-.rts2_cache_umd/
 
-# Temporary files
-.tmp/
-*.tmp
-*.pid
-*.seed
-*.pid.lock
-*~
+# Local environment and agent tooling
+.env
+.env.*
+.claude/
+
+# Editor and OS files
+.idea/
 *.swp
 *.swo
-*.swn
-*.swm
-
-# IDEs
-.idea/
-*.iml
-nbproject/
-.settings/
-.project
-.classpath
-
-# macOS
 .DS_Store
-.AppleDouble
-.LSOverride
-._*
-.DocumentRevisions-V100
-.fseventsd
-.Spotlight-V100
-.TemporaryItems
-.Trashes
-.VolumeIcon.icns
-.com.apple.timemachine.donotpresent
-.AppleDB
-.AppleDesktop
-Network Trash Folder
-Temporary Items
-.apdisk
-
-# Windows
 Thumbs.db
-ehthumbs.db
-Desktop.ini
-$RECYCLE.BIN/

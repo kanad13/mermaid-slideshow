@@ -109,7 +109,7 @@ for (const launcher of LAUNCHERS) {
         const packageRoot = join(workspace, 'package');
         mkdirSync(join(packageRoot, 'assets'), { recursive: true });
         copyFileSync(
-          join(repositoryRoot, 'public/offline-template', launcher.file),
+          join(repositoryRoot, 'offline-template', launcher.file),
           join(packageRoot, launcher.file)
         );
         writeFileSync(
@@ -202,7 +202,7 @@ test('the Node launcher answers malformed, missing, and directory paths with exa
   const workspace = mkdtempSync(join(tmpdir(), 'mermaid-slides-codes-'));
   mkdirSync(join(workspace, 'assets'));
   copyFileSync(
-    join(repositoryRoot, 'public/offline-template/start-server.js'),
+    join(repositoryRoot, 'offline-template/start-server.js'),
     join(workspace, 'start-server.js')
   );
   writeFileSync(join(workspace, 'index.html'), '<title>Mermaid Slides</title>');

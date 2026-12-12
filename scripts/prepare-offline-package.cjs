@@ -1,56 +1,35 @@
 #!/usr/bin/env node
 /**
- * Completes `offline-package/` after the Vite offline build: copies the launchers, the package README,
- * and the bundled examples, marks the Node launcher as CommonJS, and normalizes file modes. The result
- * is what the release zip and the Docker image ship.
+ * Completes `offline-package/` after the Vite offline build: copies the launchers and offline README
+ * from `offline-template/`, writes a CommonJS package marker for the Node launcher, and normalizes
+ * file permissions so the release zip and non-root Docker image can read every file.
  */
 
-const fs = require('fs');
-const path = require('path');
+const fs = require('node:fs');
+const path = require('node:path');
 
 const sourceDir = path.join(__dirname, '..');
+const templateDir = path.join(sourceDir, 'offline-template');
 const offlineDir = path.join(sourceDir, 'offline-package');
 
-// Files to copy to the offline package
+// Vite already copies `public/` (icons, previews, examples, test fixtures) into `offline-package/`.
+// Only the standalone launchers and offline README live outside `public/` so they never ship in `dist/`.
 const filesToCopy = [
-  { src: 'public/favicon.ico', dest: 'favicon.ico' },
-  { src: 'public/offline-template/start-server.py', dest: 'start-server.py' },
-  { src: 'public/offline-template/start-server.js', dest: 'start-server.js' },
-  { src: 'public/offline-template/start-server.sh', dest: 'start-server.sh' },
-  { src: 'public/offline-template/start-server.bat', dest: 'start-server.bat' },
-  { src: 'public/offline-template/README.md', dest: 'README.md' },
+  'start-server.py',
+  'start-server.js',
+  'start-server.sh',
+  'start-server.bat',
+  'README.md',
 ];
 
-// Directories to copy
-const dirsToCopy = [{ src: 'public/examples', dest: 'examples' }];
-
-console.log('📦 Preparing offline package...');
-
-// Copy files
-filesToCopy.forEach(({ src, dest }) => {
-  const srcPath = path.join(sourceDir, src);
-  const destPath = path.join(offlineDir, dest);
-
-  if (fs.existsSync(srcPath)) {
-    console.log(`📄 Copying ${src} → ${dest}`);
-    fs.copyFileSync(srcPath, destPath);
-  } else {
-    console.warn(`⚠️  Source file not found: ${src}`);
+for (const file of filesToCopy) {
+  const srcPath = path.join(templateDir, file);
+  const destPath = path.join(offlineDir, file);
+  if (!fs.existsSync(srcPath)) {
+    throw new Error(`Missing offline template file: ${srcPath}`);
   }
-});
-
-// Copy directories
-dirsToCopy.forEach(({ src, dest }) => {
-  const srcPath = path.join(sourceDir, src);
-  const destPath = path.join(offlineDir, dest);
-
-  if (fs.existsSync(srcPath)) {
-    console.log(`📁 Copying directory ${src} → ${dest}`);
-    copyDir(srcPath, destPath);
-  } else {
-    console.warn(`⚠️  Source directory not found: ${src}`);
-  }
-});
+  fs.copyFileSync(srcPath, destPath);
+}
 
 // The Node launcher is CommonJS. Without this marker, Node treats it as an ES module whenever the
 // package is extracted below a folder whose package.json declares "type": "module".
@@ -59,12 +38,9 @@ fs.writeFileSync(
   `${JSON.stringify({ private: true, type: 'commonjs' }, null, 2)}\n`
 );
 
-// Git records only 644 and 755, but a working copy can hold owner-only files (for example after a
-// sync tool rewrites them). Normalize modes so the zip and the Docker image, which serves as a
-// non-root user, can read every file.
+// Git records only 644 and 755, but a working copy can hold owner-only files. Normalize modes so the
+// zip and the Docker image, which serves as a non-root user, can read every file.
 normalizeModes(offlineDir);
-
-console.log('✅ Offline package prepared successfully!');
 
 function normalizeModes(dir) {
   fs.chmodSync(dir, 0o755);
@@ -74,25 +50,6 @@ function normalizeModes(dir) {
       normalizeModes(entryPath);
     } else {
       fs.chmodSync(entryPath, /\.(sh|py)$/.test(entry.name) ? 0o755 : 0o644);
-    }
-  }
-}
-
-function copyDir(src, dest) {
-  if (!fs.existsSync(dest)) {
-    fs.mkdirSync(dest, { recursive: true });
-  }
-
-  const items = fs.readdirSync(src);
-
-  for (const item of items) {
-    const srcPath = path.join(src, item);
-    const destPath = path.join(dest, item);
-
-    if (fs.statSync(srcPath).isDirectory()) {
-      copyDir(srcPath, destPath);
-    } else {
-      fs.copyFileSync(srcPath, destPath);
     }
   }
 }

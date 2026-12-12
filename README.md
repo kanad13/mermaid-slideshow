@@ -70,7 +70,7 @@ node start-server.js
 - **Platform and loopback behavior:**
   - Run `start-server.bat` on Windows.
   - Every launcher listens on `127.0.0.1` by default so only your computer can open the app.
-  - Read the [offline package README](public/offline-template/README.md) for launcher flags and security notes.
+  - Read the [offline package README](offline-template/README.md) for launcher flags and security notes.
 
 ### Docker
 
@@ -104,7 +104,7 @@ sequenceDiagram
 
 ## Architecture image
 
-![Architecture](examples/assets/320×213-pixels.jpg)
+![Architecture](examples/assets/673×1024-pixels.jpg)
 ````
 
 - **Parsing rules:**
