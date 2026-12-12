@@ -1,6 +1,6 @@
 # Mermaid Slides
 
-> Mermaid Slides is a free, MIT-licensed browser app that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and editable PowerPoint (`.pptx`) decks. Markdown stays on the user's device and is never uploaded.
+> Mermaid Slides is a free, MIT-licensed browser app that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks compatible with PowerPoint, Google Slides, and Keynote. Markdown stays on the user's device and is never uploaded.
 
 ## How it works
 
@@ -35,9 +35,10 @@
   - Web app: https://mermaid-slides.com/
   - Offline zip package (Windows, macOS, and Linux launchers bound to `127.0.0.1`): https://github.com/kanad13/mermaid-slideshow/releases/latest
   - Docker container on GitHub Packages: `docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/kanad13/mermaid-slideshow:latest` (https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow)
-- **Related VS Code extensions:**
-  - Mermaid Slideshow: https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow
-  - Markdown Presentation Tool: https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool
+- **Companion VS Code extensions (separate repositories; editor preview/presentation only, no PDF/PPTX export):**
+  - Lightweight Markdown Preview (D2, Mermaid, LaTeX math, highlighted code, outline): https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview | https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview
+  - Mermaid Slideshow: https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow | https://open-vsx.org/extension/KunalPathak/mermaid-slideshow
+  - Markdown Presentation Tool: https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool | https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool
 
 ## Docs
 

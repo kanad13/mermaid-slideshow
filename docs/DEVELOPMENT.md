@@ -15,6 +15,8 @@ npm run dev
 
 Every output path renders Mermaid diagrams through one shared renderer (`src/utils/mermaidRenderer.ts`).
 
+**Diagram: One shared renderer drives every slide view and export**
+
 ```mermaid
 ---
 title: "Rendering paths"
@@ -24,7 +26,7 @@ flowchart LR
     classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
     classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
     classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
-    Parser["mermaidParser.ts<br/>━━━<br/>Markdown to slides"] -->|"slides"| Slide["SlideContent.tsx"]
+    Parser["mermaidParser.ts<br/>━━━<br/>Markdown to slides"] -->|"slides"| Slide["SlideContent.tsx<br/>━━━<br/>Slide container"]
     Renderer["mermaidRenderer.ts<br/>━━━<br/>strict Mermaid"] -->|"SVG"| Slide
     Renderer -->|"SVG with text labels"| Pptx["pptxExport.ts<br/>━━━<br/>PowerPoint file"]
     Slide -->|"screen"| Viewer["DiagramViewer.tsx<br/>━━━<br/>current slide"]

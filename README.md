@@ -1,6 +1,6 @@
 # Mermaid Slides
 
-Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and editable PowerPoint (`.pptx`) decks in your browser.
+Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks in your browser. Opens in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads.
 
 [Live app](https://mermaid-slides.com/) · [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) · [Docker image (GHCR)](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow) · [Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
 
@@ -13,25 +13,25 @@ Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 1
   />
 </picture>
 
-## What it does
+## Present Mermaid diagrams from Markdown
 
-Mermaid Slides reads your existing Markdown files and renders every diagram and image as a slide without uploading files to a server.
+Mermaid Slides reads your existing Markdown files and turns every fenced Mermaid diagram and Markdown image into a slide without uploading files to a server.
 
 - **Markdown to slides:**
   - Load a `.md` file, drop it on the workspace, paste text, or open the built-in sample deck.
   - Each fenced `mermaid` block and each Markdown image becomes one slide.
-  - The nearest preceding heading becomes the slide title, while prose stays out of the slides.
+  - The nearest preceding heading becomes the slide title. Prose stays out of the slides.
 - **Presentation viewer:**
   - Present full-screen in desktop browsers with keyboard navigation (`←`, `→`, `Home`, `End`, `ESC`).
   - Switch to the thumbnail grid to inspect all slides and jump directly to any slide.
   - Toggle slide titles or auto-hide the header bar while presenting.
-- **Rendering and themes:**
-  - Render diagrams with Mermaid 12 and ELK layout, while honoring per-diagram YAML frontmatter settings.
+- **Mermaid 12 rendering and themes:**
+  - Render flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, gitGraph, and other Mermaid 12 diagrams with ELK layout. Per-diagram YAML frontmatter overrides the default theme or layout.
   - Match your operating system light or dark color scheme automatically without browser storage.
   - Isolate malformed diagrams and broken images on their own error card so the remaining slides still render.
-- **Exports:**
-  - Export numbered 16:9 vector PDFs through the browser print dialog.
-  - Export `.pptx` files in the browser with editable slide titles and high-DPI diagram images.
+- **Mermaid to PDF and PowerPoint export:**
+  - Export numbered 16:9 vector PDFs with selectable text through the browser print dialog.
+  - Export `.pptx` (PPT) files in the browser with native editable slide titles and high-DPI diagram images for PowerPoint, Google Slides, and Keynote.
 
 <details>
 <summary>Preview: Thumbnail grid overview</summary>
@@ -113,14 +113,14 @@ sequenceDiagram
   - Place a heading above a diagram or image to title only that next slide.
   - Set `config` values in per-diagram YAML frontmatter to override the default layout, look, or theme.
 
-## Export
+## Export Mermaid to PDF and PowerPoint (PPTX)
 
 Open **Export PDF / PPTX** in the viewer header. Both export formats always use white slide backgrounds and Mermaid light colors, even when your operating system uses dark mode.
 
 | Format | What you get | How it works |
 | --- | --- | --- |
 | PDF | One 16:9 landscape page per slide; diagrams stay vector graphics, and in Chrome and Edge their text stays selectable | The browser print dialog opens; choose **Save as PDF** |
-| PowerPoint | A `.pptx` file with an editable title and one high-DPI picture per slide | The file is built in the page and downloaded |
+| PowerPoint (`.pptx` / PPT) | A `.pptx` deck with an editable slide title and one high-DPI diagram picture per slide, compatible with PowerPoint, Google Slides, and Keynote | The file is built locally in the browser and downloaded |
 
 - **PDF print settings:**
   - Clear **Headers and footers** under **More settings** in the print dialog so only the slide's own page number appears.
@@ -171,13 +171,15 @@ flowchart LR
 - **Zero external requests:**
   - Run the offline zip package or the Docker image and reference only local or bundled images.
 
-## Related VS Code extensions
+## Companion VS Code extensions
 
-These extensions live in separate repositories and bring similar workflows into VS Code.
+These separate open-source extensions live in their own repositories and bring Markdown preview and presentation workflows into VS Code, Cursor, and VSCodium. They are independent editor tools and do not export PDF or PowerPoint.
 
-- **Editor extensions:**
-  - [Mermaid Slideshow](https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow) presents Mermaid diagrams from Markdown files in VS Code.
-  - [Markdown Presentation Tool](https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool) turns Markdown documents into slides inside VS Code.
+| Extension | What it does | Install |
+| :--- | :--- | :--- |
+| **Lightweight Markdown Preview** | Private Markdown preview beside your editor with D2 diagrams, Mermaid (GitHub and Azure DevOps syntax), LaTeX math, highlighted code, and an outline sidebar. | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview) · [Open VSX](https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview) |
+| **Mermaid Slideshow** | Live full-panel slideshow of every Mermaid diagram in a Markdown file inside VS Code, keeping prose out of the way. | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow) · [Open VSX](https://open-vsx.org/extension/KunalPathak/mermaid-slideshow) |
+| **Markdown Presentation Tool** | Turn sections marked with `<!-- slide -->` and Mermaid diagrams in a Markdown file into a live slide deck inside VS Code. | [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool) · [Open VSX](https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool) |
 
 ## Documentation and development
 

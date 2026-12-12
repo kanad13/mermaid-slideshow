@@ -15,7 +15,8 @@ const SECTION_LINKS = [
   { href: '#showcase', label: 'Preview' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#features', label: 'Features' },
-  { href: '#run-locally', label: 'Run locally' },
+  { href: '#run-offline', label: 'Run offline' },
+  { href: '#vscode-extensions', label: 'VS Code' },
   { href: '#faq', label: 'FAQ' },
 ];
 
@@ -75,7 +76,7 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
 
         <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
           Load a Markdown file or paste Mermaid diagrams and images to present full-screen, then
-          export 16:9 vector PDF or editable .pptx decks. Nothing is uploaded.
+          export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally. Nothing is uploaded.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

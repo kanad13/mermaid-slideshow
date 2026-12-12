@@ -12,9 +12,10 @@ test('describes the tool to crawlers before and after JavaScript runs and keeps 
   const response = await request.get('/');
   const html = await response.text();
   // Crawlers that skip JavaScript read the static summary inside #root.
-  expect(html).toContain('export it as PDF or PowerPoint');
+  expect(html).toContain('export 16:9 vector PDF or PowerPoint (.pptx / PPT)');
 
   await page.goto('/');
+  await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     /PowerPoint/
@@ -159,6 +160,10 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
   await firstFaq.locator('summary').click();
   await expect(firstFaq).toHaveAttribute('open', '');
   await expect(firstFaq.locator('p')).toBeVisible();
+
+  // Offline channels omit clipped CLI snippets and stay separate from the three VS Code extensions.
+  await expect(page.locator('#run-offline pre')).toHaveCount(0);
+  await expect(page.locator('#vscode-extensions article')).toHaveCount(3);
 
   expect(externalRequests).toEqual([]);
 });

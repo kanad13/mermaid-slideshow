@@ -213,14 +213,21 @@ describe('Editor', () => {
     expect(document.activeElement).toBe(trigger);
   });
 
-  it('keeps landing-page privacy wording aligned with ADR-080 and links offline and VS Code channels below the workspace', () => {
-    renderControlledEditor();
+  it('keeps landing-page privacy wording aligned with ADR-080 and separates offline channels from the three VS Code extensions', () => {
+    const { container } = renderControlledEditor();
 
     expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
     expect(
       screen.queryByText(/no analytics or data collection/i)
     ).not.toBeInTheDocument();
     expect(screen.getByText(/no analytics or tracking/i)).toBeInTheDocument();
+
+    const offlineSection = container.querySelector('#run-offline');
+    const vscodeSection = container.querySelector('#vscode-extensions');
+    expect(offlineSection).not.toBeNull();
+    expect(vscodeSection).not.toBeNull();
+    expect(offlineSection?.querySelector('pre')).toBeNull();
+    expect(offlineSection?.textContent).not.toMatch(/Lightweight Markdown Preview|Mermaid Slideshow/i);
 
     expect(
       screen.getByRole('link', { name: /download offline package/i })
@@ -235,16 +242,40 @@ describe('Editor', () => {
       'https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow'
     );
     expect(
+      screen.getByRole('link', { name: 'Lightweight Markdown Preview' })
+    ).toHaveAttribute(
+      'href',
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Lightweight Markdown Preview on Open VSX' })
+    ).toHaveAttribute(
+      'href',
+      'https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview'
+    );
+    expect(
       screen.getByRole('link', { name: 'Mermaid Slideshow' })
     ).toHaveAttribute(
       'href',
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow'
     );
     expect(
+      screen.getByRole('link', { name: 'Mermaid Slideshow on Open VSX' })
+    ).toHaveAttribute(
+      'href',
+      'https://open-vsx.org/extension/KunalPathak/mermaid-slideshow'
+    );
+    expect(
       screen.getByRole('link', { name: 'Markdown Presentation Tool' })
     ).toHaveAttribute(
       'href',
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool'
+    );
+    expect(
+      screen.getByRole('link', { name: 'Markdown Presentation Tool on Open VSX' })
+    ).toHaveAttribute(
+      'href',
+      'https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool'
     );
   });
 

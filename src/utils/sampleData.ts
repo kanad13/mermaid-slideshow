@@ -15,7 +15,7 @@ flowchart LR
     classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
     classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
     classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
-    Markdown["Markdown file"] -->|"parsed in the browser"| Parser["Slide parser"]
+    Markdown["Markdown file"] -->|"parsed locally"| Parser["Slide parser"]
     Parser -->|"each Mermaid block"| Diagram["Diagram slide"]
     Parser -->|"each image"| Image["Image slide"]
     Parser -->|"nearest heading"| Title["Slide title"]
@@ -24,7 +24,45 @@ flowchart LR
     class Diagram,Image,Title c3
 \`\`\`
 
-## Your Markdown never leaves your browser
+## Export one deck to vector PDF or PowerPoint
+
+\`\`\`mermaid
+---
+title: "Browser-local export formats"
+---
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    Deck["Markdown slides<br/>━━━<br/>In-memory deck"] -->|"export menu"| Engine["Export engine<br/>━━━<br/>Light palette"]
+    Engine -->|"print dialog"| Pdf["16:9 Vector PDF<br/>━━━<br/>Selectable text"]
+    Engine -->|"direct download"| Pptx["PowerPoint .pptx<br/>━━━<br/>Editable titles"]
+    class Deck c1
+    class Engine c2
+    class Pdf,Pptx c3
+\`\`\`
+
+## Export waits until every slide finishes rendering
+
+\`\`\`mermaid
+---
+title: "Export readiness sequence"
+---
+sequenceDiagram
+    participant Presenter
+    participant Menu as Export menu
+    participant Deck as Off-screen deck
+    participant Output as PDF or PPTX
+    Presenter->>Menu: Choose PDF or PowerPoint
+    Menu->>Deck: Render slides in light mode
+    Deck->>Deck: Settle diagrams and images
+    Deck->>Menu: Signal all slides ready
+    Menu->>Output: Open print dialog or save .pptx
+    Output->>Presenter: Deliver 16:9 deck
+\`\`\`
+
+## Your Markdown stays inside your browser
 
 \`\`\`mermaid
 ---
@@ -42,35 +80,15 @@ flowchart LR
         Renderer -->|"shown in"| Viewer["Slide viewer"]
         Renderer -->|"saved as"| Export["PDF or PowerPoint file"]
     end
-    Host["Remote image host"] -->|"sends only the image"| Viewer
-    class Text c1
+    Host["Remote image host"] -->|"sends only remote images"| Viewer
+    class Text,Viewer c1
     class Renderer c2
-    class Viewer c1
     class Export c3
     class Host c5
     style Browser fill:#64748B12,stroke:#64748B,stroke-width:1px,stroke-dasharray:4 4
 \`\`\`
 
-## PDF export waits until every slide settles
-
-\`\`\`mermaid
----
-title: "PDF export sequence"
----
-sequenceDiagram
-    participant Presenter
-    participant Menu as Export menu
-    participant Deck as Print deck
-    participant Dialog as Browser print dialog
-    Presenter->>Menu: Choose PDF
-    Menu->>Deck: Mount every slide off screen
-    Deck->>Deck: Render diagrams and load images
-    Deck->>Menu: Report that every slide settled
-    Menu->>Dialog: Open the print dialog
-    Dialog->>Presenter: Save as PDF
-\`\`\`
-
-## Every slide ends as ready or as an error card
+## Every slide ends as ready or an isolated error card
 
 \`\`\`mermaid
 ---
@@ -82,7 +100,7 @@ stateDiagram-v2
     classDef c5 fill:#DC262624,stroke:#EF4444,stroke-width:2px;
     [*] --> Loading
     Loading --> Ready: diagram rendered or image loaded
-    Loading --> Failed: parse error or missing image
+    Loading --> Failed: syntax error or missing image
     Ready --> [*]
     Failed --> [*]
     class Loading c2
@@ -90,7 +108,7 @@ stateDiagram-v2
     class Failed c5
 \`\`\`
 
-## A deck holds slides that each show one diagram or one image
+## Each slide holds one diagram or one image
 
 \`\`\`mermaid
 ---
@@ -117,37 +135,26 @@ erDiagram
     }
 \`\`\`
 
-## A version tag on main publishes every channel
+## Architecture diagrams evolve alongside code
 
 \`\`\`mermaid
 ---
-title: "Release branching"
+title: "Docs as code"
 config:
   gitGraph:
     mainBranchName: main
 ---
 gitGraph
-    commit id: "v1.6.0 release"
-    branch development
-    checkout development
-    commit id: "add export"
-    commit id: "add browser tests"
+    commit id: "init docs"
+    branch docs
+    checkout docs
+    commit id: "add diagram"
+    commit id: "review PR"
     checkout main
-    merge development id: "v1.7.0 release" tag: "v1.7.0"
+    merge docs id: "ship deck" tag: "release"
 \`\`\`
 
-## Diagrams make up most of this sample deck
-
-\`\`\`mermaid
----
-title: "Slides in this sample deck"
----
-pie
-    "Diagram slides" : 8
-    "Image slides" : 1
-\`\`\`
-
-## One build feeds all three distribution channels
+## One static build feeds all three channels
 
 \`\`\`mermaid
 ---
@@ -157,9 +164,9 @@ flowchart LR
     classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
     classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
     classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
-    Source["App source"] -->|"npm run build"| Web["Web app<br/>━━━<br/>GitHub Pages"]
-    Source -->|"npm run build:offline"| Offline["Offline package<br/>━━━<br/>Release zip"]
-    Offline -->|"copied into"| Docker["Docker image<br/>━━━<br/>GitHub Packages"]
+    Source["Static app build<br/>━━━<br/>Single bundle"] -->|"web build"| Web["Web app<br/>━━━<br/>GitHub Pages"]
+    Source -->|"offline build"| Offline["Offline package<br/>━━━<br/>Release zip"]
+    Offline -->|"packaged in"| Docker["Docker image<br/>━━━<br/>GitHub Packages"]
     class Source c2
     class Web,Offline,Docker c1
 \`\`\`

@@ -15,17 +15,10 @@
       media="(prefers-color-scheme: dark)"
     />
     <meta name="application-name" content="Mermaid Slides" />
-    <title>
-      Mermaid Slides — Turn Markdown Mermaid Diagrams into Slides, PDF &amp;
-      PowerPoint
-    </title>
+    <title>Mermaid Slides — Mermaid to Slides, PDF &amp; PowerPoint (PPTX)</title>
     <meta
       name="description"
-      content="Free, open-source browser tool that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks. Runs locally; nothing is uploaded."
-    />
-    <meta
-      name="keywords"
-      content="Mermaid slides, Markdown to slides, Mermaid to PowerPoint, Mermaid to PDF, Markdown presentation, Mermaid 12, diagram slideshow, offline presentation tool, pptx export"
+      content="Free, open-source browser tool to present Mermaid diagrams and Markdown images full-screen and export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally. Nothing is uploaded."
     />
     <link rel="canonical" href="https://mermaid-slides.com/" />
 
@@ -35,11 +28,11 @@
     <meta property="og:url" content="https://mermaid-slides.com/" />
     <meta
       property="og:title"
-      content="Mermaid Slides: Markdown Mermaid diagrams to slides, PDF & PowerPoint"
+      content="Mermaid Slides — Mermaid to Slides, PDF & PowerPoint (PPTX)"
     />
     <meta
       property="og:description"
-      content="Load a Markdown file to present Mermaid diagrams and images full-screen and export 16:9 vector PDF or editable .pptx decks locally. Nothing is uploaded."
+      content="Load a Markdown file to present Mermaid diagrams and images full-screen and export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally. Nothing is uploaded."
     />
     <meta
       property="og:image"
@@ -54,11 +47,11 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Mermaid Slides: Markdown Mermaid diagrams to slides, PDF & PowerPoint"
+      content="Mermaid Slides — Mermaid to Slides, PDF & PowerPoint (PPTX)"
     />
     <meta
       name="twitter:description"
-      content="Present Mermaid diagrams and images from Markdown full-screen and export 16:9 vector PDF or editable .pptx decks in your browser. Free, open source, nothing uploaded."
+      content="Present Mermaid diagrams and images from Markdown full-screen and export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks in your browser. Free, open source, nothing uploaded."
     />
     <meta
       name="twitter:image"
@@ -77,11 +70,16 @@
           {
             "@type": "SoftwareApplication",
             "name": "Mermaid Slides",
+            "alternateName": [
+              "Mermaid to PowerPoint",
+              "Mermaid to PDF",
+              "Mermaid Slideshow"
+            ],
             "url": "https://mermaid-slides.com/",
-            "description": "Free, open-source browser tool that turns the Mermaid diagrams and images in a Markdown file into full-screen slides, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks without uploading anything.",
+            "description": "Free, open-source browser tool that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (.pptx / PPT) decks without uploading anything.",
             "applicationCategory": "DeveloperApplication",
             "applicationSubCategory": "Presentation software",
-            "operatingSystem": "Any desktop browser; offline package for Windows, macOS, and Linux; Docker",
+            "operatingSystem": "Any desktop browser; offline zip for Windows, macOS, and Linux; Docker",
             "browserRequirements": "Current Chrome, Edge, Firefox, or Safari 17.4+",
             "isAccessibleForFree": true,
             "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
@@ -97,14 +95,14 @@
               "https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow"
             ],
             "featureList": [
-              "One slide per fenced Mermaid diagram and per Markdown image, titled by the nearest heading",
-              "Mermaid 12 renderer with ELK layout and YAML frontmatter theme preservation",
+              "One slide per fenced Mermaid diagram and per Markdown image, titled by the nearest preceding heading",
+              "Mermaid to PowerPoint (.pptx / PPT) export with editable slide titles and high-DPI diagram renders for PowerPoint, Google Slides, and Keynote",
+              "Mermaid to 16:9 vector PDF export with built-in page numbers and selectable text in Chrome and Edge",
+              "Mermaid 12 renderer with ELK layout and per-diagram YAML frontmatter preservation",
               "Full-screen viewer with keyboard navigation, thumbnail grid overview, toggleable titles, and auto-hiding header",
-              "16:9 vector PDF export with built-in page numbers and selectable text",
-              "Editable PowerPoint (.pptx) export with native editable titles and high-DPI diagram renders",
               "Native OS light and dark theme support with always-light PDF and PowerPoint exports",
               "Browser-local processing with no upload, backend, account, analytics, tracking, or cookies",
-              "Self-contained offline zip package and non-root GitHub Packages Docker image"
+              "Self-contained offline zip package and non-root GitHub Packages Docker image bound to 127.0.0.1"
             ],
             "author": {
               "@type": "Person",
@@ -115,6 +113,22 @@
           {
             "@type": "FAQPage",
             "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "How do I export Mermaid diagrams to PowerPoint (PPT / PPTX)?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Load or paste your Markdown, click Start Slideshow, and open Export PDF / PPTX in the viewer header to download a .pptx file. Each slide has a native editable title and a high-DPI PNG diagram on a white background, ready to open in PowerPoint, Google Slides, or Keynote. Remote images embed only when their host allows cross-origin requests."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How do I export Mermaid diagrams to a 16:9 vector PDF?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Open Export PDF / PPTX in the viewer header and choose PDF. Your browser opens its print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors with selectable text in Chrome and Edge. Use Chrome, Edge, or Firefox for exact 16:9 sizing, because Safari prints onto the paper selected in its dialog."
+                }
+              },
               {
                 "@type": "Question",
                 "name": "Does this app upload or store my Markdown?",
@@ -128,23 +142,7 @@
                 "name": "What Markdown syntax becomes a slide?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Each fenced Mermaid block (backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes the slide title, while prose and blocks quoted inside other fenced code blocks stay untouched."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "What is the difference between PDF and PowerPoint (.pptx) export?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "PDF export opens the browser print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors with selectable text in Chrome and Edge (use Chrome, Edge, or Firefox for exact 16:9 sizing; Safari prints onto the paper selected in its dialog). PowerPoint export builds a .pptx file locally with editable slide titles and high-DPI diagram images."
-                }
-              },
-              {
-                "@type": "Question",
-                "name": "How do dark mode and exports work together?",
-                "acceptedAnswer": {
-                  "@type": "Answer",
-                  "text": "This app follows your operating system light or dark theme automatically without a manual switch or browser storage. PDF and PowerPoint exports always use white slide backgrounds and Mermaid light colors so printed and shared decks stay readable."
+                  "text": "Each fenced Mermaid block (three or more backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes that slide title. Prose and blocks quoted inside other fenced code blocks stay out of the slides."
                 }
               },
               {
@@ -152,7 +150,7 @@
                 "name": "Can I run this app completely offline or behind a firewall?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. Download the offline package zip (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests."
+                  "text": "Yes. Download the offline zip package (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests."
                 }
               },
               {
@@ -160,7 +158,7 @@
                 "name": "Which Mermaid diagram types and versions are supported?",
                 "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, ER, class, state, Gantt, pie, gitGraph, and other diagram types in Mermaid 12. Any theme or layout set in a diagram YAML frontmatter block takes precedence."
+                  "text": "This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, gitGraph, and other Mermaid 12 diagram types. Any theme or layout set in a diagram YAML frontmatter block takes precedence, and exports always use light colors even when your OS uses dark mode."
                 }
               }
             ]
@@ -176,64 +174,86 @@
   </head>
 
   <body class="bg-slate-50 text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
-    <!-- React replaces this summary on start. Crawlers that do not run JavaScript read it instead. -->
+    <!-- React replaces this static fallback on mount; its sections mirror the rendered landing page for non-JS crawlers. -->
     <div id="root">
       <main class="mx-auto max-w-4xl space-y-6 p-8 text-slate-800 dark:text-slate-200">
         <header>
           <h1 class="text-3xl font-bold">
-            Mermaid Slides: Turn Markdown Mermaid diagrams into slides, PDF, and
-            PowerPoint
+            Turn Markdown Mermaid diagrams into slides, PDF, and PowerPoint
           </h1>
           <p class="mt-3">
             Load a Markdown file or paste Mermaid diagrams and images to present
-            full-screen in your browser, then export it as PDF or PowerPoint
-            (.pptx). Nothing is uploaded.
+            full-screen, then export 16:9 vector PDF or PowerPoint (.pptx / PPT)
+            decks locally. Nothing is uploaded.
           </p>
         </header>
 
         <section>
-          <h2 class="text-xl font-semibold">How it works</h2>
+          <h2 class="text-xl font-semibold">Three steps from Markdown to slides</h2>
           <ol class="mt-2 list-decimal pl-6">
             <li>
-              Drop or paste existing Markdown: each fenced mermaid block and
-              image becomes one slide, titled by its nearest preceding heading.
+              Load your Markdown: each fenced Mermaid block and Markdown image
+              becomes one slide, titled by its nearest preceding heading.
             </li>
             <li>
               Present full-screen with keyboard navigation, thumbnail grid
               overview, toggleable slide titles, and an auto-hiding header.
             </li>
             <li>
-              Export 16:9 vector PDFs with page numbers or editable-title
-              PowerPoint (.pptx) decks directly in your browser.
+              Export to PDF or PowerPoint: save numbered 16:9 vector PDFs or
+              PowerPoint (.pptx) decks ready for PowerPoint, Google Slides, and
+              Keynote.
             </li>
           </ol>
         </section>
 
         <section>
-          <h2 class="text-xl font-semibold">Capabilities</h2>
+          <h2 class="text-xl font-semibold">
+            Built for Mermaid slides, PDF, and PowerPoint export
+          </h2>
           <ul class="mt-2 list-disc pl-6">
             <li>
-              Mermaid 12 with ELK layout: flowcharts, sequence, ER, class,
-              state, Gantt, pie, and gitGraph diagrams with YAML frontmatter
-              override support.
+              Mermaid to PowerPoint (PPT / PPTX): builds .pptx decks in your
+              browser with editable slide titles and high-DPI diagram images on
+              white slides.
             </li>
             <li>
-              16:9 vector PDF export with selectable text in Chrome and Edge,
-              plus native editable-title PowerPoint (.pptx) export.
+              Mermaid to 16:9 vector PDF: prints numbered widescreen slides with
+              crisp vector diagrams and selectable text in Chrome and Edge.
             </li>
             <li>
-              Follows your OS light or dark theme automatically while keeping
-              PDF and PowerPoint exports light.
+              Mermaid 12 with ELK layout: flowcharts, sequence, architecture,
+              C4, ER, class, state, Gantt, mindmap, pie, and gitGraph diagrams
+              with YAML frontmatter override support.
             </li>
             <li>
-              Zero backend, accounts, analytics, tracking, cookies, or browser
-              storage; your Markdown stays on your device.
+              Private, local processing: no backend, accounts, analytics,
+              tracking, cookies, or browser storage. Your Markdown stays on your
+              device.
             </li>
             <li>
-              Available online at mermaid-slides.com, as an offline zip package
-              (Windows, macOS, Linux launchers on 127.0.0.1), as a Docker image
-              on GitHub Packages (ghcr.io/kanad13/mermaid-slideshow), and as
-              related VS Code extensions.
+              Offline zip package (Windows, macOS, Linux launchers on 127.0.0.1)
+              and non-root Docker container on GitHub Packages.
+            </li>
+          </ul>
+        </section>
+
+        <section>
+          <h2 class="text-xl font-semibold">Companion VS Code extensions</h2>
+          <ul class="mt-2 list-disc pl-6">
+            <li>
+              <a href="https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview">Lightweight Markdown Preview</a>:
+              private Markdown preview with D2 diagrams, Mermaid, LaTeX math,
+              and highlighted code.
+            </li>
+            <li>
+              <a href="https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow">Mermaid Slideshow</a>:
+              present Mermaid diagrams from Markdown files inside VS Code.
+            </li>
+            <li>
+              <a href="https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool">Markdown Presentation Tool</a>:
+              turn marked Markdown sections and Mermaid diagrams into slides
+              inside VS Code.
             </li>
           </ul>
         </section>
@@ -243,21 +263,59 @@
           <dl class="mt-2 space-y-3">
             <div>
               <dt class="font-semibold">
-                Does this app upload or store my Markdown?
+                How do I export Mermaid diagrams to PowerPoint (PPT / PPTX)?
               </dt>
               <dd>
-                No. Parsing, Mermaid rendering, and PDF or PowerPoint exports
-                run locally in your browser with zero accounts, analytics, or
-                storage.
+                Load or paste your Markdown, click Start Slideshow, and open
+                Export PDF / PPTX in the viewer header to download a .pptx file
+                with native editable titles and high-DPI diagram images.
               </dd>
             </div>
             <div>
               <dt class="font-semibold">
-                Can I run this app completely offline?
+                How do I export Mermaid diagrams to a 16:9 vector PDF?
               </dt>
               <dd>
-                Yes. Use the self-contained offline zip release or the GitHub
-                Packages Docker container bound to 127.0.0.1.
+                Open Export PDF / PPTX in the viewer header and choose PDF to
+                print one numbered 16:9 landscape page per slide with vector
+                diagrams and selectable text in Chrome and Edge.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">
+                Does this app upload or store my Markdown?
+              </dt>
+              <dd>
+                No. Parsing, Mermaid rendering, and PDF or PowerPoint exports
+                run locally in your browser with no backend, accounts,
+                analytics, tracking, cookies, or browser storage.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">What Markdown syntax becomes a slide?</dt>
+              <dd>
+                Each fenced Mermaid block (three or more backticks or tildes)
+                and each Markdown image becomes one slide, titled by its nearest
+                preceding heading.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">
+                Can I run this app completely offline or behind a firewall?
+              </dt>
+              <dd>
+                Yes. Download the self-contained offline zip release or run the
+                GitHub Packages Docker container bound to 127.0.0.1.
+              </dd>
+            </div>
+            <div>
+              <dt class="font-semibold">
+                Which Mermaid diagram types and versions are supported?
+              </dt>
+              <dd>
+                Mermaid 12 with ELK layout support, covering flowcharts,
+                sequence, architecture, C4, ER, class, state, Gantt, mindmap,
+                pie, gitGraph, and other diagram types.
               </dd>
             </div>
           </dl>

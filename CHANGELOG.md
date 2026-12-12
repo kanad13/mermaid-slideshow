@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Separated the landing-page **Run offline** section (offline zip package and Docker container, without the redundant web-app card or clipped Docker command) from a dedicated three-card **Companion VS Code extensions** section featuring **Lightweight Markdown Preview**, **Mermaid Slideshow**, and **Markdown Presentation Tool** with VS Code Marketplace and Open VSX links.
+- Improved on-page SEO metadata, headings, FAQs, `README.md`, and `llms.txt` to address Mermaid-to-PowerPoint (`.pptx` / PPT), Mermaid-to-PDF, and Google Slides/Keynote compatibility queries. Removed the ignored `meta[name="keywords"]` tag and aligned the static `#root` fallback HTML with the rendered landing page.
+- Updated the built-in 9-slide demo deck and architecture diagram to showcase PDF/PowerPoint export, remove stale release version labels, and pass strict `mermaid-architect` checks, with refreshed light and dark preview screenshots.
+
 ## [1.8.1] - 2026-12-12
 
 ### Fixed

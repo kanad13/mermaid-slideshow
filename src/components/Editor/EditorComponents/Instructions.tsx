@@ -3,20 +3,22 @@
  *
  * Uses local bundled preview images inside <picture> elements so light/dark previews adapt via
  * prefers-color-scheme without scripts or external requests across web, offline, and Docker builds.
+ * Offline channels (#run-offline) stay separate from companion VS Code extensions (#vscode-extensions)
+ * because the extensions live in separate repositories and do not export PDF or PowerPoint.
  * FAQ entries mirror the FAQPage JSON-LD in index.html.
  */
 import {
+  BookOpen,
   ChevronDown,
   Code2,
   Container,
   Download,
+  ExternalLink,
   FileDown,
   FileText,
-  Globe,
   HardDrive,
   Layers,
   MoonStar,
-  Presentation,
   ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
@@ -26,48 +28,48 @@ const WORKFLOW_STEPS = [
     step: '01',
     title: 'Load your Markdown',
     description:
-      'Choose a .md file, drop it onto the editor, or paste text. Each fenced Mermaid block and image becomes one slide, titled by its nearest heading.',
+      'Choose a .md file, drop it onto the editor, or paste text. Each fenced Mermaid block and Markdown image becomes one slide, titled by its nearest preceding heading.',
   },
   {
     step: '02',
     title: 'Present full-screen',
     description:
-      'Move with arrow keys, Home, End, and ESC. Open the grid to jump between slides, toggle titles, or auto-hide the header while presenting.',
+      'Move with arrow keys, Home, End, and ESC. Open the thumbnail grid to jump between slides, toggle titles, or auto-hide the header while presenting.',
   },
   {
     step: '03',
-    title: 'Export PDF or PowerPoint',
+    title: 'Export to PDF or PowerPoint',
     description:
-      'Open Export PDF / PPTX in the viewer header for numbered 16:9 vector PDFs or editable-title .pptx files.',
+      'Open Export PDF / PPTX in the viewer header for numbered 16:9 vector PDFs or PowerPoint (.pptx) decks ready for PowerPoint, Google Slides, and Keynote.',
   },
 ];
 
 const CAPABILITIES = [
   {
-    icon: Layers,
-    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
-    title: 'Mermaid 12 with ELK layout',
+    icon: FileDown,
+    tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
+    title: 'Mermaid to PowerPoint (PPT / PPTX)',
     description:
-      'Renders flowcharts, sequence, ER, class, state, Gantt, pie, and gitGraph diagrams, and keeps per-diagram YAML frontmatter settings.',
+      'Builds .pptx decks in your browser with editable slide titles and high-DPI diagram images on white slides. Opens in PowerPoint, Google Slides, and Keynote.',
   },
   {
     icon: FileText,
     tint: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400',
-    title: '16:9 vector PDF export',
+    title: 'Mermaid to 16:9 vector PDF',
     description:
-      'Prints numbered widescreen pages from your browser with vector diagrams and selectable text in Chrome and Edge.',
+      'Prints numbered widescreen slides from your browser with crisp vector diagrams and selectable diagram text in Chrome and Edge.',
   },
   {
-    icon: FileDown,
-    tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
-    title: 'Editable PowerPoint (.pptx)',
+    icon: Layers,
+    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
+    title: 'Mermaid 12 with ELK layout',
     description:
-      'Builds .pptx files locally with editable slide titles and high-DPI diagram images on white slides.',
+      'Renders flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, and gitGraph diagrams, and keeps per-diagram YAML frontmatter settings.',
   },
   {
     icon: ShieldCheck,
     tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
-    title: 'Local processing',
+    title: 'Private, local processing',
     description:
       'Runs without a backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.',
   },
@@ -76,31 +78,58 @@ const CAPABILITIES = [
     tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
     title: 'OS light and dark themes',
     description:
-      'Matches your OS color scheme automatically while keeping PDF and PowerPoint exports in light mode.',
+      'Matches your OS color scheme automatically. PDF and PowerPoint exports always use light colors.',
   },
   {
     icon: ShieldAlert,
     tint: 'bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400',
-    title: 'Isolated slide errors',
+    title: 'Strict security and error isolation',
     description:
-      'Runs Mermaid in strict security mode and shows syntax or image failures on their own card so the rest of the deck still works.',
+      'Runs Mermaid in strict mode and isolates syntax or broken-image failures on their own card so the rest of the deck still works.',
   },
 ];
 
-const VSCODE_TOOLS = [
+const VSCODE_EXTENSIONS = [
   {
-    href: 'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow',
-    label: 'Mermaid Slideshow',
-    description: 'Present Mermaid diagrams from Markdown files inside VS Code.',
+    name: 'Lightweight Markdown Preview',
+    marketplaceHref:
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview',
+    openVsxHref:
+      'https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview',
+    description:
+      'Private Markdown preview beside your editor with D2 diagrams, Mermaid (GitHub and Azure DevOps syntax), LaTeX math, highlighted code, and an outline sidebar.',
   },
   {
-    href: 'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool',
-    label: 'Markdown Presentation Tool',
-    description: 'Turn Markdown documents into slide presentations inside VS Code.',
+    name: 'Mermaid Slideshow',
+    marketplaceHref:
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow',
+    openVsxHref:
+      'https://open-vsx.org/extension/KunalPathak/mermaid-slideshow',
+    description:
+      'Live full-panel slideshow of every Mermaid diagram in a Markdown file inside VS Code, keeping surrounding prose out of the way.',
+  },
+  {
+    name: 'Markdown Presentation Tool',
+    marketplaceHref:
+      'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool',
+    openVsxHref:
+      'https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool',
+    description:
+      'Turn Markdown slide sections and Mermaid diagrams into a live slide deck beside your editor without exporting.',
   },
 ];
 
 const FAQ_ITEMS = [
+  {
+    question: 'How do I export Mermaid diagrams to PowerPoint (PPT / PPTX)?',
+    answer:
+      'Load or paste your Markdown, click Start Slideshow, and open Export PDF / PPTX in the viewer header to download a .pptx file. Each slide has a native editable title and a high-DPI PNG diagram on a white background, ready to open in PowerPoint, Google Slides, or Keynote. Remote images embed only when their host allows cross-origin requests.',
+  },
+  {
+    question: 'How do I export Mermaid diagrams to a 16:9 vector PDF?',
+    answer:
+      'Open Export PDF / PPTX in the viewer header and choose PDF. Your browser opens its print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors with selectable text in Chrome and Edge. Use Chrome, Edge, or Firefox for exact 16:9 sizing, because Safari prints onto the paper selected in its dialog.',
+  },
   {
     question: 'Does this app upload or store my Markdown?',
     answer:
@@ -109,32 +138,19 @@ const FAQ_ITEMS = [
   {
     question: 'What Markdown syntax becomes a slide?',
     answer:
-      'Each fenced Mermaid block (backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes the slide title, while prose and blocks quoted inside other fenced code blocks stay untouched.',
-  },
-  {
-    question: 'What is the difference between PDF and PowerPoint (.pptx) export?',
-    answer:
-      'PDF export opens the browser print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors with selectable text in Chrome and Edge (use Chrome, Edge, or Firefox for exact 16:9 sizing; Safari prints onto the paper selected in its dialog). PowerPoint export builds a .pptx file locally with editable slide titles and high-DPI diagram images.',
-  },
-  {
-    question: 'How do dark mode and exports work together?',
-    answer:
-      'This app follows your operating system light or dark theme automatically without a manual switch or browser storage. PDF and PowerPoint exports always use white slide backgrounds and Mermaid light colors so printed and shared decks stay readable.',
+      'Each fenced Mermaid block (three or more backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes that slide title. Prose and blocks quoted inside other fenced code blocks stay out of the slides.',
   },
   {
     question: 'Can I run this app completely offline or behind a firewall?',
     answer:
-      'Yes. Download the offline package zip (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests.',
+      'Yes. Download the offline zip package (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests.',
   },
   {
     question: 'Which Mermaid diagram types and versions are supported?',
     answer:
-      'This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, ER, class, state, Gantt, pie, gitGraph, and other diagram types in Mermaid 12. Any theme or layout set in a diagram YAML frontmatter block takes precedence.',
+      'This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, gitGraph, and other Mermaid 12 diagram types. Any theme or layout set in a diagram YAML frontmatter block takes precedence, and exports always use light colors even when your OS uses dark mode.',
   },
 ];
-
-const DOCKER_COMMAND =
-  'docker run --rm -p 127.0.0.1:3000:3000 ghcr.io/kanad13/mermaid-slideshow:latest';
 
 export const Instructions = () => {
   return (
@@ -148,11 +164,12 @@ export const Instructions = () => {
             id="showcase-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            What your Markdown becomes
+            From Markdown diagrams to slides, PDF, and PowerPoint
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Keep diagrams and images in your existing Markdown files. This app extracts each one
-            into a slide you can present or export.
+            Keep Mermaid diagrams and images in your existing Markdown files. This app extracts each
+            one into a slide you can present full-screen or export as a 16:9 vector PDF or .pptx
+            deck.
           </p>
         </div>
 
@@ -179,7 +196,7 @@ export const Instructions = () => {
             </picture>
             <figcaption className="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
               Full-screen slide view with keyboard navigation, progress bar, and{' '}
-              <strong className="font-medium text-slate-900 dark:text-slate-200">
+              <strong className="whitespace-nowrap font-medium text-slate-900 dark:text-slate-200">
                 Export PDF / PPTX
               </strong>
               .
@@ -264,7 +281,7 @@ export const Instructions = () => {
             id="features-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            What this app supports
+            Built for Mermaid slides, PDF, and PowerPoint export
           </h2>
         </div>
 
@@ -295,49 +312,28 @@ export const Instructions = () => {
       </section>
 
       <section
-        id="run-locally"
-        aria-labelledby="run-locally-heading"
+        id="run-offline"
+        aria-labelledby="run-offline-heading"
         className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
       >
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-            Run locally
+            Run offline
           </p>
           <h2
-            id="run-locally-heading"
+            id="run-offline-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Web, offline zip, Docker, or VS Code
+            Offline zip package or Docker container
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Every channel serves the same static app. Use the offline zip or Docker image to avoid
-            external hosting requests.
+            Both channels serve the same static app locally on{' '}
+            <code className="font-mono text-xs">127.0.0.1</code>. Pair either with local or bundled
+            images to avoid all external network requests.
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-            <div>
-              <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                <Globe size={16} className="text-blue-600 dark:text-blue-400" aria-hidden="true" />
-                <h3>Web app</h3>
-              </div>
-              <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Open this app in current Chrome, Edge, Firefox, or Safari. Paste Markdown or drop a
-                file above to start.
-              </p>
-            </div>
-            <div className="mt-5">
-              <a
-                href="#top"
-                className="inline-flex items-center gap-1.5 text-sm font-medium text-blue-600 hover:underline dark:text-blue-400"
-              >
-                <Presentation size={14} aria-hidden="true" />
-                <span>Jump to workspace</span>
-              </a>
-            </div>
-          </div>
-
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-2">
           <div className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
             <div>
               <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
@@ -346,14 +342,14 @@ export const Instructions = () => {
                   className="text-emerald-600 dark:text-emerald-400"
                   aria-hidden="true"
                 />
-                <h3>Offline package</h3>
+                <h3>Offline zip package</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Download the release zip with Python, Node.js, shell, and Windows launchers
-                listening on <code className="font-mono text-xs">127.0.0.1</code>.
+                Download the self-contained release zip with Python, Node.js, shell, and Windows
+                launchers listening on <code className="font-mono text-xs">127.0.0.1</code>.
               </p>
             </div>
-            <div className="mt-5">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
                 href="https://github.com/kanad13/mermaid-slideshow/releases/latest"
                 target="_blank"
@@ -362,6 +358,15 @@ export const Instructions = () => {
               >
                 <Download size={14} aria-hidden="true" />
                 <span>Download offline package</span>
+              </a>
+              <a
+                href="https://github.com/kanad13/mermaid-slideshow#offline-package"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+              >
+                <BookOpen size={14} aria-hidden="true" />
+                <span>Launcher guide</span>
               </a>
             </div>
           </div>
@@ -377,14 +382,12 @@ export const Instructions = () => {
                 <h3>Docker container</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Run the non-root image from GitHub Packages on{' '}
-                <code className="font-mono text-xs">127.0.0.1</code>:
+                Run the non-root image from GitHub Packages bound to{' '}
+                <code className="font-mono text-xs">127.0.0.1:3000</code> for air-gapped or local
+                team environments.
               </p>
-              <pre className="mt-3 overflow-x-auto whitespace-pre rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] leading-relaxed text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-200">
-                <code className="select-all">{DOCKER_COMMAND}</code>
-              </pre>
             </div>
-            <div className="mt-4">
+            <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
               <a
                 href="https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow"
                 target="_blank"
@@ -394,32 +397,94 @@ export const Instructions = () => {
                 <Container size={14} aria-hidden="true" />
                 <span>Docker image</span>
               </a>
+              <a
+                href="https://github.com/kanad13/mermaid-slideshow#docker"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+              >
+                <BookOpen size={14} aria-hidden="true" />
+                <span>Docker setup in README</span>
+              </a>
             </div>
           </div>
         </div>
+      </section>
 
-        <div className="mt-5 rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70">
-          <div className="flex items-center gap-2 text-xs font-semibold tracking-wider text-slate-500 uppercase dark:text-slate-400">
-            <Code2 size={15} aria-hidden="true" />
-            <span>Related VS Code extensions</span>
-          </div>
-          <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 md:divide-x md:divide-slate-200 dark:md:divide-slate-800">
-            {VSCODE_TOOLS.map((tool, index) => (
-              <div key={tool.href} className={index > 0 ? 'md:pl-6' : ''}>
-                <a
-                  href={tool.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-sm font-semibold text-blue-600 hover:underline dark:text-blue-400"
-                >
-                  {tool.label}
-                </a>
-                <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
-                  {tool.description}
+      <section
+        id="vscode-extensions"
+        aria-labelledby="vscode-extensions-heading"
+        className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
+      >
+        <div className="max-w-2xl">
+          <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+            VS Code
+          </p>
+          <h2
+            id="vscode-extensions-heading"
+            className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
+          >
+            Companion VS Code extensions
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Separate open-source extensions by the same author for previewing and presenting
+            Markdown inside VS Code, Cursor, and VSCodium. They are independent editor tools and do
+            not export PDF or PowerPoint.
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+          {VSCODE_EXTENSIONS.map((ext) => (
+            <article
+              key={ext.name}
+              className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
+            >
+              <div>
+                <div className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  <Code2
+                    size={16}
+                    className="shrink-0 text-blue-600 dark:text-blue-400"
+                    aria-hidden="true"
+                  />
+                  <h3>
+                    <a
+                      href={ext.marketplaceHref}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-slate-900 transition-colors hover:text-blue-600 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-100 dark:hover:text-blue-400"
+                    >
+                      {ext.name}
+                    </a>
+                  </h3>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+                  {ext.description}
                 </p>
               </div>
-            ))}
-          </div>
+              <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-100 pt-3.5 text-xs font-medium dark:border-slate-800/80">
+                <a
+                  href={ext.marketplaceHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${ext.name} on VS Code Marketplace`}
+                  className="inline-flex items-center gap-1 text-blue-600 hover:underline dark:text-blue-400"
+                >
+                  <span>VS Code Marketplace</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+                <a
+                  href={ext.openVsxHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${ext.name} on Open VSX`}
+                  className="inline-flex items-center gap-1 text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
+                >
+                  <span>Open VSX</span>
+                  <ExternalLink size={12} aria-hidden="true" />
+                </a>
+              </div>
+            </article>
+          ))}
         </div>
       </section>
 

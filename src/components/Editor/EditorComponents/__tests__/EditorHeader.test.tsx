@@ -27,9 +27,13 @@ describe('EditorHeader', () => {
       '#how-it-works'
     );
     expect(within(nav).getByRole('link', { name: 'Features' })).toHaveAttribute('href', '#features');
-    expect(within(nav).getByRole('link', { name: 'Run locally' })).toHaveAttribute(
+    expect(within(nav).getByRole('link', { name: 'Run offline' })).toHaveAttribute(
       'href',
-      '#run-locally'
+      '#run-offline'
+    );
+    expect(within(nav).getByRole('link', { name: 'VS Code' })).toHaveAttribute(
+      'href',
+      '#vscode-extensions'
     );
     expect(within(nav).getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '#faq');
     expect(within(nav).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
