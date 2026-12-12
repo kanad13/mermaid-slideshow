@@ -1,6 +1,6 @@
 /**
  * Verifies the start-screen header navigation, PDF and PowerPoint export advertising without a
- * duplicate interactive export menu (ADR-020), one-click demo action, and ADR-080 wording.
+ * duplicate interactive export menu, one-click demo action, and ADR-080 wording.
  */
 import { describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';

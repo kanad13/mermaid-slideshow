@@ -23,7 +23,7 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
-      // Stricter rules for better code quality (core no-unused-vars disabled in favor of TS rule)
+      // Delegate unused-variable checks to @typescript-eslint/no-unused-vars so TS type signatures lint cleanly.
       'no-unused-vars': 'off',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
@@ -34,9 +34,7 @@ export default tseslint.config(
       'no-unreachable': 'error',
       'no-unused-expressions': 'error',
       'consistent-return': 'error',
-      // React specific
       'react-hooks/exhaustive-deps': 'error',
-      // TypeScript specific
       '@typescript-eslint/no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
       '@typescript-eslint/no-explicit-any': 'warn',
     },

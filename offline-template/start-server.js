@@ -9,7 +9,6 @@ const fs = require('fs');
 const path = require('path');
 const { exec } = require('child_process');
 
-// Parse command line arguments
 const args = process.argv.slice(2);
 let PORT = 3000;
 // Loopback only by default, so other machines on the network cannot read the deck. Docker passes
@@ -20,7 +19,7 @@ let noBrowser = false;
 for (let i = 0; i < args.length; i++) {
     if (args[i] === '-p' || args[i] === '--port') {
         PORT = parseInt(args[i + 1]);
-        i++; // Skip next argument
+        i++;
     } else if (args[i] === '--host') {
         HOST = args[i + 1];
         i++;
@@ -112,7 +111,6 @@ server.listen(PORT, HOST, () => {
     console.log('\n🚀 Opening in your default browser...');
     console.log('💡 Press Ctrl+C to stop the server\n');
 
-    // Open browser (unless disabled)
     if (!noBrowser) {
         const start = process.platform === 'darwin' ? 'open' :
                       process.platform === 'win32' ? 'start' : 'xdg-open';

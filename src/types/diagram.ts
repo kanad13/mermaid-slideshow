@@ -1,3 +1,6 @@
+/**
+ * Core slide model shared by the Markdown parser, presentation viewer, grid, and exporters.
+ */
 export interface Diagram {
   id: string;
   code: string;

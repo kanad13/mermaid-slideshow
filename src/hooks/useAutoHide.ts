@@ -1,13 +1,12 @@
 /**
  * Tracks pointer and keyboard activity so the viewer header can hide during idle presentation
- * periods when auto-hide is enabled. Passing `timeout: 0` disables idle hiding while keeping the
- * controls visible (for example, while a popover menu or export is active).
+ * periods when auto-hide is enabled. Passing `timeout <= 0` keeps controls visible without
+ * attaching document-level activity listeners.
  */
 import { useState, useEffect, useCallback, useRef } from 'react';
 
 interface UseAutoHideOptions {
   timeout?: number;
-  initiallyVisible?: boolean;
 }
 
 interface UseAutoHideReturn {
@@ -16,9 +15,8 @@ interface UseAutoHideReturn {
 
 export const useAutoHide = ({
   timeout = 5000,
-  initiallyVisible = true,
 }: UseAutoHideOptions = {}): UseAutoHideReturn => {
-  const [isVisible, setIsVisible] = useState(initiallyVisible);
+  const [isVisible, setIsVisible] = useState(true);
   const timeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   const clearExistingTimeout = useCallback(() => {
@@ -28,18 +26,22 @@ export const useAutoHide = ({
     }
   }, []);
 
-  const resetTimer = useCallback(() => {
+  useEffect(() => {
     clearExistingTimeout();
     setIsVisible(true);
 
-    if (timeout > 0) {
+    if (timeout <= 0) {
+      return undefined;
+    }
+
+    const resetTimer = () => {
+      clearExistingTimeout();
+      setIsVisible(true);
       timeoutRef.current = setTimeout(() => {
         setIsVisible(false);
       }, timeout);
-    }
-  }, [timeout, clearExistingTimeout]);
+    };
 
-  useEffect(() => {
     const events = ['mousemove', 'mousedown', 'keydown', 'wheel', 'touchstart'];
     events.forEach((event) => {
       document.addEventListener(event, resetTimer, { passive: true });
@@ -53,7 +55,7 @@ export const useAutoHide = ({
         document.removeEventListener(event, resetTimer);
       });
     };
-  }, [resetTimer, clearExistingTimeout]);
+  }, [timeout, clearExistingTimeout]);
 
   return { isVisible };
 };

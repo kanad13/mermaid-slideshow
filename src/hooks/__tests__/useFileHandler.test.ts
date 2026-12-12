@@ -41,8 +41,30 @@ describe('useFileHandler', () => {
     });
 
     expect(mockEvent.target.value).toBe('');
-    expect(onFileLoad).toHaveBeenCalledWith('mock file content', 'test.md');
+    expect(onFileLoad).toHaveBeenCalledWith('mock file content');
     expect(onError).not.toHaveBeenCalled();
+  });
+
+  it('reports selection errors and still resets the input value', async () => {
+    vi.mocked(readFileAsText).mockRejectedValueOnce(new Error('Disk error'));
+    const { result } = renderHook(() => useFileHandler());
+    const onFileLoad = vi.fn();
+    const onError = vi.fn();
+
+    const mockEvent = {
+      target: {
+        files: [new File(['broken'], 'broken.md', { type: 'text/markdown' })],
+        value: 'C:\\fakepath\\broken.md',
+      },
+    };
+
+    await act(async () => {
+      await result.current.handleFileSelect(mockEvent, onFileLoad, onError);
+    });
+
+    expect(mockEvent.target.value).toBe('');
+    expect(onFileLoad).not.toHaveBeenCalled();
+    expect(onError).toHaveBeenCalledWith('Disk error');
   });
 
   it('toggles dragging state on dragOver and dragLeave', () => {
@@ -83,26 +105,24 @@ describe('useFileHandler', () => {
     });
 
     expect(result.current.isDragging).toBe(false);
-    expect(onFileLoad).toHaveBeenCalledWith('mock file content', 'dropped.md');
+    expect(onFileLoad).toHaveBeenCalledWith('mock file content');
     expect(onError).not.toHaveBeenCalled();
   });
 
-  it('reports validation errors for unsupported dropped files', async () => {
-    vi.mocked(isValidFile).mockReturnValue(false);
+  it('reports validation and read errors for dropped files', async () => {
+    vi.mocked(isValidFile).mockReturnValueOnce(false);
     const { result } = renderHook(() => useFileHandler());
     const onFileLoad = vi.fn();
     const onError = vi.fn();
 
-    const mockEvent = {
-      preventDefault: vi.fn(),
-      dataTransfer: {
-        files: [new File(['{}'], 'data.json', { type: 'application/json' })],
-      },
-    };
-
     await act(async () => {
       await result.current.handleDragEvents.onDrop(
-        mockEvent,
+        {
+          preventDefault: vi.fn(),
+          dataTransfer: {
+            files: [new File(['{}'], 'data.json', { type: 'application/json' })],
+          },
+        },
         onFileLoad,
         onError
       );
@@ -112,5 +132,21 @@ describe('useFileHandler', () => {
     expect(onError).toHaveBeenCalledWith(
       'Please select a markdown (.md or .markdown) file.'
     );
+
+    vi.mocked(readFileAsText).mockRejectedValueOnce(new Error('Read failed'));
+    await act(async () => {
+      await result.current.handleDragEvents.onDrop(
+        {
+          preventDefault: vi.fn(),
+          dataTransfer: {
+            files: [new File(['x'], 'deck.md', { type: 'text/markdown' })],
+          },
+        },
+        onFileLoad,
+        onError
+      );
+    });
+
+    expect(onError).toHaveBeenCalledWith('Read failed');
   });
 });

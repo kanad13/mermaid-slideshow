@@ -3,7 +3,7 @@
  */
 import { useState } from 'react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Editor } from '../Editor';
 import { parseMermaidDiagrams } from '../../../utils/mermaidParser';
 import type { Diagram } from '../../../types/diagram';
@@ -98,7 +98,7 @@ describe('Editor', () => {
 
   it('shows an error when a non-Markdown file is chosen', async () => {
     const { container } = renderControlledEditor();
-    const input = container.querySelector('input[type="file"]');
+    const input = container.querySelector('#fileInput');
     if (!input) {
       throw new Error('file input not rendered');
     }
@@ -108,9 +108,44 @@ describe('Editor', () => {
         files: [new File(['binary'], 'photo.png', { type: 'image/png' })],
       },
     });
-    await settle();
 
-    expect(screen.getByRole('alert')).toHaveTextContent(/markdown/i);
+    expect(await screen.findByRole('alert')).toHaveTextContent(/markdown/i);
+  });
+
+  it('loads a valid Markdown file via file input and drag-and-drop with drop banner feedback', async () => {
+    const { container } = renderControlledEditor();
+    const input = container.querySelector('#fileInput');
+    if (!input) {
+      throw new Error('file input not rendered');
+    }
+
+    const selectedDeck = '# Selected\n\n```mermaid\ngraph TD\n  A --> B\n```\n';
+    fireEvent.change(input, {
+      target: {
+        files: [new File([selectedDeck], 'deck.md', { type: 'text/markdown' })],
+      },
+    });
+    expect(await screen.findByText('1 slide ready')).toBeInTheDocument();
+    expect(screen.getByRole('textbox')).toHaveValue(selectedDeck);
+
+    const dropZone = input.parentElement as HTMLElement;
+    fireEvent.dragOver(dropZone);
+    expect(screen.getByText(/drop your markdown file to load it/i)).toBeInTheDocument();
+
+    fireEvent.dragLeave(dropZone);
+    expect(
+      screen.queryByText(/drop your markdown file to load it/i)
+    ).not.toBeInTheDocument();
+
+    const droppedDeck = '# Dropped\n\n```mermaid\ngraph LR\n  X --> Y\n```\n';
+    fireEvent.drop(dropZone, {
+      dataTransfer: {
+        files: [new File([droppedDeck], 'dropped.md', { type: 'text/markdown' })],
+      },
+    });
+    await waitFor(() =>
+      expect(screen.getByRole('textbox')).toHaveValue(droppedDeck)
+    );
   });
 
   it('opens the Privacy Notice as a React dialog with accurate disclosures and closes on Escape', () => {

@@ -22,7 +22,7 @@ interface FileDropEvent extends PreventableEvent {
   };
 }
 
-type FileLoadHandler = (content: string, name: string) => void;
+type FileLoadHandler = (content: string) => void;
 type FileErrorHandler = (message: string) => void;
 
 interface DragEvents {
@@ -45,14 +45,11 @@ interface UseFileHandlerReturn {
   handleDragEvents: DragEvents;
 }
 
-const readValidatedFile = async (
-  file: File
-): Promise<{ content: string; name: string }> => {
+const readValidatedFile = async (file: File): Promise<string> => {
   if (!isValidFile(file)) {
     throw new Error('Please select a markdown (.md or .markdown) file.');
   }
-  const content = await readFileAsText(file);
-  return { content, name: file.name };
+  return readFileAsText(file);
 };
 
 export const useFileHandler = (): UseFileHandlerReturn => {
@@ -69,8 +66,8 @@ export const useFileHandler = (): UseFileHandlerReturn => {
     }
 
     try {
-      const { content, name } = await readValidatedFile(file);
-      onFileLoad(content, name);
+      const content = await readValidatedFile(file);
+      onFileLoad(content);
     } catch (error) {
       onError(
         error instanceof Error ? error.message : 'The file could not be read.'
@@ -100,8 +97,8 @@ export const useFileHandler = (): UseFileHandlerReturn => {
       }
 
       try {
-        const { content, name } = await readValidatedFile(file);
-        onFileLoad(content, name);
+        const content = await readValidatedFile(file);
+        onFileLoad(content);
       } catch (error) {
         onError(
           error instanceof Error ? error.message : 'The file could not be read.'

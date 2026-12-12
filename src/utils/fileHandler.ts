@@ -1,3 +1,6 @@
+/**
+ * Validates Markdown/plain-text uploads and reads local File objects as UTF-8 text via FileReader.
+ */
 export const isValidFile = (file: File): boolean => {
   return file.type === 'text/markdown' || 
          file.name.endsWith('.md') || 

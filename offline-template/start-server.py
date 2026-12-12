@@ -14,7 +14,6 @@ import sys
 import argparse
 from pathlib import Path
 
-# Configuration
 PORT = 3000
 # Loopback only by default, so other machines on the network cannot read the deck. Docker passes
 # --host 0.0.0.0 because a container must listen on its own interface for port publishing to work.
@@ -59,7 +58,6 @@ def main():
     # would wait for its kill timeout. Exit cleanly instead.
     signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
 
-    # Parse command line arguments
     parser = argparse.ArgumentParser(description='Mermaid Slides Offline Server')
     parser.add_argument('-p', '--port', type=int, default=PORT, 
                        help=f'Port to run the server on (default: {PORT})')
@@ -69,20 +67,17 @@ def main():
                        help='Do not automatically open browser')
     args = parser.parse_args()
 
-    # Change to the directory containing this script
     script_dir = Path(__file__).parent
     os.chdir(script_dir)
 
     print("🧜‍♀️ Mermaid Slides - Offline Server")
     print("=" * 40)
 
-    # Find available port
     port = find_available_port(args.host, args.port)
     if port is None:
         print(f"❌ Error: Could not find an available port starting from {args.port}")
         sys.exit(1)
 
-    # Set up the server
     try:
         with http.server.ThreadingHTTPServer((args.host, port), Handler) as httpd:
             shown_host = '127.0.0.1' if args.host == '0.0.0.0' else args.host
@@ -92,11 +87,9 @@ def main():
             print("\n🚀 Opening in your default browser...")
             print("💡 Press Ctrl+C to stop the server\n")
 
-            # Open browser (unless disabled)
             if not args.no_browser:
                 webbrowser.open(url)
 
-            # Start serving
             httpd.serve_forever()
 
     except KeyboardInterrupt:

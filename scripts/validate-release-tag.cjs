@@ -1,4 +1,8 @@
 #!/usr/bin/env node
+/**
+ * Release gate for GitHub Actions: verifies that a pushed `v*` tag matches `package.json` version
+ * and points to a commit reachable from `origin/main` before publishing jobs run.
+ */
 
 const { execFileSync } = require('node:child_process');
 const { appendFileSync, readFileSync } = require('node:fs');

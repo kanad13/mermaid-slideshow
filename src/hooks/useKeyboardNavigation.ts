@@ -1,3 +1,6 @@
+/**
+ * Binds presentation keyboard shortcuts (Arrow keys, Home, End, Escape) on `window` while active.
+ */
 import { useEffect } from 'react';
 
 interface UseKeyboardNavigationProps {

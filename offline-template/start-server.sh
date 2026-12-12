@@ -1,6 +1,5 @@
 #!/bin/bash
 
-# Show help if requested
 if [[ "$1" == "-h" || "$1" == "--help" ]]; then
     echo "Mermaid Slides Offline Server"
     echo "Usage: $0 [options]"

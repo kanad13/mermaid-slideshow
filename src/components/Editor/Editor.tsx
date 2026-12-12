@@ -31,7 +31,6 @@ export const Editor: React.FC<EditorProps> = ({
 }) => {
   const [fileError, setFileError] = useState<string>('');
   const hasMarkdown = markdownText.trim().length > 0;
-  // Derive slides during render because parsing is pure and synchronous; avoids effect-induced double passes.
   const diagrams = useMemo(
     () => (hasMarkdown ? parseMermaidDiagrams(markdownText) : []),
     [hasMarkdown, markdownText]

@@ -58,15 +58,12 @@ export default defineConfig(({ mode }) => ({
     rollupOptions: {
       output: {
         manualChunks: {
-          // React and core dependencies
           'react-vendor': ['react', 'react-dom'],
-          // Lucide icons
           'icons': ['lucide-react'],
-          // Mermaid will be dynamically imported and automatically chunked
         }
       }
     },
-    // Increase chunk size warning limit to reduce noise for Mermaid chunks
+    // Mermaid core and ELK chunks exceed Vite's default 500 kB warning limit.
     chunkSizeWarningLimit: 600
   },
   test: {

@@ -1,3 +1,7 @@
+/**
+ * Application entry point: mounts the React tree into `#root`, replacing the pre-hydration
+ * static summary in `index.html`.
+ */
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App.tsx'

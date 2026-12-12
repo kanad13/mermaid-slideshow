@@ -11,8 +11,7 @@ import { Diagram, DiagramType } from '../types/diagram';
 
 const FENCE_OPEN = /^ {0,3}(`{3,}|~{3,})\s*([^`\s]*)[^`]*$/;
 const HEADING = /^ {0,3}#{1,6}\s+(.+?)(?:\s+#+)?\s*$/;
-// Destinations stop at the first `)`; balanced parentheses are a recorded backlog item.
-// Unencoded spaces stay part of the destination because earlier releases accepted them.
+// Stop destinations at the first `)` and permit unencoded spaces in local file paths.
 const IMAGE = /!\[([^\]]*)\]\(([^)]+?)(?:\s+"[^"]*")?\)/g;
 
 const isFenceClose = (line: string, fence: string): boolean => {

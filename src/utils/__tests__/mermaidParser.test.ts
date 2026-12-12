@@ -1,3 +1,7 @@
+/**
+ * Verifies Markdown slide extraction (fences, headings, images, Windows line endings, quoted
+ * code blocks) and diagram-type classification in mermaidParser.
+ */
 import { describe, it, expect } from 'vitest';
 import { parseMermaidDiagrams, getDiagramType } from '../mermaidParser';
 

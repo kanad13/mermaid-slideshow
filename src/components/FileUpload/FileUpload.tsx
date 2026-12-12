@@ -7,7 +7,7 @@ import { useFileHandler } from '../../hooks/useFileHandler';
 import { ActionButtons } from './ActionButtons';
 
 interface FileUploadProps {
-  onFileLoad: (content: string, name: string) => void;
+  onFileLoad: (content: string) => void;
   onFileError: (message: string) => void;
   onLoadSample: () => void;
   onViewDiagrams: () => void;

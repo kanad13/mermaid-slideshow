@@ -51,7 +51,6 @@ export const ViewerHeader = ({
   // Pause idle hiding while a header popover or export is active so open controls stay reachable.
   const { isVisible } = useAutoHide({
     timeout: autoHideEnabled && !hasOpenMenu ? 2000 : 0,
-    initiallyVisible: true,
   });
 
   const isHidden = autoHideEnabled && !hasOpenMenu && !isVisible;

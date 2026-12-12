@@ -2,7 +2,6 @@
 echo 🧜‍♀️ Mermaid Slides - Starting Server...
 echo.
 
-REM Show help if requested
 if "%1"=="-h" goto help
 if "%1"=="--help" goto help
 goto main
@@ -25,7 +24,6 @@ exit /b 0
 :main
 echo Checking for Python 3...
 
-REM Check for Python 3
 python --version >nul 2>&1
 if %errorlevel% == 0 (
     echo ✅ Found Python, starting server...
@@ -33,7 +31,6 @@ if %errorlevel% == 0 (
     goto end
 )
 
-REM Check for py launcher (Python 3)
 py -3 --version >nul 2>&1
 if %errorlevel% == 0 (
     echo ✅ Found Python 3 via py launcher, starting server...
@@ -41,7 +38,6 @@ if %errorlevel% == 0 (
     goto end
 )
 
-REM Check for Node.js
 node --version >nul 2>&1
 if %errorlevel% == 0 (
     echo ✅ Found Node.js, starting server...

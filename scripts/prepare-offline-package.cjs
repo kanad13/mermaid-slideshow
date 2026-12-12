@@ -12,8 +12,7 @@ const sourceDir = path.join(__dirname, '..');
 const templateDir = path.join(sourceDir, 'offline-template');
 const offlineDir = path.join(sourceDir, 'offline-package');
 
-// Vite already copies `public/` (icons, previews, examples, test fixtures) into `offline-package/`.
-// Only the standalone launchers and offline README live outside `public/` so they never ship in `dist/`.
+// Keep standalone launchers and offline README in offline-template/ so Vite excludes them from dist/.
 const filesToCopy = [
   'start-server.py',
   'start-server.js',
