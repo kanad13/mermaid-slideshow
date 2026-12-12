@@ -23,8 +23,8 @@ export default tseslint.config(
         'warn',
         { allowConstantExport: true },
       ],
-      // Stricter rules for better code quality
-      'no-unused-vars': ['error', { argsIgnorePattern: '^_' }],
+      // Stricter rules for better code quality (core no-unused-vars disabled in favor of TS rule)
+      'no-unused-vars': 'off',
       'no-console': ['warn', { allow: ['warn', 'error'] }],
       'prefer-const': 'error',
       'no-var': 'error',

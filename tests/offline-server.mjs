@@ -7,6 +7,7 @@ import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import {
   copyFileSync,
+  existsSync,
   mkdirSync,
   mkdtempSync,
   rmSync,
@@ -227,5 +228,21 @@ test('the Node launcher answers malformed, missing, and directory paths with exa
   } finally {
     server.kill();
     rmSync(workspace, { recursive: true, force: true });
+  }
+});
+
+test('offline-template provides every platform launcher and its README', () => {
+  for (const file of [
+    'start-server.js',
+    'start-server.py',
+    'start-server.sh',
+    'start-server.bat',
+    'README.md',
+  ]) {
+    assert.equal(
+      existsSync(join(repositoryRoot, 'offline-template', file)),
+      true,
+      `missing offline-template/${file}`
+    );
   }
 });

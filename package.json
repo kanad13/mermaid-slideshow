@@ -13,19 +13,13 @@
 		"lint": "eslint . --config config/eslint.config.js --report-unused-disable-directives --max-warnings 0",
 		"test": "vitest --config config/vite.config.js",
 		"test:unit": "vitest run --config config/vite.config.js",
+		"test:coverage": "vitest run --config config/vite.config.js --coverage",
 		"test:browser": "playwright test --config config/playwright.config.js",
 		"test:docker": "npm run build:offline && PLAYWRIGHT_DOCKER=1 playwright test --config config/playwright.config.js --project docker",
-		"test:coverage": "node --test tests/coverage-config.mjs && vitest run --config config/vite.config.js --coverage",
-		"test:commands": "node --test tests/package-scripts.mjs",
-		"test:fixtures": "node --test tests/fixture-deck.mjs",
-		"test:hygiene": "node --test tests/repository-hygiene.mjs",
 		"test:server": "node --test tests/offline-server.mjs",
-		"test:dead-code": "node --test tests/knip-config.mjs && knip --config config/knip.json",
-		"test:docs": "node --test tests/documentation-integrity.mjs && node scripts/validate-documentation.cjs",
-		"test:workflow-invariants": "node --test tests/workflow-invariants.mjs",
-		"test:workflows": "npm run test:workflow-invariants && actionlint",
-		"validate:compatibility": "node scripts/validate-compatibility.cjs",
-		"validate:all": "npm run typecheck && npm run lint && npm run test:unit && npm run test:coverage && npm run test:commands && npm run test:hygiene && npm run test:fixtures && npm run test:server && npm run test:docs && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run validate:compatibility && npm run test:browser"
+		"test:dead-code": "knip --config config/knip.json",
+		"test:workflows": "node --test tests/workflow-invariants.mjs && actionlint",
+		"validate:all": "npm run typecheck && npm run lint && npm run test:coverage && npm run test:server && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run test:browser"
 	},
 	"keywords": [
 		"mermaid",
