@@ -29,7 +29,7 @@ export const KeyboardShortcutsHelp = ({ currentIndex }: KeyboardShortcutsHelpPro
             : 'pointer-events-none translate-y-2 opacity-0'
         }`}
       >
-        ← → ↑ ↓ Navigate • ESC Exit
+        ← → ↑ ↓ · Home / End · ESC Exit
       </div>
     </div>
   );

@@ -10,4 +10,4 @@ export interface Diagram {
   title?: string; // For preceding markdown headers
 }
 
-export type DiagramType = 'sequence' | 'er' | 'flowchart' | 'diagram' | 'gantt' | 'pie' | 'git' | 'class' | 'state' | 'image';
+export type DiagramType = 'sequence' | 'er' | 'flowchart' | 'diagram' | 'gantt' | 'pie' | 'git' | 'class' | 'state' | 'mindmap' | 'image';

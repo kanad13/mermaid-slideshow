@@ -113,7 +113,7 @@ function resolveSiteUrl(sitePath, depth, isRelativeBase) {
     return `/${normalized}`;
   }
   const prefix = depth === 0 ? './' : '../'.repeat(depth);
-  if (!normalized || normalized.startsWith('?')) {
+  if (!normalized || normalized.startsWith('?') || normalized.startsWith('#')) {
     return `${prefix}index.html${normalized}`;
   }
   return `${prefix}${normalized}`;
@@ -466,9 +466,9 @@ function renderNavbar(depth, isRelativeBase, activeGuides) {
       <span class="text-sm font-semibold tracking-tight text-slate-900 dark:text-slate-100">Mermaid Slides</span>
     </a>
     <nav aria-label="Primary" class="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-medium text-slate-600 dark:text-slate-400">
-      <a href="${escapeHtml(homeHref)}" class="transition-colors hover:text-slate-900 dark:hover:text-slate-100">Open app</a>
+      <a href="${escapeHtml(homeHref)}" class="transition-colors hover:text-slate-900 dark:hover:text-slate-100">Open App</a>
       <a href="${escapeHtml(guidesHref)}" class="${guidesClass}">Guides</a>
-      <a href="${REPOSITORY_URL}" target="_blank" rel="noopener noreferrer" class="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">GitHub</a>
+      <a href="${REPOSITORY_URL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"><span>GitHub</span><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a>
     </nav>
   </div>
 </div>`;
@@ -477,6 +477,7 @@ function renderNavbar(depth, isRelativeBase, activeGuides) {
 function renderFooter(depth, isRelativeBase) {
   const homeHref = resolveSiteUrl('/', depth, isRelativeBase);
   const guidesHref = resolveSiteUrl('/guides/', depth, isRelativeBase);
+  const legalHref = resolveSiteUrl('/#legal', depth, isRelativeBase);
   return `
 <footer class="mt-20 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
   <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
@@ -486,6 +487,7 @@ function renderFooter(depth, isRelativeBase) {
     <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
       <a href="${escapeHtml(homeHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Open App</a>
       <a href="${escapeHtml(guidesHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">All Guides</a>
+      <a href="${escapeHtml(legalHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Privacy &amp; Legal</a>
       <a href="${REPOSITORY_URL}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">GitHub Repository</a>
       <a href="${REPOSITORY_URL}/releases/latest" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Releases</a>
     </div>

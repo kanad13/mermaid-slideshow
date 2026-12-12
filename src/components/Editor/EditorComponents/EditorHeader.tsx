@@ -3,9 +3,10 @@
  *
  * Keeps the sticky top bar as a direct sibling of the hero `<header>` so `position: sticky` stays
  * pinned across the full landing page scroll while `<header>` (banner) retains the hero headline
- * and PDF/PowerPoint export messaging without mounting a duplicate export menu.
+ * and PDF/PowerPoint export messaging without mounting a duplicate export menu. Guide links open
+ * in a new tab so clicking documentation never discards unsaved in-memory Markdown.
  */
-import { ArrowDown, Play, Presentation } from 'lucide-react';
+import { BookOpen, ExternalLink, Play, Presentation } from 'lucide-react';
 
 interface EditorHeaderProps {
   onTryDemo?: () => void;
@@ -53,19 +54,27 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
                 {item.label}
               </a>
             ))}
+            <span
+              aria-hidden="true"
+              className="hidden h-3.5 w-px bg-slate-200 sm:inline-block dark:bg-slate-800"
+            />
             <a
               href="guides/"
-              className="transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-100"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-100"
             >
-              Guides
+              <span>Guides</span>
+              <ExternalLink size={11} aria-hidden="true" />
             </a>
             <a
               href="https://github.com/kanad13/mermaid-slideshow"
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+              className="inline-flex items-center gap-1 rounded-md border border-slate-200 bg-slate-50 px-2.5 py-1 text-slate-700 transition-colors hover:border-slate-300 hover:bg-slate-100 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
             >
-              GitHub
+              <span>GitHub</span>
+              <ExternalLink size={11} aria-hidden="true" />
             </a>
           </nav>
         </div>
@@ -97,11 +106,14 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
             </button>
           )}
           <a
-            href="#showcase"
+            href="guides/"
+            target="_blank"
+            rel="noopener noreferrer"
             className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:bg-slate-50 hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
-            <span>See Preview</span>
-            <ArrowDown size={14} aria-hidden="true" />
+            <BookOpen size={14} aria-hidden="true" />
+            <span>Read Guides</span>
+            <ExternalLink size={12} aria-hidden="true" className="text-slate-400 dark:text-slate-500" />
           </a>
         </div>
       </header>

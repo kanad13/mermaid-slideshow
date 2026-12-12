@@ -242,6 +242,21 @@ describe('Editor', () => {
       'https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow'
     );
     expect(
+      screen.getByRole('link', { name: /offline zip guide/i })
+    ).toHaveAttribute('href', 'guides/offline-and-docker/#option-1-offline-zip-package');
+    expect(
+      screen.getByRole('link', { name: /docker guide/i })
+    ).toHaveAttribute('href', 'guides/offline-and-docker/#option-2-non-root-docker-container');
+
+    // Every guide link on the landing page opens in a new tab so exploring docs never wipes unsaved Markdown.
+    const guideLinks = [...container.querySelectorAll<HTMLAnchorElement>('a[href*="guides/"]')];
+    expect(guideLinks.length).toBeGreaterThanOrEqual(11);
+    for (const link of guideLinks) {
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+
+    expect(
       screen.getByRole('link', { name: 'Lightweight Markdown Preview' })
     ).toHaveAttribute(
       'href',
@@ -279,7 +294,7 @@ describe('Editor', () => {
     );
   });
 
-  it('launches the 9-slide sample slideshow in one click from Try Live Demo', () => {
+  it('launches the 6-slide benefit-driven sample slideshow in one click from Try Live Demo', () => {
     const onViewDiagrams = vi.fn();
     renderControlledEditor(onViewDiagrams);
 
@@ -287,7 +302,16 @@ describe('Editor', () => {
 
     expect(onViewDiagrams).toHaveBeenCalledTimes(1);
     const slides = onViewDiagrams.mock.calls[0][0] as Diagram[];
-    expect(slides).toHaveLength(9);
+    expect(slides).toHaveLength(6);
+    expect(slides.map((slide) => slide.type)).toEqual([
+      'flowchart',
+      'sequence',
+      'image',
+      'mindmap',
+      'git',
+      'flowchart',
+    ]);
+    expect(slides[2].src).toBe('examples/assets/sample-portrait.jpg');
   });
 
   it('renders the visual showcase, workflow, capabilities, and FAQ sections', () => {
@@ -323,7 +347,7 @@ describe('Editor', () => {
     expect(screen.getByText('1 slide ready')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /load sample/i }));
-    expect(screen.getByText('9 slides ready')).toBeInTheDocument();
+    expect(screen.getByText('6 slides ready')).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('button', { name: /clear input/i }));
     expect(screen.queryByText(/slides? ready/i)).not.toBeInTheDocument();

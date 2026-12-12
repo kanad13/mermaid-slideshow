@@ -63,7 +63,7 @@ flowchart LR
 
 ## Captured UI preview
 
-![Dashboard screenshot](examples/assets/673×1024-pixels.jpg)
+![Sample portrait photo](examples/assets/sample-portrait.jpg)
 ````
 
 ## Layout, security, and export behavior

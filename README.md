@@ -22,7 +22,7 @@ Mermaid Slides reads your existing Markdown files and turns every fenced Mermaid
   - Each fenced `mermaid` block and each Markdown image becomes one slide.
   - The nearest preceding heading becomes the slide title. Prose stays out of the slides.
 - **Presentation viewer:**
-  - Present full-screen in desktop browsers with keyboard navigation (`←`, `→`, `Home`, `End`, `ESC`).
+  - Present full-screen in desktop browsers with keyboard navigation (`←`, `→`, `↑`, `↓`, `Home`, `End`, `ESC`).
   - Switch to the thumbnail grid to inspect all slides and jump directly to any slide.
   - Toggle slide titles or auto-hide the header bar while presenting.
 - **Mermaid 12 rendering and themes:**
@@ -40,7 +40,7 @@ Mermaid Slides reads your existing Markdown files and turns every fenced Mermaid
   <source media="(prefers-color-scheme: dark)" srcset="public/previews/grid-dark.png" />
   <source media="(prefers-color-scheme: light)" srcset="public/previews/grid-light.png" />
   <img
-    alt="Mermaid Slides thumbnail grid overview showing nine rendered diagram and image slides"
+    alt="Mermaid Slides thumbnail grid overview showing six rendered diagram and image slides"
     src="public/previews/grid-light.png"
   />
 </picture>
@@ -102,9 +102,9 @@ sequenceDiagram
     Server-->>Browser: Return the page
 ```
 
-## Architecture image
+## Sample image
 
-![Architecture](examples/assets/673×1024-pixels.jpg)
+![Flowering plant growing in sand](examples/assets/sample-portrait.jpg)
 ````
 
 - **Parsing rules:**

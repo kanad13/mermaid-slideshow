@@ -46,7 +46,7 @@ export const ActionButtons = ({
             className="text-emerald-600 dark:text-emerald-400"
             aria-hidden="true"
           />
-          <span>Load Sample</span>
+          <span>Load Sample Markdown</span>
         </button>
 
         <button

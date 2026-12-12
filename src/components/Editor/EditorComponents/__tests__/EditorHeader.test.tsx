@@ -36,11 +36,21 @@ describe('EditorHeader', () => {
       '#vscode-extensions'
     );
     expect(within(nav).getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '#faq');
-    expect(within(nav).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', 'guides/');
+    const guidesNavLink = within(nav).getByRole('link', { name: 'Guides' });
+    expect(guidesNavLink).toHaveAttribute('href', 'guides/');
+    expect(guidesNavLink).toHaveAttribute('target', '_blank');
+    expect(guidesNavLink).toHaveAttribute('rel', 'noopener noreferrer');
     expect(within(nav).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/kanad13/mermaid-slideshow'
     );
+
+    const header = screen.getByRole('banner');
+    const heroGuidesLink = within(header).getByRole('link', { name: /read guides/i });
+    expect(heroGuidesLink).toHaveAttribute('href', 'guides/');
+    expect(heroGuidesLink).toHaveAttribute('target', '_blank');
+    expect(heroGuidesLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(within(header).queryByRole('link', { name: /see preview/i })).not.toBeInTheDocument();
   });
 
   it('invokes onTryDemo when the one-click demo button is clicked', () => {

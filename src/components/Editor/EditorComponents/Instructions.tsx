@@ -3,6 +3,7 @@
  *
  * Uses local bundled preview images inside <picture> elements so light/dark previews adapt via
  * prefers-color-scheme without scripts or external requests across web, offline, and Docker builds.
+ * Guide links open in a new tab so exploring docs never clears unsaved Markdown in memory.
  * Offline channels (#run-offline) stay separate from companion VS Code extensions (#vscode-extensions)
  * because the extensions live in separate repositories and do not export PDF or PowerPoint.
  * FAQ entries mirror the FAQPage JSON-LD in index.html.
@@ -14,12 +15,12 @@ import {
   Container,
   Download,
   ExternalLink,
+  FileCode2,
   FileDown,
   FileText,
   HardDrive,
+  Image as ImageIcon,
   Layers,
-  MoonStar,
-  ShieldAlert,
   ShieldCheck,
 } from 'lucide-react';
 
@@ -66,9 +67,9 @@ const CAPABILITIES = [
   {
     icon: Layers,
     tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
-    title: 'Mermaid 12 with ELK layout',
+    title: 'Mermaid 12, ELK & frontmatter',
     description:
-      'Renders flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, and gitGraph diagrams, and keeps per-diagram YAML frontmatter settings.',
+      'Renders Mermaid 12 diagrams with ELK layout, adapts to your OS light or dark theme automatically while keeping exports light, and honors per-diagram YAML frontmatter.',
     guideHref: 'guides/mermaid-12-elk-and-frontmatter/',
     guideLabel: 'Mermaid 12 & frontmatter guide',
   },
@@ -82,20 +83,20 @@ const CAPABILITIES = [
     guideLabel: 'Offline & privacy guide',
   },
   {
-    icon: MoonStar,
+    icon: ImageIcon,
     tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'Markdown docs and images',
+    title: 'Markdown images as slides',
     description:
-      'Extracts fenced Mermaid blocks and Markdown images in document order. Matches your OS light or dark theme automatically, and keeps exports light.',
+      'Extracts Markdown images alongside Mermaid diagrams in document order, fits portrait and landscape images inside the viewport, and includes them in exports.',
     guideHref: 'guides/markdown-images-to-slides/',
     guideLabel: 'Markdown images guide',
   },
   {
-    icon: ShieldAlert,
+    icon: FileCode2,
     tint: 'bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400',
-    title: 'Strict security and error isolation',
+    title: 'Markdown docs straight to slides',
     description:
-      'Runs Mermaid in strict mode and isolates syntax or broken-image failures on their own card so the rest of the deck still works.',
+      'Keeps surrounding prose untouched while extracting fenced Mermaid blocks. Runs Mermaid in strict mode and isolates syntax or image errors to their own card.',
     guideHref: 'guides/markdown-to-slides/',
     guideLabel: 'Markdown-to-slides guide',
   },
@@ -176,12 +177,11 @@ export const Instructions = () => {
             id="showcase-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            From Markdown diagrams to slides, PDF, and PowerPoint
+            Full-screen viewer and slide grid overview
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Keep Mermaid diagrams and images in your existing Markdown files. This app extracts each
-            one into a slide you can present full-screen or export as a 16:9 vector PDF or .pptx
-            deck.
+            Present one slide at a time with keyboard controls or scan the entire deck in a
+            thumbnail grid before exporting to PDF or PowerPoint.
           </p>
         </div>
 
@@ -228,7 +228,7 @@ export const Instructions = () => {
               <source media="(prefers-color-scheme: dark)" srcSet="previews/grid-dark.png" />
               <img
                 src="previews/grid-light.png"
-                alt="Mermaid Slides grid overview displaying nine rendered diagram and image slide thumbnails"
+                alt="Mermaid Slides grid overview displaying six rendered diagram and image slide thumbnails"
                 width={1280}
                 height={760}
                 loading="lazy"
@@ -293,7 +293,7 @@ export const Instructions = () => {
             id="features-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Built for Mermaid slides, PDF, and PowerPoint export
+            Built for Markdown-first technical decks
           </h2>
         </div>
 
@@ -322,10 +322,12 @@ export const Instructions = () => {
                 <div className="mt-4">
                   <a
                     href={feature.guideHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
                     className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
                   >
                     <span>{feature.guideLabel}</span>
-                    <span aria-hidden="true">&rarr;</span>
+                    <ExternalLink size={12} aria-hidden="true" />
                   </a>
                 </div>
               </article>
@@ -381,15 +383,17 @@ export const Instructions = () => {
               >
                 <Download size={14} aria-hidden="true" />
                 <span>Download offline package</span>
+                <ExternalLink size={12} aria-hidden="true" />
               </a>
               <a
-                href="https://github.com/kanad13/mermaid-slideshow#offline-package"
+                href="guides/offline-and-docker/#option-1-offline-zip-package"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <BookOpen size={14} aria-hidden="true" />
-                <span>Launcher guide</span>
+                <span>Offline zip guide</span>
+                <ExternalLink size={12} aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -419,13 +423,17 @@ export const Instructions = () => {
               >
                 <Container size={14} aria-hidden="true" />
                 <span>Docker image</span>
+                <ExternalLink size={12} aria-hidden="true" />
               </a>
               <a
-                href="guides/offline-and-docker/"
+                href="guides/offline-and-docker/#option-2-non-root-docker-container"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <BookOpen size={14} aria-hidden="true" />
-                <span>Offline &amp; Docker guide</span>
+                <span>Docker guide</span>
+                <ExternalLink size={12} aria-hidden="true" />
               </a>
             </div>
           </div>

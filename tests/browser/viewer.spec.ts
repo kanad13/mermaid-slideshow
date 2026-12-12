@@ -232,13 +232,14 @@ test('renders the bundled sample deck without errors or outside requests', async
   await page.getByRole('button', { name: /grid/i }).click();
   await waitForSlidesToSettle(page);
 
-  // Eight diagram slides and one bundled image slide; a broken diagram or a remote image fails here.
-  await expect(page.locator('[data-slide-state]')).toHaveCount(9);
+  // Five Mermaid diagram slides and one bundled image slide on Slide 3; any broken diagram or remote request fails here.
+  await expect(page.locator('[data-slide-state]')).toHaveCount(6);
   await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
-  await expect(page.locator('.slide-svg > svg')).toHaveCount(8);
+  await expect(page.locator('.slide-svg > svg')).toHaveCount(5);
 
-  // Portrait photo (673x1024) on Slide 9 must fit completely inside the desktop viewport.
-  await page.getByRole('button').filter({ hasText: /^Images are slides too/ }).click();
+  // Portrait photo (673x1024) on Slide 3 must fit completely inside the desktop viewport.
+  await page.getByRole('button').filter({ hasText: /^Mix Markdown images alongside diagrams/ }).click();
+  await expect(page.getByText('3 of 6')).toBeVisible();
   const sampleImage = page.getByAltText('Flowering plant growing in sand');
   await expect(sampleImage).toBeVisible();
   await expect

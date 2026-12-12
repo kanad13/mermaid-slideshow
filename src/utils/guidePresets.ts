@@ -104,7 +104,7 @@ flowchart LR
 
 ## Bundled portrait image fits the viewport
 
-![Flowering plant growing in sand](examples/assets/673×1024-pixels.jpg)`,
+![Flowering plant growing in sand](examples/assets/sample-portrait.jpg)`,
 
   frontmatter: `# Default Mermaid 12 layout with ELK
 

@@ -20,7 +20,7 @@ describe('KeyboardShortcutsHelp', () => {
   it('renders navigation hints initially and auto-hides after 3 seconds', () => {
     render(<KeyboardShortcutsHelp currentIndex={0} />);
 
-    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
+    const hint = screen.getByText('← → ↑ ↓ · Home / End · ESC Exit');
     expect(hint).toHaveClass('opacity-100');
 
     act(() => {
@@ -32,7 +32,7 @@ describe('KeyboardShortcutsHelp', () => {
 
   it('reappears on slide change and auto-hides again after 3 seconds', () => {
     const { rerender } = render(<KeyboardShortcutsHelp currentIndex={0} />);
-    const hint = screen.getByText('← → ↑ ↓ Navigate • ESC Exit');
+    const hint = screen.getByText('← → ↑ ↓ · Home / End · ESC Exit');
 
     act(() => {
       vi.advanceTimersByTime(3000);

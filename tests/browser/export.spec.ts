@@ -258,4 +258,39 @@ test.describe('PowerPoint export', () => {
     }, flowchartPng.toString('base64'));
     expect(labelBackgroundPixels).toBeGreaterThan(1_000);
   });
+
+  test('exports the 6-slide built-in sample deck (ELK, sequence, image, mindmap, git, handDrawn) with zero error slides', async ({
+    page,
+    externalRequests,
+  }, testInfo) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /try live demo/i }).click();
+
+    const download = page.waitForEvent('download', { timeout: 60_000 });
+    await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();
+    await page.getByRole('menuitem', { name: /PowerPoint/ }).click();
+    const file = await download;
+    expect(file.suggestedFilename()).toBe('mermaid-slides.pptx');
+
+    const pptxPath = testInfo.outputPath('sample-deck.pptx');
+    await file.saveAs(pptxPath);
+
+    const entries = run('unzip', ['-Z1', pptxPath]).split('\n');
+    const slides = entries.filter((entry) => /^ppt\/slides\/slide\d+\.xml$/.test(entry));
+    const pictures = entries.filter((entry) => /^ppt\/media\/.+\.png$/.test(entry));
+    expect(slides).toHaveLength(6);
+    expect(pictures).toHaveLength(6);
+
+    for (let i = 1; i <= 6; i++) {
+      const xml = decodeXmlText(run('unzip', ['-p', pptxPath, `ppt/slides/slide${i}.xml`]));
+      expect(xml, `sample slide ${i} should not export as an error card`).not.toContain(
+        'Error rendering diagram'
+      );
+      expect(xml, `sample slide ${i} should not export as a broken image`).not.toContain(
+        'Error loading image'
+      );
+    }
+
+    expect(externalRequests).toEqual([]);
+  });
 });

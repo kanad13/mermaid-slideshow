@@ -96,7 +96,7 @@ describe('App', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'Each Mermaid block and each image becomes one slide',
+        name: 'One Markdown file becomes slides, PDF, and PowerPoint',
       })
     ).toBeInTheDocument();
     await waitFor(() =>
@@ -106,7 +106,7 @@ describe('App', () => {
     fireEvent.click(screen.getByRole('button', { name: /back to editor/i }));
 
     expect(screen.getByRole('textbox')).not.toHaveValue('');
-    expect(screen.getByText('9 slides ready')).toBeInTheDocument();
+    expect(screen.getByText('6 slides ready')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
   });
 });

@@ -168,7 +168,7 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
   expect(externalRequests).toEqual([]);
 });
 
-test('launches the 9-slide demo in one click and returns to editable sample Markdown on Escape', async ({
+test('launches the 6-slide demo in one click and returns to editable sample Markdown on Escape', async ({
   page,
   externalRequests,
 }) => {
@@ -179,12 +179,44 @@ test('launches the 9-slide demo in one click and returns to editable sample Mark
 
   await page.getByRole('button', { name: /grid/i }).click();
   await waitForSlidesToSettle(page);
-  await expect(page.locator('[data-slide-state]')).toHaveCount(9);
+  await expect(page.locator('[data-slide-state]')).toHaveCount(6);
   await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
 
   await page.keyboard.press('Escape');
-  await expect(page.getByText('9 slides ready')).toBeVisible();
+  await expect(page.getByText('6 slides ready')).toBeVisible();
   await expect(page.getByRole('textbox')).not.toHaveValue('');
+  expect(externalRequests).toEqual([]);
+});
+
+test('opens landing-page guide links in a new tab without discarding unsaved editor Markdown', async ({
+  page,
+  externalRequests,
+}) => {
+  await page.goto('/');
+
+  const unsavedMarkdown = '# Unsaved draft\n\n```mermaid\nflowchart LR\n  A --> B\n```\n';
+  await page.getByRole('textbox').fill(unsavedMarkdown);
+  await expect(page.getByText('1 slide ready')).toBeVisible();
+
+  const guideLinks = page.locator('a[href*="guides/"]');
+  const guideCount = await guideLinks.count();
+  expect(guideCount).toBeGreaterThanOrEqual(11);
+  for (let i = 0; i < guideCount; i++) {
+    await expect(guideLinks.nth(i)).toHaveAttribute('target', '_blank');
+    await expect(guideLinks.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');
+  }
+
+  const popupPromise = page.waitForEvent('popup');
+  await page.getByRole('link', { name: /offline zip guide/i }).click();
+  const popup = await popupPromise;
+  await popup.waitForLoadState('domcontentloaded');
+  expect(popup.url()).toContain('guides/offline-and-docker/#option-1-offline-zip-package');
+  await expect(popup.locator('#option-1-offline-zip-package')).toBeVisible();
+  await popup.close();
+
+  // Returning to the original tab preserves the unsaved in-memory Markdown intact.
+  await expect(page.getByRole('textbox')).toHaveValue(unsavedMarkdown);
+  await expect(page.getByText('1 slide ready')).toBeVisible();
   expect(externalRequests).toEqual([]);
 });
 

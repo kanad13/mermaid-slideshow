@@ -46,6 +46,11 @@ test('serves the /guides/ hub with all six guides, strict CSP, and zero overflow
     () => document.documentElement.scrollWidth > window.innerWidth
   );
   expect(overflow).toBe(false);
+
+  const privacyFooterLink = page.getByRole('link', { name: 'Privacy & Legal' });
+  await expect(privacyFooterLink).toBeVisible();
+  await privacyFooterLink.click();
+  await expect(page.locator('#legal')).toBeVisible();
   expect(externalRequests).toEqual([]);
 });
 

@@ -201,6 +201,10 @@ graph TD
       expect(getDiagramType('gitGraph\n  commit')).toBe('git');
     });
 
+    it('classifies mindmap diagrams', () => {
+      expect(getDiagramType('mindmap\n  root((Mermaid Slides))')).toBe('mindmap');
+    });
+
     it('classifies the flowchart keyword', () => {
       expect(getDiagramType('flowchart LR\n  A --> B')).toBe('flowchart');
     });

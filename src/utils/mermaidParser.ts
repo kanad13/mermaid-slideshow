@@ -90,6 +90,7 @@ const DECLARATIONS: ReadonlyArray<[RegExp, DiagramType]> = [
   [/^gitGraph\b/, 'git'],
   [/^classDiagram\b/, 'class'],
   [/^stateDiagram\b/, 'state'],
+  [/^mindmap\b/, 'mindmap'],
 ];
 
 /** Classifies a diagram by its declaration line, after optional front matter, directives, and comments. */

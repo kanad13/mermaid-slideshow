@@ -4,6 +4,17 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Redesigned the built-in sample deck into a 6-slide benefit-focused narrative demonstrating five Mermaid 12 diagram types (ELK flowchart, sequence, mindmap, gitGraph, and hand-drawn YAML frontmatter flowchart) plus an early bundled portrait image on Slide 3, removing redundant Mermaid `title:` frontmatter and fitting all six slides cleanly in the 2x3 Grid View preview.
+- Added `mindmap` diagram-type classification in `mermaidParser.ts` so Grid View badges mindmap slides accurately, and renamed the bundled portrait asset to `examples/assets/sample-portrait.jpg`.
+- Updated the landing page hero, toolbar, feature cards, `#run-offline` links, section headings, viewer keyboard shortcut pill (`← → ↑ ↓ · Home / End · ESC Exit`), and static guide footers for consistency, and regenerated light/dark viewer, grid, and Open Graph preview images.
+
+### Fixed
+
+- Opened all landing-page guide links in a new tab (`target="_blank" rel="noopener noreferrer"`) so reading documentation never discards unsaved in-memory Markdown.
+- Pointed both `#run-offline` cards (`Offline zip guide` and `Docker guide`) to their on-site `/guides/offline-and-docker/` section anchors instead of sending offline-zip readers off-site to the GitHub README, and added a `Privacy & Legal` link to static guide footers.
+
 ## [1.9.0] - 2026-12-12
 
 ### Added

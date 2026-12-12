@@ -11,7 +11,7 @@
   - Headings, images, and Mermaid blocks quoted inside other fenced code blocks stay literal text.
 - **Viewer and rendering:**
   - Renders diagrams with Mermaid 12 and ELK layout, honoring per-diagram YAML frontmatter settings.
-  - Supports keyboard navigation (`ArrowLeft`, `ArrowRight`, `Home`, `End`, `Escape`), a thumbnail grid overview, toggleable slide titles, and an optional auto-hiding header.
+  - Supports keyboard navigation (`ArrowLeft`, `ArrowRight`, `ArrowUp`, `ArrowDown`, `Home`, `End`, `Escape`), a thumbnail grid overview, toggleable slide titles, and an optional auto-hiding header.
   - Matches the OS light or dark color scheme via `prefers-color-scheme` without a manual toggle or browser storage.
   - Runs Mermaid with `securityLevel: 'strict'` and isolates syntax or image failures to individual error cards.
 - **Exports:**
