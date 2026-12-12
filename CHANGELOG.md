@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.9.0] - 2026-12-12
+
 ### Added
 
 - Added a static, zero-JavaScript `/guides/` documentation hub and six workflow guides generated from `content/guides/*.md` across web, offline zip, and Docker builds: PowerPoint (`.pptx` / PPT) export, 16:9 vector PDF export, Markdown-to-slides authoring, mixed Markdown images and diagrams, Mermaid 12 ELK and YAML frontmatter configuration, and offline/Docker self-hosting.
