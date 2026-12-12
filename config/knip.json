@@ -9,7 +9,7 @@
     "src/**/*.{ts,tsx}",
     "src/**/*.css",
     "config/**/*.js",
-    "scripts/**/*.{cjs,js}",
+    "scripts/**/*.{cjs,js,mjs}",
     "tests/**/*.mjs"
   ],
   "ignoreBinaries": [

@@ -60,15 +60,25 @@ const mimeTypes = {
 
 const ROOT = path.resolve(__dirname);
 
-// Maps a request URL to a file inside ROOT, or returns null. Query strings are ignored, and decoded
-// paths that resolve outside ROOT (for example "/..%2f") are refused.
+// Maps a request URL to a file inside ROOT, or returns null. Query strings are ignored, directories
+// resolve to their index.html when present, and decoded paths outside ROOT (for example "/..%2f")
+// are refused.
 function resolveRequestPath(requestUrl) {
     const pathname = decodeURIComponent(new URL(requestUrl, 'http://localhost').pathname);
     if (pathname.includes('\0')) {
         return null;
     }
-    const filePath = path.resolve(ROOT, `.${path.sep}${pathname === '/' ? 'index.html' : pathname}`);
-    return filePath.startsWith(ROOT + path.sep) ? filePath : null;
+    let filePath = path.resolve(ROOT, `.${path.sep}${pathname === '/' ? 'index.html' : pathname}`);
+    if (!filePath.startsWith(ROOT + path.sep)) {
+        return null;
+    }
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+        filePath = path.join(filePath, 'index.html');
+        if (!filePath.startsWith(ROOT + path.sep)) {
+            return null;
+        }
+    }
+    return filePath;
 }
 
 const server = http.createServer((req, res) => {

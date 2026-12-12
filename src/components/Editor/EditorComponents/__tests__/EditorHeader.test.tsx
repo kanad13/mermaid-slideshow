@@ -36,6 +36,7 @@ describe('EditorHeader', () => {
       '#vscode-extensions'
     );
     expect(within(nav).getByRole('link', { name: 'FAQ' })).toHaveAttribute('href', '#faq');
+    expect(within(nav).getByRole('link', { name: 'Guides' })).toHaveAttribute('href', 'guides/');
     expect(within(nav).getByRole('link', { name: 'GitHub' })).toHaveAttribute(
       'href',
       'https://github.com/kanad13/mermaid-slideshow'

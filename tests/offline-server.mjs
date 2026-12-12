@@ -109,6 +109,7 @@ for (const launcher of LAUNCHERS) {
         workspace = mkdtempSync(join(tmpdir(), 'mermaid-slides-server-'));
         const packageRoot = join(workspace, 'package');
         mkdirSync(join(packageRoot, 'assets'), { recursive: true });
+        mkdirSync(join(packageRoot, 'guides'), { recursive: true });
         copyFileSync(
           join(repositoryRoot, 'offline-template', launcher.file),
           join(packageRoot, launcher.file)
@@ -116,6 +117,10 @@ for (const launcher of LAUNCHERS) {
         writeFileSync(
           join(packageRoot, 'index.html'),
           '<title>Mermaid Slides</title>'
+        );
+        writeFileSync(
+          join(packageRoot, 'guides', 'index.html'),
+          '<title>Mermaid Slides Guides</title>'
         );
         writeFileSync(
           join(packageRoot, 'assets', 'app.js'),
@@ -146,10 +151,13 @@ for (const launcher of LAUNCHERS) {
         rmSync(workspace, { recursive: true, force: true });
       });
 
-      test('serves the application and its scripts as JavaScript', async () => {
+      test('serves the application, nested directory index pages, and scripts as JavaScript', async () => {
         const page = await get(port, '/');
         assert.equal(page.status, 200);
         assert.match(page.body, /Mermaid Slides/);
+        const guides = await get(port, '/guides/');
+        assert.equal(guides.status, 200);
+        assert.match(guides.body, /Mermaid Slides Guides/);
         const script = await get(port, '/assets/app.js');
         assert.equal(script.status, 200);
         assert.match(script.type, /^text\/javascript/);

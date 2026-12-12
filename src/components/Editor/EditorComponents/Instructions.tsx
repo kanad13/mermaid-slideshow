@@ -51,6 +51,8 @@ const CAPABILITIES = [
     title: 'Mermaid to PowerPoint (PPT / PPTX)',
     description:
       'Builds .pptx decks in your browser with editable slide titles and high-DPI diagram images on white slides. Opens in PowerPoint, Google Slides, and Keynote.',
+    guideHref: 'guides/mermaid-to-powerpoint/',
+    guideLabel: 'PowerPoint export guide',
   },
   {
     icon: FileText,
@@ -58,6 +60,8 @@ const CAPABILITIES = [
     title: 'Mermaid to 16:9 vector PDF',
     description:
       'Prints numbered widescreen slides from your browser with crisp vector diagrams and selectable diagram text in Chrome and Edge.',
+    guideHref: 'guides/mermaid-to-pdf/',
+    guideLabel: 'Vector PDF guide',
   },
   {
     icon: Layers,
@@ -65,6 +69,8 @@ const CAPABILITIES = [
     title: 'Mermaid 12 with ELK layout',
     description:
       'Renders flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, and gitGraph diagrams, and keeps per-diagram YAML frontmatter settings.',
+    guideHref: 'guides/mermaid-12-elk-and-frontmatter/',
+    guideLabel: 'Mermaid 12 & frontmatter guide',
   },
   {
     icon: ShieldCheck,
@@ -72,13 +78,17 @@ const CAPABILITIES = [
     title: 'Private, local processing',
     description:
       'Runs without a backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.',
+    guideHref: 'guides/offline-and-docker/',
+    guideLabel: 'Offline & privacy guide',
   },
   {
     icon: MoonStar,
     tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'OS light and dark themes',
+    title: 'Markdown docs and images',
     description:
-      'Matches your OS color scheme automatically. PDF and PowerPoint exports always use light colors.',
+      'Extracts fenced Mermaid blocks and Markdown images in document order. Matches your OS light or dark theme automatically, and keeps exports light.',
+    guideHref: 'guides/markdown-images-to-slides/',
+    guideLabel: 'Markdown images guide',
   },
   {
     icon: ShieldAlert,
@@ -86,6 +96,8 @@ const CAPABILITIES = [
     title: 'Strict security and error isolation',
     description:
       'Runs Mermaid in strict mode and isolates syntax or broken-image failures on their own card so the rest of the deck still works.',
+    guideHref: 'guides/markdown-to-slides/',
+    guideLabel: 'Markdown-to-slides guide',
   },
 ];
 
@@ -291,20 +303,31 @@ export const Instructions = () => {
             return (
               <article
                 key={feature.title}
-                className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
+                className="flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
               >
-                <div
-                  aria-hidden="true"
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${feature.tint}`}
-                >
-                  <Icon size={18} />
+                <div>
+                  <div
+                    aria-hidden="true"
+                    className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${feature.tint}`}
+                  >
+                    <Icon size={18} />
+                  </div>
+                  <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
+                    {feature.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+                    {feature.description}
+                  </p>
                 </div>
-                <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-                  {feature.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
-                  {feature.description}
-                </p>
+                <div className="mt-4">
+                  <a
+                    href={feature.guideHref}
+                    className="inline-flex items-center gap-1 text-xs font-medium text-blue-600 hover:underline dark:text-blue-400"
+                  >
+                    <span>{feature.guideLabel}</span>
+                    <span aria-hidden="true">&rarr;</span>
+                  </a>
+                </div>
               </article>
             );
           })}
@@ -398,13 +421,11 @@ export const Instructions = () => {
                 <span>Docker image</span>
               </a>
               <a
-                href="https://github.com/kanad13/mermaid-slideshow#docker"
-                target="_blank"
-                rel="noopener noreferrer"
+                href="guides/offline-and-docker/"
                 className="inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 hover:underline dark:text-slate-400 dark:hover:text-slate-200"
               >
                 <BookOpen size={14} aria-hidden="true" />
-                <span>Docker setup in README</span>
+                <span>Offline &amp; Docker guide</span>
               </a>
             </div>
           </div>

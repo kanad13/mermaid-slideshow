@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Added
+
+- Added a static, zero-JavaScript `/guides/` documentation hub and six workflow guides generated from `content/guides/*.md` across web, offline zip, and Docker builds: PowerPoint (`.pptx` / PPT) export, 16:9 vector PDF export, Markdown-to-slides authoring, mixed Markdown images and diagrams, Mermaid 12 ELK and YAML frontmatter configuration, and offline/Docker self-hosting.
+- Added allowlisted `?preset=<id>` starter decks (`export`, `docs`, `images`, `frontmatter`) so guide readers can open workflow examples in the editor in one click without accepting untrusted Markdown from URLs.
+- Auto-generated `sitemap.xml` and the workflow guide directory in `llms.txt` during both web and offline builds, and updated the standalone Node offline launcher to serve directory `index.html` files cleanly.
+
 ### Changed
 
 - Separated the landing-page **Run offline** section (offline zip package and Docker container, without the redundant web-app card or clipped Docker command) from a dedicated three-card **Companion VS Code extensions** section featuring **Lightweight Markdown Preview**, **Mermaid Slideshow**, and **Markdown Presentation Tool** with VS Code Marketplace and Open VSX links.

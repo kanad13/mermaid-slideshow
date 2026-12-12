@@ -5,8 +5,9 @@
 | Path | Role |
 | :--- | :--- |
 | [README.md](README.md) | Product overview, Markdown format, quick start, and public privacy summary. |
+| [content/guides/](content/guides/) | Single-source Markdown workflow guides compiled into `/guides/` static HTML, `sitemap.xml`, and `llms.txt`. |
 | [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) | Local setup, architecture, verification commands, build channels, and release process. |
-| [docs/DECISIONS.md](docs/DECISIONS.md) | Baseline project context and active architectural decisions (`ADR-010`..`ADR-090`). |
+| [docs/DECISIONS.md](docs/DECISIONS.md) | Baseline project context and active architectural decisions (`ADR-010`..`ADR-100`). |
 | [CHANGELOG.md](CHANGELOG.md) | User-visible release history. |
 | [offline-template/README.md](offline-template/README.md) | Extracted offline-package usage and security notes. |
 

@@ -5,8 +5,8 @@
 	"type": "module",
 	"scripts": {
 		"dev": "vite --config config/vite.config.js",
-		"build": "vite build --config config/vite.config.js",
-		"build:offline": "vite build --config config/vite.config.js --mode offline --outDir offline-package && node scripts/prepare-offline-package.cjs",
+		"build": "vite build --config config/vite.config.js && node scripts/build-guides.mjs --outDir dist --base /",
+		"build:offline": "vite build --config config/vite.config.js --mode offline --outDir offline-package && node scripts/build-guides.mjs --outDir offline-package --base ./ && node scripts/prepare-offline-package.cjs",
 		"build:all": "npm run build && npm run build:offline",
 		"preview": "vite preview --config config/vite.config.js",
 		"typecheck": "tsc --project config/tsconfig.json --noEmit",

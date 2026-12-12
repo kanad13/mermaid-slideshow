@@ -68,6 +68,12 @@ export const LegalDialogs = () => {
               Legal Notice
             </button>
             <a
+              href="guides/"
+              className="transition-colors hover:text-slate-900 hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-200"
+            >
+              Guides
+            </a>
+            <a
               href={REPOSITORY_URL}
               target="_blank"
               rel="noopener noreferrer"

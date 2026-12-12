@@ -15,7 +15,22 @@ describe('App', () => {
   });
 
   afterEach(() => {
+    window.history.replaceState({}, '', '/');
     vi.restoreAllMocks();
+  });
+
+  it('pre-loads an allowlisted guide preset from the query string and ignores unknown values', () => {
+    window.history.replaceState({}, '', '/?preset=export');
+    const { unmount } = render(<App />);
+
+    expect(screen.getByText('2 slides ready')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+    unmount();
+
+    window.history.replaceState({}, '', '/?preset=unknown');
+    render(<App />);
+    expect(screen.getByRole('textbox')).toHaveValue('');
+    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeDisabled();
   });
 
   it('renders editor by default', () => {

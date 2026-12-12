@@ -166,6 +166,29 @@ The offline Node and Python launchers bind to `127.0.0.1` by default unless `--h
 
 ---
 
+## ADR-100 - Build-time zero-JS workflow guides with allowlisted presets
+
+### Selected approach
+
+`scripts/build-guides.mjs` compiles Markdown files in [`content/guides/`](../content/guides/) into static HTML pages (`/guides/` and `/guides/<slug>/`) plus auto-generated `sitemap.xml` and `llms.txt` guide listings for both web (`--base /`) and offline/Docker (`--base ./`) builds.
+
+- Each guide page reuses the compiled Tailwind stylesheet, ships zero JavaScript (`script-src 'none'` CSP), and embeds pre-rendered light/dark Mermaid 12 diagrams (`public/guides/diagrams/`) alongside collapsible Mermaid source blocks.
+- Each guide owns one distinct product workflow with unique mechanics and limits (no synonym-swapped doorway pages).
+- Interactive handoff links (`/?preset=<id>`) resolve strictly against allowlisted static strings in `src/utils/guidePresets.ts`; arbitrary Markdown is never read from URL parameters, preserving ADR-060 and ADR-070.
+- The Node offline launcher resolves directory URLs to `index.html` when present (matching Python and GitHub Pages) and still answers `404` for directories without `index.html`.
+
+### Rejected approaches
+
+- `Client-side SPA routes for guides`: requires JavaScript execution before crawlers read guide content and adds client router weight to the viewer bundle.
+- `Reading arbitrary Markdown from URL query strings or hashes`: introduces a reflected-content vector and breaks the untrusted-input boundary in ADR-060.
+- `Synonym-per-page landing templates`: creates thin duplicate pages that violate Google Search doorway policies.
+
+### Revisit when
+
+- Guide pages need interactive client-side widgets or live diagram editing embedded inside the guide itself.
+
+---
+
 ## Ideas Not Built
 
 | Idea | Status | Reason | Reopen when |

@@ -2,7 +2,7 @@
 
 Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks in your browser. Opens in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads.
 
-[Live app](https://mermaid-slides.com/) · [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) · [Docker image (GHCR)](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow) · [Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
+[Live app](https://mermaid-slides.com/) · [Workflow guides](https://mermaid-slides.com/guides/) · [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) · [Docker image (GHCR)](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow) · [Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="public/previews/viewer-dark.png" />
@@ -186,6 +186,7 @@ These separate open-source extensions live in their own repositories and bring M
 Read [Development, testing, and releases](docs/DEVELOPMENT.md) for local setup, architecture, verification commands, and release steps.
 
 - **Repository guides:**
+  - [Workflow guides (live)](https://mermaid-slides.com/guides/) and [source Markdown](content/guides/)
   - [Development, testing, and releases](docs/DEVELOPMENT.md)
   - [Context and architectural decisions](docs/DECISIONS.md)
   - [Changelog](CHANGELOG.md)

@@ -54,6 +54,12 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
               </a>
             ))}
             <a
+              href="guides/"
+              className="transition-colors hover:text-slate-900 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:hover:text-slate-100"
+            >
+              Guides
+            </a>
+            <a
               href="https://github.com/kanad13/mermaid-slideshow"
               target="_blank"
               rel="noopener noreferrer"

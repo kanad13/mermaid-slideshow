@@ -9,6 +9,7 @@ export default {
   content: [
     './index.html',
     './src/**/*.{js,ts,jsx,tsx}',
+    './scripts/build-guides.mjs',
   ],
   theme: {
     extend: {},
