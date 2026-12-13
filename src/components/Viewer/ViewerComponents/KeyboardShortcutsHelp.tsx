@@ -1,24 +1,19 @@
 /**
- * Shows a brief keyboard-navigation hint pill on slide entry and hides it after 3 seconds.
+ * Shows a brief keyboard-navigation hint pill once when entering presentation view and fades it
+ * out after 3 seconds so slide transitions stay distraction-free.
  */
 import { useState, useEffect } from 'react';
 
-interface KeyboardShortcutsHelpProps {
-  currentIndex?: number;
-}
-
-export const KeyboardShortcutsHelp = ({ currentIndex }: KeyboardShortcutsHelpProps) => {
+export const KeyboardShortcutsHelp = () => {
   const [isVisible, setIsVisible] = useState(true);
 
   useEffect(() => {
-    setIsVisible(true);
-
     const timer = setTimeout(() => {
       setIsVisible(false);
     }, 3000);
 
     return () => clearTimeout(timer);
-  }, [currentIndex]);
+  }, []);
 
   return (
     <div className="fixed bottom-4 right-4 z-40">

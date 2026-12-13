@@ -227,8 +227,7 @@ test('renders the bundled sample deck without errors or outside requests', async
   externalRequests,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /load sample/i }).click();
-  await page.getByRole('button', { name: /start presentation/i }).click();
+  await page.getByRole('button', { name: /try demo/i }).click();
   await page.getByRole('button', { name: /grid/i }).click();
   await waitForSlidesToSettle(page);
 
@@ -237,10 +236,10 @@ test('renders the bundled sample deck without errors or outside requests', async
   await expect(page.locator('[data-slide-state="error"]')).toHaveCount(0);
   await expect(page.locator('.slide-svg > svg')).toHaveCount(5);
 
-  // Portrait photo (673x1024) on Slide 3 must fit completely inside the desktop viewport.
+  // Bundled NASA VR photo (960x959) on Slide 3 must fit completely inside the desktop viewport.
   await page.getByRole('button').filter({ hasText: /^Mix images alongside diagrams/ }).click();
   await expect(page.getByText('3 of 6')).toBeVisible();
-  const sampleImage = page.getByAltText('Flowering plant growing in sand');
+  const sampleImage = page.getByAltText(/NASA Ames Virtual Environment workstation/i);
   await expect(sampleImage).toBeVisible();
   await expect
     .poll(() => sampleImage.evaluate((img: HTMLImageElement) => img.naturalWidth))

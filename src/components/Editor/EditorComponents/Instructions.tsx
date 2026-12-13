@@ -1,17 +1,16 @@
 /**
  * Landing-page product overview below the Markdown workspace.
  *
- * Opens with a unified four-pillar `#why-mermaid-slides` summary (free open source, no login or
- * tracking, PDF and PowerPoint export, and flexible ways to run) before preview screenshots,
- * workflow steps, six non-overlapping capability cards, offline channels, companion VS Code
- * extensions, FAQ, and author attribution. Keeps landing copy plain and benefit-focused while
- * linking to `/guides/` for deeper technical reference. Uses local bundled preview images inside
- * `<picture>` elements so light/dark previews adapt via `prefers-color-scheme` without scripts or
- * external requests across web, offline, and Docker builds. Guide links open in a new tab so
- * exploring docs never clears unsaved Markdown in memory. Offline channels (`#run-offline`) stay
- * separate from companion VS Code extensions (`#vscode-extensions`) because the extensions live in
- * separate repositories and do not export PDF or PowerPoint. FAQ entries mirror the `FAQPage`
- * JSON-LD in `index.html`.
+ * Presents preview screenshots first so visitors see the live presentation and grid layout
+ * immediately, followed by a single six-card `#features` overview (free open source, no login or
+ * tracking, PowerPoint export, PDF export, existing docs + images, and modern diagrams/themes),
+ * offline channels (`#run-offline`), companion VS Code extensions (`#vscode-extensions`), six
+ * non-competitive FAQs (`#faq`), and author attribution (`#author`). Uses local bundled preview
+ * images inside `<picture>` elements so light/dark previews adapt via `prefers-color-scheme`
+ * without scripts or external requests across web, offline, and Docker builds. Guide links open in
+ * a new tab so exploring docs never clears unsaved Markdown in memory. Offline channels stay
+ * separate from companion VS Code extensions because the extensions live in separate repositories
+ * and do not export PDF or PowerPoint. FAQ entries mirror the `FAQPage` JSON-LD in `index.html`.
  */
 import {
   BookOpen,
@@ -25,20 +24,20 @@ import {
   FileText,
   Globe,
   HardDrive,
-  Image as ImageIcon,
   Layers,
-  Presentation,
   Scale,
   ShieldCheck,
 } from 'lucide-react';
 
-const CORE_PILLARS = [
+const FEATURES = [
   {
     icon: Scale,
     tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
     title: 'Free & open source',
     description:
-      'Every presentation and export feature is free under the MIT License. No paywalls, watermarks, or usage limits.',
+      'Every presentation and export feature is free under the MIT License — no paywalls, watermarks, or usage limits.',
+    guideHref: 'guides/mermaid-presentations/',
+    guideLabel: 'Presentation guide',
   },
   {
     icon: ShieldCheck,
@@ -46,51 +45,15 @@ const CORE_PILLARS = [
     title: 'No login, no tracking',
     description:
       'Start immediately with no account, cookies, analytics, or uploads. Your Markdown stays on your device.',
+    guideHref: 'guides/offline-and-docker/',
+    guideLabel: 'Offline & privacy guide',
   },
-  {
-    icon: FileDown,
-    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'Export to PDF & PowerPoint',
-    description:
-      'Turn diagrams into clean PDFs or editable PowerPoint decks ready for PowerPoint, Google Slides, and Keynote.',
-  },
-  {
-    icon: Globe,
-    tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
-    title: 'Run it your way',
-    description:
-      'Use it right in your browser, download the offline package, run it in Docker, or present inside VS Code.',
-  },
-];
-
-const WORKFLOW_STEPS = [
-  {
-    step: '01',
-    title: 'Open your Markdown',
-    description:
-      'Choose a .md file, drop it onto the page, or paste text. Each Mermaid diagram and image becomes a slide, titled by the heading above it.',
-  },
-  {
-    step: '02',
-    title: 'Present full-screen',
-    description:
-      'Move through slides with arrow keys, Home, End, and ESC. Open the slide grid to jump around, toggle titles, or hide the top bar.',
-  },
-  {
-    step: '03',
-    title: 'Export to PDF or PowerPoint',
-    description:
-      'Open Export PDF / PPTX in the top bar to save a clean PDF or download a PowerPoint (.pptx) deck for PowerPoint, Google Slides, or Keynote.',
-  },
-];
-
-const CAPABILITIES = [
   {
     icon: FileDown,
     tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
     title: 'Export to PowerPoint',
     description:
-      'Downloads a PowerPoint (.pptx) deck with editable slide titles and crisp diagrams on white slides for PowerPoint, Google Slides, and Keynote.',
+      'Downloads a PowerPoint (.pptx) deck with editable slide titles and crisp diagrams for PowerPoint, Google Slides, and Keynote.',
     guideHref: 'guides/mermaid-to-powerpoint/',
     guideLabel: 'PowerPoint export guide',
   },
@@ -99,43 +62,25 @@ const CAPABILITIES = [
     tint: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400',
     title: 'Save as PDF',
     description:
-      'Saves one clean, numbered page per slide directly through your browser so diagrams stay sharp when zoomed, shared, or printed.',
+      'Saves one clean, numbered page per slide directly through your browser so diagrams stay sharp when zoomed or printed.',
     guideHref: 'guides/mermaid-to-pdf/',
     guideLabel: 'PDF export guide',
   },
   {
     icon: FileCode2,
     tint: 'bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400',
-    title: 'Present straight from your docs',
+    title: 'Straight from your docs',
     description:
-      'Reads your existing Markdown files and skips surrounding notes, so you never have to copy diagrams into a separate presentation tool.',
+      'Reads existing Markdown files, skips surrounding notes, and mixes screenshots or photos right beside your diagrams.',
     guideHref: 'guides/markdown-to-slides/',
-    guideLabel: 'Markdown presentation guide',
-  },
-  {
-    icon: ImageIcon,
-    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'Mix images with diagrams',
-    description:
-      'Includes screenshots and photos right beside your Mermaid diagrams in order, sized cleanly on screen and included in exports.',
-    guideHref: 'guides/markdown-images-to-slides/',
-    guideLabel: 'Markdown images guide',
-  },
-  {
-    icon: Presentation,
-    tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
-    title: 'Distraction-free presenter',
-    description:
-      'Step through slides with keyboard shortcuts, inspect the whole deck in a slide grid, toggle titles, or hide the top bar during talks.',
-    guideHref: 'guides/mermaid-presentations/',
-    guideLabel: 'Presentation workflow guide',
+    guideLabel: 'Markdown guide',
   },
   {
     icon: Layers,
-    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
-    title: 'Modern diagrams & automatic themes',
+    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
+    title: 'Modern diagrams & themes',
     description:
-      'Renders all Mermaid diagram types, follows your light or dark mode on screen while keeping exports bright, and isolates broken diagrams.',
+      'Supports all Mermaid diagram types, matches your light or dark mode while keeping exports bright, and isolates broken diagrams.',
     guideHref: 'guides/mermaid-12-elk-and-frontmatter/',
     guideLabel: 'Diagram & theme guide',
   },
@@ -202,78 +147,12 @@ const FAQ_ITEMS = [
     answer:
       'This app bundles Mermaid 12 and supports flowcharts, sequence diagrams, architecture, C4, ER, class, state, Gantt, mind maps, timelines, pie charts, git graphs, and more. It follows your computer light or dark mode on screen, always uses clean white backgrounds for exports, and respects custom per-diagram theme or layout settings.',
   },
-  {
-    question:
-      'When should I use Mermaid Slides instead of Marp, Slidev, or Mermaid Chart for presentations?',
-    answer:
-      'Use this app when your diagrams already live in Markdown docs and you want an instant, free, private presentation or PowerPoint and PDF export with no sign-up or setup. Use Marp, Slidev, or Reveal.js when you need text-heavy bullet presentations with custom layouts, and use Mermaid Chart when your team needs hosted cloud collaboration and link sharing.',
-  },
 ];
 
 export const Instructions = () => {
   return (
-    <div className="mt-20 space-y-20">
-      <section
-        id="why-mermaid-slides"
-        aria-labelledby="why-mermaid-slides-heading"
-        className="scroll-mt-20"
-      >
-        <div className="max-w-3xl">
-          <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-            Why Mermaid Slides
-          </p>
-          <h2
-            id="why-mermaid-slides-heading"
-            className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
-          >
-            Private Mermaid presentations without cloud lock-in
-          </h2>
-          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Skip account-gated cloud editors and heavy slide frameworks. Present directly from your
-            Markdown files, export to PDF or PowerPoint, and keep full control over your work.{' '}
-            <a
-              href="guides/mermaid-presentations/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
-            >
-              <span>Compare Mermaid presentation tools</span>
-              <ExternalLink size={12} aria-hidden="true" />
-            </a>
-          </p>
-        </div>
-
-        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {CORE_PILLARS.map((pillar) => {
-            const Icon = pillar.icon;
-            return (
-              <article
-                key={pillar.title}
-                className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
-              >
-                <div
-                  aria-hidden="true"
-                  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${pillar.tint}`}
-                >
-                  <Icon size={18} />
-                </div>
-                <h3 className="mt-3.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
-                  {pillar.title}
-                </h3>
-                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
-                  {pillar.description}
-                </p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
-      <section
-        id="showcase"
-        aria-labelledby="showcase-heading"
-        className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
-      >
+    <div className="mt-16 space-y-20">
+      <section id="showcase" aria-labelledby="showcase-heading" className="scroll-mt-20">
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
             Preview
@@ -349,43 +228,6 @@ export const Instructions = () => {
       </section>
 
       <section
-        id="how-it-works"
-        aria-labelledby="how-it-works-heading"
-        className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
-      >
-        <div className="max-w-2xl">
-          <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
-            How it works
-          </p>
-          <h2
-            id="how-it-works-heading"
-            className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
-          >
-            Three steps from Markdown to a presentation
-          </h2>
-        </div>
-
-        <ol className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-          {WORKFLOW_STEPS.map((item) => (
-            <li
-              key={item.step}
-              className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
-            >
-              <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-blue-50 font-mono text-xs font-semibold text-blue-700 dark:bg-blue-950/70 dark:text-blue-300">
-                {item.step}
-              </span>
-              <h3 className="mt-4 text-base font-semibold text-slate-900 dark:text-slate-100">
-                {item.title}
-              </h3>
-              <p className="mt-2 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
-                {item.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
-      <section
         id="features"
         aria-labelledby="features-heading"
         className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
@@ -398,12 +240,16 @@ export const Instructions = () => {
             id="features-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Everything you need to present and share
+            Built for fast, private Mermaid presentations
           </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Present diagrams straight from your Markdown files, export to PDF or PowerPoint, and
+            keep everything on your own device.
+          </p>
         </div>
 
         <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {CAPABILITIES.map((feature) => {
+          {FEATURES.map((feature) => {
             const Icon = feature.icon;
             return (
               <article
@@ -559,17 +405,8 @@ export const Instructions = () => {
             Companion VS Code extensions
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Separate open-source extensions by{' '}
-            <a
-              href="https://www.kunal-pathak.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="font-medium text-blue-600 hover:underline dark:text-blue-400"
-            >
-              Kunal Pathak
-            </a>{' '}
-            for previewing and presenting Markdown inside VS Code, Cursor, and VSCodium. They are
-            independent editor tools and do not export PDF or PowerPoint.
+            Separate open-source extensions for previewing and presenting Markdown inside VS Code,
+            Cursor, and VSCodium. These are editor tools and do not export PDF or PowerPoint.
           </p>
         </div>
 

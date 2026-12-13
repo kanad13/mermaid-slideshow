@@ -555,7 +555,7 @@ function renderGuidesIndex(guides, cssSitePath, isRelativeBase) {
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
   const title = 'Mermaid Slides Guides — Presentations, Export & Offline Workflows';
   const description =
-    'Practical guides for turning Markdown Mermaid diagrams into presentations, exporting to PowerPoint and PDF, customizing themes, and running offline.';
+    'Practical guides for turning Mermaid diagrams in Markdown into presentations, exporting to PowerPoint and PDF, customizing themes, and running offline.';
 
   const featuredGuide = guides.find((g) => g.meta.slug === 'mermaid-presentations');
   const remainingGuides = featuredGuide
@@ -658,7 +658,7 @@ ${renderNavbar(depth, isRelativeBase, true)}
         Mermaid Slides workflow guides
       </h1>
       <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-        Step-by-step guides for creating Mermaid presentations from Markdown, comparing presentation tools, exporting to PowerPoint and PDF, customizing diagram themes, and running completely offline.
+        Step-by-step guides for creating Mermaid presentations from Markdown, exporting to PowerPoint and PDF, customizing diagram themes, and running completely offline.
       </p>
       <div class="mt-6">
         <a href="${escapeHtml(appHref)}" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:hover:bg-blue-500">

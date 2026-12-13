@@ -15,7 +15,7 @@ Turn Mermaid diagrams and images in any Markdown file into full-screen Mermaid p
 
 ## Why Mermaid Slides
 
-Unlike account-gated cloud diagram editors or build-heavy slide frameworks, Mermaid Slides combines four guarantees in one tool:
+Mermaid Slides combines four guarantees in one tool:
 
 - **Free and MIT open source:** Full presentation and export features with no paywalls, seat limits, or watermarks.
 - **Private by architecture:** No backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.
@@ -64,7 +64,7 @@ Use a current Chrome, Edge, Firefox, or Safari. The bundled Mermaid 12 engine ta
 
 - **Browser access:**
   - Open [mermaid-slides.com](https://mermaid-slides.com/).
-  - Click **Try Live Demo** to open the sample deck, or load your own Markdown file.
+  - Click **Try Demo** to open the sample presentation, or open your own Markdown file.
 
 ### Offline package
 
@@ -113,7 +113,7 @@ sequenceDiagram
 
 ## Sample image
 
-![Flowering plant growing in sand](examples/assets/sample-portrait.jpg)
+![NASA Ames Virtual Environment workstation with VR headset and wired gloves (1992, NASA / Wade Sisler)](examples/assets/nasa-vr-workstation.jpg)
 ````
 
 - **Parsing rules:**
@@ -205,6 +205,7 @@ Read [Development, testing, and releases](docs/DEVELOPMENT.md) for local setup, 
 
 Mermaid Slides is an independent community project built with [Mermaid](https://github.com/mermaid-js/mermaid), React, TypeScript, Vite, and Tailwind CSS. It is not an official Mermaid project.
 
-- **Maintainer and license:**
+- **Maintainer, license, and sample photo credit:**
   - Maintainer: [Kunal Pathak](https://www.kunal-pathak.com/) ([blog](https://www.kunal-pathak.com/blog/) · [Mermaid Slides write-up](https://www.kunal-pathak.com/blog/mermaid-slides-pdf-powerpoint-mermaid-12/))
   - License: [MIT License](LICENSE)
+  - Sample photo: Virtual Environment workstation, NASA Ames Research Center / Wade Sisler ([`ARC-1992-AC89-0437-6`](https://images.nasa.gov/details/ARC-1992-AC89-0437-6), 1992, public domain).

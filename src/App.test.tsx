@@ -89,10 +89,10 @@ describe('App', () => {
     );
   });
 
-  it('launches the sample deck from Try Live Demo and keeps the sample editable on return', async () => {
+  it('launches the sample deck from Try Demo and keeps the sample editable on return', async () => {
     render(<App />);
 
-    fireEvent.click(screen.getByRole('button', { name: /try live demo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /try demo/i }));
 
     expect(
       screen.getByRole('heading', {

@@ -15,7 +15,7 @@ related:
 
 ## How Mermaid 12 themes and frontmatter resolve
 
-Mermaid Slides initializes Mermaid 12 with its current default palette (`redux-color` with `look: neo` in light mode, and `redux-dark-color` in dark mode) and loads the ELK layout engine lazily when a diagram requests it. Calling `mermaid.initialize()` behind a serialized render queue keeps per-diagram YAML frontmatter at higher precedence so author overrides always win.
+Mermaid Slides uses Mermaid 12's default palette (`redux-color` with `look: neo` in light mode, and `redux-dark-color` in dark mode) and loads the ELK layout engine on demand when a diagram requests it. Per-diagram YAML frontmatter always takes precedence over the app defaults so your custom theme or layout settings win on that slide.
 
 **Diagram: Per-diagram YAML frontmatter overrides the app theme defaults for that slide**
 

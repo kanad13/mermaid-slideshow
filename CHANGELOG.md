@@ -4,6 +4,17 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Simplified the landing page above the fold: trimmed navbar links to five items (`Features`, `Run offline`, `FAQ`, `Guides`, `GitHub`), removed duplicate hero CTA buttons (`Try Live Demo` and `Read Guides`), unified sample loading into one **Try Demo** button in the workspace toolbar, hid **Clear** when the editor is empty, dropped clunky "Markdown Mermaid" stacking, and consolidated `#why-mermaid-slides`, `#how-it-works`, and `#features` into one six-card **Features** section directly below the preview.
+- Rewrote `/guides/mermaid-presentations/` (and regenerated its light/dark workflow diagrams) into a constructive guide for structuring diagram-first presentations without competitor comparison tables or FAQ comparisons, removed irrelevant VS Code extension promos from export and offline guides, cleaned internal implementation jargon from user guides, and removed redundant Mermaid `title:` frontmatter from `?preset=` starter decks.
+- Replaced the sample demo photo with the public-domain 1992 NASA Ames Virtual Environment workstation photo (`ARC-1992-AC89-0437-6`, Wade Sisler) and regenerated all preview and Open Graph images.
+- Renamed the Settings popover repository action to **GitHub Repository** with an external-link icon.
+
+### Fixed
+
+- Stopped the viewer keyboard shortcut pill from reappearing on every slide transition; it now shows once on entering presentation mode and fades out after 3 seconds.
+
 ## [1.10.0] - 2026-12-13
 
 ### Added

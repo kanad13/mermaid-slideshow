@@ -73,12 +73,12 @@ describe('SettingsPanel', () => {
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
   });
 
-  it('opens the repository link from About Mermaid Slides', () => {
+  it('opens the repository link from GitHub Repository', () => {
     const openSpy = vi.spyOn(window, 'open').mockImplementation(() => null);
     render(<SettingsPanel {...defaultProps} />);
 
     fireEvent.click(screen.getByRole('button', { name: 'Settings' }));
-    fireEvent.click(screen.getByRole('button', { name: 'About Mermaid Slides' }));
+    fireEvent.click(screen.getByRole('button', { name: 'GitHub Repository' }));
 
     expect(openSpy).toHaveBeenCalledWith(
       'https://github.com/kanad13/mermaid-slideshow',

@@ -7,7 +7,6 @@ category: "Self-hosting"
 order: 7
 preset: ""
 summary: "Run the exact same Mermaid Slides app privately on your own computer with zero external hosting requests. Choose the offline zip download or the Docker container from GitHub Packages."
-extension: "lightweight-markdown-preview"
 related:
   - mermaid-to-powerpoint
   - markdown-images-to-slides

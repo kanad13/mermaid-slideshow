@@ -46,9 +46,6 @@ Put headings above images just as you do for diagrams. Multiple images on one li
 # System topology
 
 ```mermaid
----
-title: "Edge to worker flow"
----
 flowchart LR
     classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
     classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
@@ -61,9 +58,9 @@ flowchart LR
     class Store c3
 ```
 
-## Captured UI preview
+## NASA Virtual Environment workstation (1992)
 
-![Sample portrait photo](examples/assets/sample-portrait.jpg)
+![NASA Ames Virtual Environment workstation with VR headset and wired gloves (1992, NASA / Wade Sisler)](examples/assets/nasa-vr-workstation.jpg)
 ````
 
 ## Layout, security, and export behavior

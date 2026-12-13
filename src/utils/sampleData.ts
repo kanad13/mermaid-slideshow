@@ -1,10 +1,10 @@
 /**
- * Built-in 6-slide sample presentation loaded by "Try Live Demo" and "Load Sample Markdown".
+ * Built-in 6-slide sample presentation loaded by "Try Demo".
  *
- * Leads with plain, user-friendly benefits rather than internal architecture jargon, places the
- * bundled portrait image early so visitors see mixed diagram/image slides right away, and fits a
- * balanced 2x3 grid preview while exercising five Mermaid 12 diagram types (ELK flowchart, sequence,
- * mindmap, gitGraph, and hand-drawn flowchart) with zero external network requests.
+ * Leads with plain, user-friendly benefits rather than internal architecture jargon, pairs five
+ * Mermaid 12 diagram types (ELK flowchart, sequence, mindmap, gitGraph, and hand-drawn flowchart)
+ * with a bundled public-domain NASA Ames VR workstation photo (ARC-1992-AC89-0437-6), and fits a
+ * balanced 2x3 grid preview with zero external network requests.
  */
 export const sampleMarkdown: string = `# One Markdown file becomes a presentation, PDF, and PowerPoint
 
@@ -42,7 +42,9 @@ sequenceDiagram
 
 ## Mix images alongside diagrams
 
-![Flowering plant growing in sand](examples/assets/sample-portrait.jpg)
+Photo: Virtual Environment workstation, NASA Ames Research Center / Wade Sisler (ARC-1992-AC89-0437-6, 1992).
+
+![NASA Ames Virtual Environment workstation with VR headset and wired gloves (1992, NASA / Wade Sisler)](examples/assets/nasa-vr-workstation.jpg)
 
 ## Everything you need to present
 

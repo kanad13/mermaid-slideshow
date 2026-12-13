@@ -74,7 +74,7 @@ export const Viewer = ({ diagrams, onBackToEditor }: ViewerProps) => {
         )}
       </main>
 
-      {!isGridView && <KeyboardShortcutsHelp currentIndex={currentIndex} />}
+      {!isGridView && <KeyboardShortcutsHelp />}
     </div>
   );
 };

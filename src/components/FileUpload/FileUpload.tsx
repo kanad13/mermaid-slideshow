@@ -9,7 +9,7 @@ import { ActionButtons } from './ActionButtons';
 interface FileUploadProps {
   onFileLoad: (content: string) => void;
   onFileError: (message: string) => void;
-  onLoadSample: () => void;
+  onTryDemo: () => void;
   onViewDiagrams: () => void;
   onClear: () => void;
   hasMarkdown: boolean;
@@ -21,7 +21,7 @@ interface FileUploadProps {
 export const FileUpload = ({
   onFileLoad,
   onFileError,
-  onLoadSample,
+  onTryDemo,
   onViewDiagrams,
   onClear,
   hasMarkdown,
@@ -65,7 +65,7 @@ export const FileUpload = ({
       />
 
       <ActionButtons
-        onLoadSample={onLoadSample}
+        onTryDemo={onTryDemo}
         onViewDiagrams={onViewDiagrams}
         onClear={onClear}
         hasMarkdown={hasMarkdown}

@@ -2,12 +2,11 @@
 slug: mermaid-to-pdf
 title: "Mermaid to 16:9 Vector PDF — Mermaid Slides"
 h1: "Export Mermaid diagrams to 16:9 vector PDF"
-description: "Export Markdown Mermaid diagrams and images to numbered 16:9 landscape vector PDF slides with selectable text directly from your browser. No CLI or server required."
+description: "Export Mermaid diagrams and images from Markdown to numbered 16:9 landscape vector PDF slides with selectable text directly from your browser. No CLI or server required."
 category: "Export"
 order: 2
 preset: "export"
-summary: "Save clean, numbered PDF decks from Markdown Mermaid diagrams directly through your browser print dialog. Diagrams stay sharp at any zoom level and keep selectable text in Chrome and Edge."
-extension: "mermaid-slideshow"
+summary: "Save clean, numbered PDF decks from Mermaid diagrams in Markdown directly through your browser print dialog. Diagrams stay sharp at any zoom level and keep selectable text in Chrome and Edge."
 related:
   - mermaid-to-powerpoint
   - mermaid-12-elk-and-frontmatter
@@ -15,7 +14,7 @@ related:
 
 ## How browser vector PDF export works
 
-Mermaid Slides mounts an off-screen `.print-deck` tree with one `13.333 × 7.5 in` landscape page per slide. The app waits until every Mermaid diagram and image settles (up to a 15-second bound), then opens the browser print dialog so your browser writes native vector PDF pages locally.
+Mermaid Slides prepares one `13.333 × 7.5 in` (16:9 landscape) page per slide in light mode, waits until every Mermaid diagram and image finishes loading (up to 15 seconds), and opens your browser print dialog so your browser saves native vector PDF pages locally.
 
 **Diagram: Print export settles every slide in light mode before opening the browser print dialog**
 
@@ -60,9 +59,6 @@ Each heading above a fenced Mermaid block titles that PDF slide. Toggle **Show T
 # Release deployment stages
 
 ```mermaid
----
-title: "Tag release pipeline"
----
 flowchart LR
     classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
     classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
@@ -79,8 +75,7 @@ flowchart LR
 ## Light mode guarantee and error handling
 
 - **Always light output:**
-  - Tailwind dark-mode styles exclude `.print-deck`, so OS dark mode never prints dark ink-heavy backgrounds.
-  - Every diagram re-renders with Mermaid light colors for readable printing and screen sharing.
+  - Exported PDF pages always use white slide backgrounds and light diagram colors, even when your operating system uses dark mode.
 - **Isolated failures:**
   - Malformed Mermaid blocks and broken images print as clean error cards so the remaining slides complete.
 - **Need editable slides for PowerPoint or Google Slides:**

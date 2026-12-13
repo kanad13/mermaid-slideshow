@@ -60,14 +60,14 @@ export const Editor: React.FC<EditorProps> = ({
 
   return (
     <div className="min-h-screen bg-slate-50/70 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
-      <EditorHeader onTryDemo={handleTryDemo} />
+      <EditorHeader />
 
       <div className="mx-auto max-w-5xl px-6 pb-16">
         <main>
           <FileUpload
             onFileLoad={replaceText}
             onFileError={setFileError}
-            onLoadSample={() => replaceText(sampleMarkdown)}
+            onTryDemo={handleTryDemo}
             onViewDiagrams={handleViewDiagrams}
             onClear={() => replaceText('')}
             hasMarkdown={hasMarkdown}

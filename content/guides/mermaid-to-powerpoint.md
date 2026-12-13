@@ -6,8 +6,7 @@ description: "Convert Mermaid diagrams and Markdown images into 16:9 PowerPoint 
 category: "Export"
 order: 1
 preset: "export"
-summary: "Build PowerPoint (.pptx / PPT) decks from Markdown Mermaid diagrams right in your browser with editable slide titles and crisp diagrams. Files open in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads."
-extension: "mermaid-slideshow"
+summary: "Build PowerPoint (.pptx / PPT) decks from Mermaid diagrams in Markdown right in your browser with editable slide titles and crisp diagrams. Files open in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads."
 related:
   - mermaid-to-pdf
   - markdown-images-to-slides
@@ -52,9 +51,6 @@ Place a heading above each fenced `mermaid` block. Each heading becomes a native
 # Checkout request flow
 
 ```mermaid
----
-title: "Checkout API"
----
 sequenceDiagram
     participant Browser
     participant API

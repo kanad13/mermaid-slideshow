@@ -1,11 +1,12 @@
 /**
- * Compact workspace toolbar for choosing a local Markdown file, loading the built-in sample deck,
- * clearing the editor, inspecting the ready slide count, and starting the presentation.
+ * Unified workspace toolbar for opening a local Markdown file, launching the built-in sample
+ * presentation in one click, clearing loaded text, inspecting slide count, and starting the
+ * presentation. Hides Clear when the editor is empty so idle forms stay uncluttered.
  */
-import { BookOpen, FolderOpen, Play, Trash2 } from 'lucide-react';
+import { FolderOpen, Play, Sparkles, Trash2 } from 'lucide-react';
 
 interface ActionButtonsProps {
-  onLoadSample: () => void;
+  onTryDemo: () => void;
   onViewDiagrams: () => void;
   onClear: () => void;
   hasMarkdown: boolean;
@@ -14,7 +15,7 @@ interface ActionButtonsProps {
 }
 
 export const ActionButtons = ({
-  onLoadSample,
+  onTryDemo,
   onViewDiagrams,
   onClear,
   hasMarkdown,
@@ -38,30 +39,27 @@ export const ActionButtons = ({
 
         <button
           type="button"
-          onClick={onLoadSample}
+          onClick={onTryDemo}
           className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-800 shadow-sm transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100 dark:hover:bg-slate-700"
         >
-          <BookOpen
+          <Sparkles
             size={15}
             className="text-emerald-600 dark:text-emerald-400"
             aria-hidden="true"
           />
-          <span>Load Sample Markdown</span>
+          <span>Try Demo</span>
         </button>
 
-        <button
-          type="button"
-          onClick={onClear}
-          disabled={!hasMarkdown}
-          className={`inline-flex items-center gap-1.5 rounded-lg border px-3 py-1.5 text-sm font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 ${
-            hasMarkdown
-              ? 'border-slate-300 bg-white text-slate-700 shadow-sm hover:border-red-300 hover:bg-red-50 hover:text-red-700 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-300'
-              : 'cursor-not-allowed border-transparent text-slate-400 dark:text-slate-600'
-          }`}
-        >
-          <Trash2 size={14} aria-hidden="true" />
-          <span>Clear Input</span>
-        </button>
+        {hasMarkdown && (
+          <button
+            type="button"
+            onClick={onClear}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm font-medium text-slate-700 shadow-sm transition-colors hover:border-red-300 hover:bg-red-50 hover:text-red-700 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200 dark:hover:border-red-900 dark:hover:bg-red-950/50 dark:hover:text-red-300"
+          >
+            <Trash2 size={14} aria-hidden="true" />
+            <span>Clear</span>
+          </button>
+        )}
       </div>
 
       <div className="flex items-center gap-3">

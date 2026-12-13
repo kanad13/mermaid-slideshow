@@ -3,7 +3,7 @@
  * React state. The app persists no settings, by the data-handling constraint in docs/DECISIONS.md.
  */
 import { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Settings, X, Eye, EyeOff, Info, Type } from 'lucide-react';
+import { Settings, X, Eye, EyeOff, ExternalLink, Type } from 'lucide-react';
 
 interface SettingsPanelProps {
   autoHideEnabled: boolean;
@@ -186,10 +186,10 @@ export const SettingsPanel = ({
               <button
                 type="button"
                 onClick={handleAbout}
-                className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-800"
+                className="flex w-full items-center justify-between gap-2 rounded-lg px-3 py-2 text-sm text-slate-700 transition-colors hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 dark:text-slate-300 dark:hover:bg-slate-800"
               >
-                <Info size={16} aria-hidden="true" />
-                <span>About Mermaid Slides</span>
+                <span>GitHub Repository</span>
+                <ExternalLink size={14} aria-hidden="true" className="text-slate-400 dark:text-slate-500" />
               </button>
             </div>
           </div>

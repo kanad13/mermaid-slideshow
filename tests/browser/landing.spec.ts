@@ -62,16 +62,14 @@ test('describes the tool to crawlers before and after JavaScript runs and keeps 
 
   // React replaced the static summary with the app and advertises export in the start header.
   await expect(
-    page.getByRole('button', { name: /load sample/i })
+    page.getByRole('button', { name: /try demo/i })
   ).toBeVisible();
-  await expect(
-    page.getByRole('button', { name: /try live demo/i })
-  ).toBeVisible();
+  await expect(page.getByRole('button', { name: /load sample/i })).toHaveCount(0);
   await expect(page.getByRole('heading', { level: 1 })).toHaveCount(1);
   await expect(page.getByRole('banner')).toContainText(/PDF/i);
   await expect(page.getByRole('banner')).toContainText(/PowerPoint/i);
   await expect(
-    page.getByRole('banner').getByRole('button', { name: /export/i })
+    page.getByRole('banner').getByRole('button')
   ).toHaveCount(0);
 });
 
@@ -123,7 +121,7 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
     .evaluateAll((links) =>
       links.map((link) => link.getAttribute('href') ?? '')
     );
-  expect(navHrefs.length).toBeGreaterThanOrEqual(5);
+  expect(navHrefs).toEqual(['#features', '#run-offline', '#faq']);
   for (const href of navHrefs) {
     const targetId = href.slice(1);
     await expect(page.locator(`#${targetId}`), href).toHaveCount(1);
@@ -164,12 +162,14 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
   await expect(firstFaq).toHaveAttribute('open', '');
   await expect(firstFaq.locator('p')).toBeVisible();
 
-  // Unified Why Mermaid Slides section presents all four differentiators in one place.
-  await expect(page.locator('#why-mermaid-slides article')).toHaveCount(4);
+  // Unified Features section presents six non-overlapping cards in one place.
+  await expect(page.locator('#features article')).toHaveCount(6);
 
-  // Landing page stays free of internal implementation jargon (which lives in /guides/ and repo docs).
+  // Landing page stays free of internal implementation jargon and competitor comparisons.
   const visibleLandingText = (await page.locator('main').innerText()) ?? '';
-  expect(visibleLandingText).not.toMatch(/\b16:9\b|\bELK\b|127\.0\.0\.1|\bstrict CSP\b|\bYAML frontmatter\b|\bnon-root\b/i);
+  expect(visibleLandingText).not.toMatch(
+    /\b16:9\b|\bELK\b|127\.0\.0\.1|\bstrict CSP\b|\bYAML frontmatter\b|\bnon-root\b|Mermaid Chart|\bMarp\b|\bSlidev\b/i
+  );
 
   // Offline channels omit clipped CLI snippets and stay separate from the three VS Code extensions.
   await expect(page.locator('#run-offline pre')).toHaveCount(0);
@@ -195,7 +195,7 @@ test('launches the 6-slide demo in one click and returns to editable sample Mark
   externalRequests,
 }) => {
   await page.goto('/');
-  await page.getByRole('button', { name: /try live demo/i }).click();
+  await page.getByRole('button', { name: /try demo/i }).click();
   await expect(page.getByRole('button', { name: 'Export PDF / PPTX' })).toBeVisible();
   await waitForSlidesToSettle(page);
 
@@ -222,7 +222,7 @@ test('opens landing-page guide links in a new tab without discarding unsaved edi
 
   const guideLinks = page.locator('a[href*="guides/"]');
   const guideCount = await guideLinks.count();
-  expect(guideCount).toBeGreaterThanOrEqual(11);
+  expect(guideCount).toBeGreaterThanOrEqual(10);
   for (let i = 0; i < guideCount; i++) {
     await expect(guideLinks.nth(i)).toHaveAttribute('target', '_blank');
     await expect(guideLinks.nth(i)).toHaveAttribute('rel', 'noopener noreferrer');

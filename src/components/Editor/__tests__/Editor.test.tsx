@@ -44,7 +44,9 @@ describe('Editor', () => {
   it('parses loaded Markdown once instead of on every render', async () => {
     renderControlledEditor();
 
-    fireEvent.click(screen.getByRole('button', { name: /load sample/i }));
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: '# One\n\n```mermaid\ngraph TD\n  A --> B\n```\n' },
+    });
     await settle();
 
     expect(
@@ -83,14 +85,19 @@ describe('Editor', () => {
     expect(onViewDiagrams).not.toHaveBeenCalled();
   });
 
-  it('clears stale slides together with the text', async () => {
+  it('hides Clear when empty and clears stale slides together with the text', async () => {
     const onViewDiagrams = vi.fn();
     renderControlledEditor(onViewDiagrams);
 
-    fireEvent.click(screen.getByRole('button', { name: /load sample/i }));
-    fireEvent.click(screen.getByRole('button', { name: /clear input/i }));
+    expect(screen.queryByRole('button', { name: /^clear$/i })).not.toBeInTheDocument();
+
+    fireEvent.change(screen.getByRole('textbox'), {
+      target: { value: '# One\n\n```mermaid\ngraph TD\n  A --> B\n```\n' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /^clear$/i }));
 
     expect(screen.getByRole('textbox')).toHaveValue('');
+    expect(screen.queryByRole('button', { name: /^clear$/i })).not.toBeInTheDocument();
     expect(
       screen.getByRole('button', { name: /start presentation/i })
     ).toBeDisabled();
@@ -192,7 +199,7 @@ describe('Editor', () => {
     expect(issuesLink).toHaveAttribute('rel', 'noopener noreferrer');
 
     const maintainerLinks = screen.getAllByRole('link', { name: 'Kunal Pathak' });
-    expect(maintainerLinks.length).toBeGreaterThanOrEqual(2);
+    expect(maintainerLinks.length).toBeGreaterThanOrEqual(1);
     for (const link of maintainerLinks) {
       expect(link).toHaveAttribute('href', 'https://www.kunal-pathak.com/');
       expect(link).toHaveAttribute('target', '_blank');
@@ -228,7 +235,7 @@ describe('Editor', () => {
     expect(
       screen.queryByText(/no analytics or data collection/i)
     ).not.toBeInTheDocument();
-    expect(screen.getByText(/no analytics or tracking/i)).toBeInTheDocument();
+    expect(screen.getByText(/no login, no tracking/i)).toBeInTheDocument();
 
     const offlineSection = container.querySelector('#run-offline');
     const vscodeSection = container.querySelector('#vscode-extensions');
@@ -258,7 +265,7 @@ describe('Editor', () => {
 
     // Every guide link on the landing page opens in a new tab so exploring docs never wipes unsaved Markdown.
     const guideLinks = [...container.querySelectorAll<HTMLAnchorElement>('a[href*="guides/"]')];
-    expect(guideLinks.length).toBeGreaterThanOrEqual(11);
+    expect(guideLinks.length).toBeGreaterThanOrEqual(10);
     for (const link of guideLinks) {
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -302,11 +309,11 @@ describe('Editor', () => {
     );
   });
 
-  it('launches the 6-slide benefit-driven sample slideshow in one click from Try Live Demo', () => {
+  it('launches the 6-slide benefit-driven sample presentation in one click from Try Demo', () => {
     const onViewDiagrams = vi.fn();
     renderControlledEditor(onViewDiagrams);
 
-    fireEvent.click(screen.getByRole('button', { name: /try live demo/i }));
+    fireEvent.click(screen.getByRole('button', { name: /try demo/i }));
 
     expect(onViewDiagrams).toHaveBeenCalledTimes(1);
     const slides = onViewDiagrams.mock.calls[0][0] as Diagram[];
@@ -319,20 +326,12 @@ describe('Editor', () => {
       'git',
       'flowchart',
     ]);
-    expect(slides[2].src).toBe('examples/assets/sample-portrait.jpg');
+    expect(slides[2].src).toBe('examples/assets/nasa-vr-workstation.jpg');
   });
 
-  it('renders the visual showcase, workflow, capabilities, and FAQ sections', () => {
+  it('renders the visual showcase, unified features, FAQ, and author sections without competitor dunking', () => {
     renderControlledEditor();
 
-    expect(
-      screen.getByRole('heading', {
-        name: /private mermaid presentations without cloud lock-in/i,
-      })
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: /compare mermaid presentation tools/i })
-    ).toHaveAttribute('href', 'guides/mermaid-presentations/');
     expect(screen.getByAltText(/full-screen viewer/i)).toHaveAttribute(
       'src',
       'previews/viewer-light.png'
@@ -342,7 +341,9 @@ describe('Editor', () => {
       'previews/grid-light.png'
     );
     expect(
-      screen.getByRole('heading', { name: /three steps from markdown to a presentation/i })
+      screen.getByRole('heading', {
+        name: /built for fast, private mermaid presentations/i,
+      })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /frequently asked questions/i })
@@ -383,10 +384,10 @@ describe('Editor', () => {
     });
     expect(screen.getByText('1 slide ready')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /load sample/i }));
+    fireEvent.click(screen.getByRole('button', { name: /try demo/i }));
     expect(screen.getByText('6 slides ready')).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: /clear input/i }));
+    fireEvent.click(screen.getByRole('button', { name: /^clear$/i }));
     expect(screen.queryByText(/slides? ready/i)).not.toBeInTheDocument();
   });
 });

@@ -264,7 +264,7 @@ test.describe('PowerPoint export', () => {
     externalRequests,
   }, testInfo) => {
     await page.goto('/');
-    await page.getByRole('button', { name: /try live demo/i }).click();
+    await page.getByRole('button', { name: /try demo/i }).click();
 
     const download = page.waitForEvent('download', { timeout: 60_000 });
     await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();

@@ -221,7 +221,7 @@ export const LegalDialogs = () => {
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">Purpose</h3>
                     <p>
                       Mermaid Slides is a free, non-commercial, open-source tool released under the
-                      MIT License for turning Markdown Mermaid diagrams and images into
+                      MIT License for turning Mermaid diagrams and images from Markdown into
                       presentations, PDFs, and PowerPoint decks.
                     </p>
                   </section>
