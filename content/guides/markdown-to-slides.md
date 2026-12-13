@@ -1,12 +1,12 @@
 ---
 slug: markdown-to-slides
-title: "Markdown with Mermaid to Slideshow — Mermaid Slides"
-h1: "Turn Markdown documentation into a Mermaid slideshow"
-description: "Present Mermaid diagrams straight from existing Markdown documentation without creating a separate deck. Learn fence parsing, heading titles, grid view, and keyboard shortcuts."
+title: "Markdown with Mermaid to Presentation — Mermaid Slides"
+h1: "Turn Markdown documentation into a Mermaid presentation"
+description: "Present Mermaid diagrams straight from existing Markdown documentation without creating a separate deck. Learn parsing rules, slide titles, grid view, and keyboard shortcuts."
 category: "Authoring"
 order: 4
 preset: "docs"
-summary: "Keep architecture prose and Mermaid diagrams in one Markdown file. Mermaid Slides extracts every fenced Mermaid block and image into full-screen slides, assigns titles from headings, and leaves surrounding prose untouched."
+summary: "Keep your written notes and Mermaid diagrams in one Markdown file. Mermaid Slides turns every diagram and image into a full-screen slide, assigns titles from headings, and keeps surrounding text out of the presentation."
 extension: "markdown-presentation-tool"
 related:
   - mermaid-presentations

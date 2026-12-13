@@ -31,8 +31,8 @@ export const HeaderNavigation = ({
         onClick={onFirst}
         disabled={isDisabled || currentIndex === 0}
         className={navButtonClass}
-        aria-label="First diagram"
-        title="First diagram (Home)"
+        aria-label="First slide"
+        title="First slide (Home)"
       >
         <SkipBack size={18} aria-hidden="true" />
       </button>
@@ -42,8 +42,8 @@ export const HeaderNavigation = ({
         onClick={onPrevious}
         disabled={isDisabled || currentIndex === 0}
         className={navButtonClass}
-        aria-label="Previous diagram"
-        title="Previous diagram (← or ↑)"
+        aria-label="Previous slide"
+        title="Previous slide (← or ↑)"
       >
         <ChevronLeft size={20} aria-hidden="true" />
       </button>
@@ -63,8 +63,8 @@ export const HeaderNavigation = ({
         onClick={onNext}
         disabled={isDisabled || currentIndex === totalDiagrams - 1}
         className={navButtonClass}
-        aria-label="Next diagram"
-        title="Next diagram (→ or ↓)"
+        aria-label="Next slide"
+        title="Next slide (→ or ↓)"
       >
         <ChevronRight size={20} aria-hidden="true" />
       </button>
@@ -74,8 +74,8 @@ export const HeaderNavigation = ({
         onClick={onLast}
         disabled={isDisabled || currentIndex === totalDiagrams - 1}
         className={navButtonClass}
-        aria-label="Last diagram"
-        title="Last diagram (End)"
+        aria-label="Last slide"
+        title="Last slide (End)"
       >
         <SkipForward size={18} aria-hidden="true" />
       </button>

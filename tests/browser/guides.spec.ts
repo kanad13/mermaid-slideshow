@@ -140,7 +140,7 @@ test('loads allowlisted guide presets into the editor and ignores unknown preset
   await page.getByRole('link', { name: /try this example in mermaid slides/i }).click();
 
   await expect(page.getByText('2 slides ready')).toBeVisible();
-  await expect(page.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+  await expect(page.getByRole('button', { name: /start presentation/i })).toBeEnabled();
 
   await page.goto('/guides/mermaid-presentations/');
   await page.getByRole('link', { name: /try this example in mermaid slides/i }).click();
@@ -148,7 +148,7 @@ test('loads allowlisted guide presets into the editor and ignores unknown preset
 
   await page.goto('/?preset=unknown-value');
   await expect(page.getByRole('textbox')).toHaveValue('');
-  await expect(page.getByRole('button', { name: /start slideshow/i })).toBeDisabled();
+  await expect(page.getByRole('button', { name: /start presentation/i })).toBeDisabled();
 
   expect(externalRequests).toEqual([]);
 });

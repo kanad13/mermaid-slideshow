@@ -6,7 +6,7 @@ description: "Export Markdown Mermaid diagrams and images to numbered 16:9 lands
 category: "Export"
 order: 2
 preset: "export"
-summary: "Save numbered 16:9 widescreen vector PDFs from Markdown Mermaid diagrams using the browser print pipeline. Diagrams stay sharp at any zoom level and retain selectable text in Chrome and Edge."
+summary: "Save clean, numbered PDF decks from Markdown Mermaid diagrams directly through your browser print dialog. Diagrams stay sharp at any zoom level and keep selectable text in Chrome and Edge."
 extension: "mermaid-slideshow"
 related:
   - mermaid-to-powerpoint
@@ -38,8 +38,8 @@ sequenceDiagram
 
 ## Export steps and print settings
 
-1. Open [Mermaid Slides](/), load or paste your Markdown file, and select **Start Slideshow**.
-2. Open **Export PDF / PPTX** in the viewer header and select **PDF (16:9 Print)**.
+1. Open [Mermaid Slides](/), load or paste your Markdown file, and select **Start Presentation**.
+2. Open **Export PDF / PPTX** in the viewer header and select **Save as PDF (via Print)**.
 3. Choose **Save as PDF** as the destination in the print dialog.
 4. Clear **Headers and footers** under **More settings** so only each slide's built-in page number appears.
 5. Keep **Margins** at **Default** so each slide fills its 16:9 page cleanly.

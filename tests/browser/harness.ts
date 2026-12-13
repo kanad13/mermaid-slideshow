@@ -97,13 +97,13 @@ export { expect };
 export const loadMarkdownFile = async (page: Page, path: string) => {
   await page.goto('/');
   await page.locator('#fileInput').setInputFiles(path);
-  await page.getByRole('button', { name: 'Start Slideshow' }).click();
+  await page.getByRole('button', { name: 'Start Presentation' }).click();
 };
 
 export const loadMarkdownText = async (page: Page, markdown: string) => {
   await page.goto('/');
   await page.getByRole('textbox').fill(markdown);
-  await page.getByRole('button', { name: 'Start Slideshow' }).click();
+  await page.getByRole('button', { name: 'Start Presentation' }).click();
 };
 
 /** Waits until no slide inside `scope` is still loading. */

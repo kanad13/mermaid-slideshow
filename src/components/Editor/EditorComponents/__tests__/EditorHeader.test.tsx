@@ -65,10 +65,10 @@ describe('EditorHeader', () => {
     expect(onTryDemo).toHaveBeenCalledTimes(1);
   });
 
-  it('describes local loading instead of uploading and omits the redundant self-link', () => {
+  it('describes local opening instead of uploading and omits the redundant self-link', () => {
     render(<EditorHeader />);
 
-    expect(screen.getByText(/load a markdown file/i)).toBeInTheDocument();
+    expect(screen.getByText(/open a markdown file/i)).toBeInTheDocument();
     expect(screen.queryByText(/upload markdown/i)).not.toBeInTheDocument();
     expect(screen.getByText(/nothing is uploaded/i)).toBeInTheDocument();
     expect(

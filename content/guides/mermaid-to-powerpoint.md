@@ -6,7 +6,7 @@ description: "Convert Mermaid diagrams and Markdown images into 16:9 PowerPoint 
 category: "Export"
 order: 1
 preset: "export"
-summary: "Build 16:9 PowerPoint (.pptx / PPT) decks from Markdown Mermaid diagrams in your browser with editable slide titles and crisp high-DPI images. Files open in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads."
+summary: "Build PowerPoint (.pptx / PPT) decks from Markdown Mermaid diagrams right in your browser with editable slide titles and crisp diagrams. Files open in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads."
 extension: "mermaid-slideshow"
 related:
   - mermaid-to-pdf
@@ -39,7 +39,7 @@ flowchart LR
 ## Export steps
 
 1. Open [Mermaid Slides](/), then paste Markdown or choose a `.md` file from disk.
-2. Select **Start Slideshow** to open the full-screen viewer.
+2. Select **Start Presentation** to open the full-screen viewer.
 3. Optional: open **Settings** in the viewer header and toggle **Show Titles** to include or omit slide headings in the `.pptx` file.
 4. Open **Export PDF / PPTX** in the viewer header and select **PowerPoint (.pptx)**.
 5. Wait for the browser to download `mermaid-slides.pptx` and open it in PowerPoint, Google Slides, or Keynote.

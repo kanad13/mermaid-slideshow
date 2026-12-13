@@ -1,6 +1,6 @@
 /**
  * Compact workspace toolbar for choosing a local Markdown file, loading the built-in sample deck,
- * clearing the editor, inspecting the ready slide count, and starting the slideshow.
+ * clearing the editor, inspecting the ready slide count, and starting the presentation.
  */
 import { BookOpen, FolderOpen, Play, Trash2 } from 'lucide-react';
 
@@ -81,7 +81,7 @@ export const ActionButtons = ({
           }`}
         >
           <Play size={14} aria-hidden="true" />
-          <span>Start Slideshow</span>
+          <span>Start Presentation</span>
         </button>
       </div>
     </div>

@@ -45,7 +45,7 @@ const EXTENSION_CATALOG = {
   'lightweight-markdown-preview': {
     name: 'Lightweight Markdown Preview',
     summary:
-      'Private Markdown preview beside your VS Code editor with D2 diagrams, Mermaid, LaTeX math, highlighted code, and an outline sidebar.',
+      'Private Markdown preview beside your editor with Mermaid and D2 diagrams, math equations, highlighted code, and an outline sidebar.',
     marketplace:
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.lightweight-markdown-preview',
     openVsx: 'https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview',
@@ -53,7 +53,7 @@ const EXTENSION_CATALOG = {
   'mermaid-slideshow': {
     name: 'Mermaid Slideshow',
     summary:
-      'Live full-panel slideshow of every Mermaid diagram in a Markdown file inside VS Code, keeping prose out of the way.',
+      'Present every Mermaid diagram in a Markdown file directly inside VS Code, keeping surrounding notes out of the way.',
     marketplace:
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.mermaid-slideshow',
     openVsx: 'https://open-vsx.org/extension/KunalPathak/mermaid-slideshow',
@@ -61,7 +61,7 @@ const EXTENSION_CATALOG = {
   'markdown-presentation-tool': {
     name: 'Markdown Presentation Tool',
     summary:
-      'Turn Markdown slide sections and Mermaid diagrams into a live slide deck beside your VS Code editor without exporting.',
+      'Turn marked Markdown sections and Mermaid diagrams into a live presentation beside your editor.',
     marketplace:
       'https://marketplace.visualstudio.com/items?itemName=KunalPathak.markdown-presentation-tool',
     openVsx: 'https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool',
@@ -555,7 +555,7 @@ function renderGuidesIndex(guides, cssSitePath, isRelativeBase) {
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
   const title = 'Mermaid Slides Guides — Presentations, Export & Offline Workflows';
   const description =
-    'Practical guides for building Mermaid presentations from Markdown, exporting to PowerPoint (.pptx) and 16:9 vector PDFs, and running completely offline.';
+    'Practical guides for turning Markdown Mermaid diagrams into presentations, exporting to PowerPoint and PDF, customizing themes, and running offline.';
 
   const featuredGuide = guides.find((g) => g.meta.slug === 'mermaid-presentations');
   const remainingGuides = featuredGuide
@@ -658,7 +658,7 @@ ${renderNavbar(depth, isRelativeBase, true)}
         Mermaid Slides workflow guides
       </h1>
       <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-        Step-by-step documentation for building Mermaid presentations from Markdown, comparing presentation tools, exporting to PowerPoint and 16:9 vector PDFs, configuring Mermaid 12 frontmatter, and running completely offline.
+        Step-by-step guides for creating Mermaid presentations from Markdown, comparing presentation tools, exporting to PowerPoint and PDF, customizing diagram themes, and running completely offline.
       </p>
       <div class="mt-6">
         <a href="${escapeHtml(appHref)}" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:hover:bg-blue-500">

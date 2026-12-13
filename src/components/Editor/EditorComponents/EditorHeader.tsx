@@ -83,7 +83,7 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
 
       <header id="top" className="mx-auto max-w-5xl scroll-mt-20 px-6 pt-12 pb-8 text-center">
         <p className="inline-flex items-center gap-2 rounded-full border border-blue-200/80 bg-blue-50/80 px-3.5 py-1 text-xs font-medium text-blue-700 dark:border-blue-900/80 dark:bg-blue-950/60 dark:text-blue-300">
-          Free · Open Source · Runs in your browser
+          Free &amp; Open Source · No Login · No Tracking
         </p>
 
         <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl dark:text-white">
@@ -91,9 +91,8 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
         </h1>
 
         <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
-          Load a Markdown file or paste Mermaid diagrams and images to run full-screen
-          presentations, then export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally.
-          Nothing is uploaded.
+          Open a Markdown file or paste your diagrams to present full-screen and export to PDF or
+          PowerPoint. Everything runs in your browser — nothing is uploaded.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

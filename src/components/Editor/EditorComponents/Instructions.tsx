@@ -1,15 +1,17 @@
 /**
  * Landing-page product overview below the Markdown workspace.
  *
- * Opens with a unified four-pillar `#why-mermaid-slides` summary (MIT open source, local-first
- * privacy, zero-setup Markdown workflow, and multi-channel deployment) before preview screenshots,
- * workflow steps, detailed capability cards, offline channels, companion VS Code extensions, FAQ,
- * and author attribution. Uses local bundled preview images inside `<picture>` elements so
- * light/dark previews adapt via `prefers-color-scheme` without scripts or external requests across
- * web, offline, and Docker builds. Guide links open in a new tab so exploring docs never clears
- * unsaved Markdown in memory. Offline channels (`#run-offline`) stay separate from companion VS
- * Code extensions (`#vscode-extensions`) because the extensions live in separate repositories and
- * do not export PDF or PowerPoint. FAQ entries mirror the `FAQPage` JSON-LD in `index.html`.
+ * Opens with a unified four-pillar `#why-mermaid-slides` summary (free open source, no login or
+ * tracking, PDF and PowerPoint export, and flexible ways to run) before preview screenshots,
+ * workflow steps, six non-overlapping capability cards, offline channels, companion VS Code
+ * extensions, FAQ, and author attribution. Keeps landing copy plain and benefit-focused while
+ * linking to `/guides/` for deeper technical reference. Uses local bundled preview images inside
+ * `<picture>` elements so light/dark previews adapt via `prefers-color-scheme` without scripts or
+ * external requests across web, offline, and Docker builds. Guide links open in a new tab so
+ * exploring docs never clears unsaved Markdown in memory. Offline channels (`#run-offline`) stay
+ * separate from companion VS Code extensions (`#vscode-extensions`) because the extensions live in
+ * separate repositories and do not export PDF or PowerPoint. FAQ entries mirror the `FAQPage`
+ * JSON-LD in `index.html`.
  */
 import {
   BookOpen,
@@ -25,60 +27,60 @@ import {
   HardDrive,
   Image as ImageIcon,
   Layers,
+  Presentation,
   Scale,
   ShieldCheck,
-  Zap,
 } from 'lucide-react';
 
 const CORE_PILLARS = [
   {
     icon: Scale,
     tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
-    title: 'Free & MIT open source',
+    title: 'Free & open source',
     description:
-      'Every presentation and export feature is free with no paywalls, seat limits, watermarks, or vendor lock-in.',
+      'Every presentation and export feature is free under the MIT License. No paywalls, watermarks, or usage limits.',
   },
   {
     icon: ShieldCheck,
     tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
-    title: 'Private by architecture',
+    title: 'No login, no tracking',
     description:
-      'No backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.',
+      'Start immediately with no account, cookies, analytics, or uploads. Your Markdown stays on your device.',
   },
   {
-    icon: Zap,
+    icon: FileDown,
     tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'Zero-setup workflow',
+    title: 'Export to PDF & PowerPoint',
     description:
-      'Load any Markdown file straight into a full-screen presentation or export 16:9 vector PDF and PowerPoint (.pptx) with no build step.',
+      'Turn diagrams into clean PDFs or editable PowerPoint decks ready for PowerPoint, Google Slides, and Keynote.',
   },
   {
     icon: Globe,
     tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
-    title: 'Multiple ways to deploy',
+    title: 'Run it your way',
     description:
-      'Use the hosted web app, run the offline zip or non-root Docker image locally on 127.0.0.1, or pair with companion VS Code extensions.',
+      'Use it right in your browser, download the offline package, run it in Docker, or present inside VS Code.',
   },
 ];
 
 const WORKFLOW_STEPS = [
   {
     step: '01',
-    title: 'Load your Markdown',
+    title: 'Open your Markdown',
     description:
-      'Choose a .md file, drop it onto the editor, or paste text. Each fenced Mermaid block and Markdown image becomes one slide, titled by its nearest preceding heading.',
+      'Choose a .md file, drop it onto the page, or paste text. Each Mermaid diagram and image becomes a slide, titled by the heading above it.',
   },
   {
     step: '02',
     title: 'Present full-screen',
     description:
-      'Move with arrow keys, Home, End, and ESC. Open the thumbnail grid to jump between slides, toggle titles, or auto-hide the header while presenting.',
+      'Move through slides with arrow keys, Home, End, and ESC. Open the slide grid to jump around, toggle titles, or hide the top bar.',
   },
   {
     step: '03',
     title: 'Export to PDF or PowerPoint',
     description:
-      'Open Export PDF / PPTX in the viewer header for numbered 16:9 vector PDFs or PowerPoint (.pptx) decks ready for PowerPoint, Google Slides, and Keynote.',
+      'Open Export PDF / PPTX in the top bar to save a clean PDF or download a PowerPoint (.pptx) deck for PowerPoint, Google Slides, or Keynote.',
   },
 ];
 
@@ -86,56 +88,56 @@ const CAPABILITIES = [
   {
     icon: FileDown,
     tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
-    title: 'Mermaid to PowerPoint (PPT / PPTX)',
+    title: 'Export to PowerPoint',
     description:
-      'Builds .pptx decks in your browser with editable slide titles and high-DPI diagram images on white slides. Opens in PowerPoint, Google Slides, and Keynote.',
+      'Downloads a PowerPoint (.pptx) deck with editable slide titles and crisp diagrams on white slides for PowerPoint, Google Slides, and Keynote.',
     guideHref: 'guides/mermaid-to-powerpoint/',
     guideLabel: 'PowerPoint export guide',
   },
   {
     icon: FileText,
     tint: 'bg-indigo-50 text-indigo-600 dark:bg-indigo-950/70 dark:text-indigo-400',
-    title: 'Mermaid to 16:9 vector PDF',
+    title: 'Save as PDF',
     description:
-      'Prints numbered widescreen slides from your browser with crisp vector diagrams and selectable diagram text in Chrome and Edge.',
+      'Saves one clean, numbered page per slide directly through your browser so diagrams stay sharp when zoomed, shared, or printed.',
     guideHref: 'guides/mermaid-to-pdf/',
-    guideLabel: 'Vector PDF guide',
-  },
-  {
-    icon: Layers,
-    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
-    title: 'Mermaid 12, ELK & frontmatter',
-    description:
-      'Renders Mermaid 12 diagrams with ELK layout, adapts to your OS light or dark theme automatically while keeping exports light, and honors per-diagram YAML frontmatter.',
-    guideHref: 'guides/mermaid-12-elk-and-frontmatter/',
-    guideLabel: 'Mermaid 12 & frontmatter guide',
-  },
-  {
-    icon: ShieldCheck,
-    tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
-    title: 'Offline zip & Docker mode',
-    description:
-      'Run the exact same static app on 127.0.0.1 behind a firewall with strict CSP and zero external requests when paired with local images.',
-    guideHref: 'guides/offline-and-docker/',
-    guideLabel: 'Offline & self-hosting guide',
-  },
-  {
-    icon: ImageIcon,
-    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
-    title: 'Markdown images as slides',
-    description:
-      'Extracts Markdown images alongside Mermaid diagrams in document order, fits portrait and landscape images inside the viewport, and includes them in exports.',
-    guideHref: 'guides/markdown-images-to-slides/',
-    guideLabel: 'Markdown images guide',
+    guideLabel: 'PDF export guide',
   },
   {
     icon: FileCode2,
     tint: 'bg-rose-50 text-rose-600 dark:bg-rose-950/70 dark:text-rose-400',
-    title: 'Markdown docs straight to slides',
+    title: 'Present straight from your docs',
     description:
-      'Keeps surrounding prose untouched while extracting fenced Mermaid blocks. Runs Mermaid in strict mode and isolates syntax or image errors to their own card.',
+      'Reads your existing Markdown files and skips surrounding notes, so you never have to copy diagrams into a separate presentation tool.',
     guideHref: 'guides/markdown-to-slides/',
-    guideLabel: 'Markdown-to-slides guide',
+    guideLabel: 'Markdown presentation guide',
+  },
+  {
+    icon: ImageIcon,
+    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
+    title: 'Mix images with diagrams',
+    description:
+      'Includes screenshots and photos right beside your Mermaid diagrams in order, sized cleanly on screen and included in exports.',
+    guideHref: 'guides/markdown-images-to-slides/',
+    guideLabel: 'Markdown images guide',
+  },
+  {
+    icon: Presentation,
+    tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
+    title: 'Distraction-free presenter',
+    description:
+      'Step through slides with keyboard shortcuts, inspect the whole deck in a slide grid, toggle titles, or hide the top bar during talks.',
+    guideHref: 'guides/mermaid-presentations/',
+    guideLabel: 'Presentation workflow guide',
+  },
+  {
+    icon: Layers,
+    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
+    title: 'Modern diagrams & automatic themes',
+    description:
+      'Renders all Mermaid diagram types, follows your light or dark mode on screen while keeping exports bright, and isolates broken diagrams.',
+    guideHref: 'guides/mermaid-12-elk-and-frontmatter/',
+    guideLabel: 'Diagram & theme guide',
   },
 ];
 
@@ -147,7 +149,7 @@ const VSCODE_EXTENSIONS = [
     openVsxHref:
       'https://open-vsx.org/extension/KunalPathak/lightweight-markdown-preview',
     description:
-      'Private Markdown preview beside your editor with D2 diagrams, Mermaid (GitHub and Azure DevOps syntax), LaTeX math, highlighted code, and an outline sidebar.',
+      'Private Markdown preview beside your editor with Mermaid and D2 diagrams, math equations, highlighted code, and an outline sidebar.',
   },
   {
     name: 'Mermaid Slideshow',
@@ -156,7 +158,7 @@ const VSCODE_EXTENSIONS = [
     openVsxHref:
       'https://open-vsx.org/extension/KunalPathak/mermaid-slideshow',
     description:
-      'Live full-panel slideshow of every Mermaid diagram in a Markdown file inside VS Code, keeping surrounding prose out of the way.',
+      'Present every Mermaid diagram in a Markdown file directly inside VS Code, keeping surrounding notes out of the way.',
   },
   {
     name: 'Markdown Presentation Tool',
@@ -165,7 +167,7 @@ const VSCODE_EXTENSIONS = [
     openVsxHref:
       'https://open-vsx.org/extension/KunalPathak/markdown-presentation-tool',
     description:
-      'Turn Markdown slide sections and Mermaid diagrams into a live slide deck beside your editor without exporting.',
+      'Turn marked Markdown sections and Mermaid diagrams into a live presentation beside your editor.',
   },
 ];
 
@@ -173,38 +175,38 @@ const FAQ_ITEMS = [
   {
     question: 'How do I export Mermaid diagrams to PowerPoint (PPT / PPTX)?',
     answer:
-      'Load or paste your Markdown, click Start Slideshow, and open Export PDF / PPTX in the viewer header to download a .pptx file. Each slide has a native editable title and a high-DPI PNG diagram on a white background, ready to open in PowerPoint, Google Slides, or Keynote. Remote images embed only when their host allows cross-origin requests.',
+      'Open or paste your Markdown, click Start Presentation, and choose Export PDF / PPTX in the top bar to download a .pptx file. Each slide has an editable title and a crisp diagram on a white background, ready for PowerPoint, Google Slides, or Keynote. Linked web images are included when their website allows downloading them.',
   },
   {
-    question: 'How do I export Mermaid diagrams to a 16:9 vector PDF?',
+    question: 'How do I export Mermaid diagrams to PDF?',
     answer:
-      'Open Export PDF / PPTX in the viewer header and choose PDF. Your browser opens its print dialog with one numbered 16:9 landscape page per slide and keeps diagrams as vectors with selectable text in Chrome and Edge. Use Chrome, Edge, or Firefox for exact 16:9 sizing, because Safari prints onto the paper selected in its dialog.',
+      'Open Export PDF / PPTX in the viewer header and choose Save as PDF (via Print). Your browser opens its print dialog with one numbered landscape page per slide and keeps diagrams sharp at any zoom level. Chrome, Edge, and Firefox produce exact slide-sized pages, while Safari prints onto the paper selected in its dialog.',
   },
   {
     question: 'Does this app upload or store my Markdown?',
     answer:
-      'No. Markdown parsing, Mermaid rendering, and PDF or PowerPoint exports run locally in your browser. This app has no backend, accounts, analytics, tracking, cookies, or browser storage. On the hosted web version, Cloudflare and GitHub Pages receive standard page-request metadata (including your IP address), and remote image URLs in your Markdown are requested directly by your browser.',
+      'No. Reading your Markdown, rendering diagrams, and creating PDF or PowerPoint files all happen locally in your browser. This app has no login, backend, analytics, tracking, cookies, or browser storage. On the hosted website, Cloudflare and GitHub Pages receive basic connection details (including your IP address) to deliver the page, and external image links in your Markdown are loaded directly by your browser.',
   },
   {
-    question: 'What Markdown syntax becomes a slide?',
+    question: 'What parts of my Markdown file become slides?',
     answer:
-      'Each fenced Mermaid block (three or more backticks or tildes) becomes a diagram slide, and each Markdown image becomes an image slide. The nearest preceding heading becomes that slide title. Prose and blocks quoted inside other fenced code blocks stay out of the slides.',
+      'Each Mermaid code block and each Markdown image becomes its own slide, titled by the heading directly above it. Regular paragraphs, lists, and quoted code examples stay in your document and out of the presentation.',
   },
   {
     question: 'Can I run this app completely offline or behind a firewall?',
     answer:
-      'Yes. Download the offline zip package (with Windows, macOS, and Linux launchers bound to 127.0.0.1) or run the GitHub Packages Docker container locally. Using local or bundled images in those modes avoids all external network requests.',
+      'Yes. Download the offline zip package (with ready-to-run launchers for Windows, macOS, and Linux) or run the Docker container locally on your computer. When paired with local images, both options work with zero external internet requests.',
   },
   {
-    question: 'Which Mermaid diagram types and versions are supported?',
+    question: 'Which Mermaid diagram types and themes are supported?',
     answer:
-      'This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, gitGraph, and other Mermaid 12 diagram types. Any theme or layout set in a diagram YAML frontmatter block takes precedence, and exports always use light colors even when your OS uses dark mode.',
+      'This app bundles Mermaid 12 and supports flowcharts, sequence diagrams, architecture, C4, ER, class, state, Gantt, mind maps, timelines, pie charts, git graphs, and more. It follows your computer light or dark mode on screen, always uses clean white backgrounds for exports, and respects custom per-diagram theme or layout settings.',
   },
   {
     question:
       'When should I use Mermaid Slides instead of Marp, Slidev, or Mermaid Chart for presentations?',
     answer:
-      'Use this app when your diagrams already live in Markdown docs and you want an instant, private, zero-install presentation or PowerPoint and PDF export without writing slide delimiters. Use Marp, Slidev, or Reveal.js when you need prose-heavy bullet slides, custom layouts, or interactive components, and use Mermaid Chart when your team needs hosted collaboration or cloud link sharing.',
+      'Use this app when your diagrams already live in Markdown docs and you want an instant, free, private presentation or PowerPoint and PDF export with no sign-up or setup. Use Marp, Slidev, or Reveal.js when you need text-heavy bullet presentations with custom layouts, and use Mermaid Chart when your team needs hosted cloud collaboration and link sharing.',
   },
 ];
 
@@ -224,12 +226,11 @@ export const Instructions = () => {
             id="why-mermaid-slides-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Open-source, private Mermaid presentations without cloud lock-in
+            Private Mermaid presentations without cloud lock-in
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Unlike account-gated cloud slide editors or build-heavy presentation frameworks, this
-            app combines zero-install browser presenting, local PDF and PowerPoint export, and
-            self-hosted offline deployment in one MIT-licensed tool.{' '}
+            Skip account-gated cloud editors and heavy slide frameworks. Present directly from your
+            Markdown files, export to PDF or PowerPoint, and keep full control over your work.{' '}
             <a
               href="guides/mermaid-presentations/"
               target="_blank"
@@ -281,11 +282,11 @@ export const Instructions = () => {
             id="showcase-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Full-screen viewer and slide grid overview
+            Present full-screen or see every slide at once
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Present one slide at a time with keyboard controls or scan the entire deck in a
-            thumbnail grid before exporting to PDF or PowerPoint.
+            Step through slides cleanly with your keyboard, or open the grid view to jump anywhere
+            and check diagrams before exporting to PDF or PowerPoint.
           </p>
         </div>
 
@@ -296,7 +297,7 @@ export const Instructions = () => {
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
               <span className="ml-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                Full-screen Viewer &amp; Export
+                Full-screen Presentation &amp; Export
               </span>
             </div>
             <picture>
@@ -311,7 +312,7 @@ export const Instructions = () => {
               />
             </picture>
             <figcaption className="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
-              Full-screen slide view with keyboard navigation, progress bar, and{' '}
+              Clean full-screen view with keyboard shortcuts, progress bar, and{' '}
               <strong className="whitespace-nowrap font-medium text-slate-900 dark:text-slate-200">
                 Export PDF / PPTX
               </strong>
@@ -325,7 +326,7 @@ export const Instructions = () => {
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
               <span aria-hidden="true" className="h-2.5 w-2.5 rounded-full bg-slate-300 dark:bg-slate-700" />
               <span className="ml-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-                Thumbnail Grid Overview
+                Slide Grid Overview
               </span>
             </div>
             <picture>
@@ -340,8 +341,8 @@ export const Instructions = () => {
               />
             </picture>
             <figcaption className="border-t border-slate-200/80 px-4 py-3 text-xs leading-relaxed text-slate-600 dark:border-slate-800 dark:text-slate-400">
-              Thumbnail grid showing all slides at once so you can jump to any slide or catch
-              syntax errors.
+              See every slide together so you can jump straight to any diagram or catch syntax
+              mistakes early.
             </figcaption>
           </figure>
         </div>
@@ -360,7 +361,7 @@ export const Instructions = () => {
             id="how-it-works-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Three steps from Markdown to slides
+            Three steps from Markdown to a presentation
           </h2>
         </div>
 
@@ -397,7 +398,7 @@ export const Instructions = () => {
             id="features-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Built for Markdown-first technical decks
+            Everything you need to present and share
           </h2>
         </div>
 
@@ -453,12 +454,11 @@ export const Instructions = () => {
             id="run-offline-heading"
             className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
           >
-            Offline zip package or Docker container
+            Use it offline or on your own machine
           </h2>
           <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-            Both channels serve the same static app locally on{' '}
-            <code className="font-mono text-xs">127.0.0.1</code>. Pair either with local or bundled
-            images to avoid all external network requests.
+            Working on a flight, behind a firewall, or without internet access? Run the exact same
+            app privately on your own computer — accessible only to you by default.
           </p>
         </div>
 
@@ -471,11 +471,11 @@ export const Instructions = () => {
                   className="text-emerald-600 dark:text-emerald-400"
                   aria-hidden="true"
                 />
-                <h3>Offline zip package</h3>
+                <h3>Offline download (zip)</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Download the self-contained release zip with Python, Node.js, shell, and Windows
-                launchers listening on <code className="font-mono text-xs">127.0.0.1</code>.
+                Download a self-contained zip with ready-to-run launchers for Windows, macOS, and
+                Linux. Works completely offline with no install required.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">
@@ -513,9 +513,8 @@ export const Instructions = () => {
                 <h3>Docker container</h3>
               </div>
               <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
-                Run the non-root image from GitHub Packages bound to{' '}
-                <code className="font-mono text-xs">127.0.0.1:3000</code> for air-gapped or local
-                team environments.
+                Run the official container locally from GitHub Packages for reproducible setups on
+                your machine or inside private team networks.
               </p>
             </div>
             <div className="mt-5 flex flex-wrap items-center gap-x-5 gap-y-2">

@@ -69,7 +69,7 @@ test.describe('fixture deck in the viewer', () => {
     );
     await page.keyboard.press('Home');
     await expect(counter(page)).toHaveText(`1 of ${FIXTURE_SLIDE_COUNT}`);
-    await page.getByTitle(/Next diagram/).click();
+    await page.getByTitle(/Next slide/).click();
     await expect(counter(page)).toHaveText(`2 of ${FIXTURE_SLIDE_COUNT}`);
 
     await page.getByRole('button', { name: /grid/i }).click();
@@ -83,7 +83,7 @@ test.describe('fixture deck in the viewer', () => {
 
     await page.keyboard.press('Escape');
     await expect(
-      page.getByRole('button', { name: 'Start Slideshow' })
+      page.getByRole('button', { name: 'Start Presentation' })
     ).toBeVisible();
   });
 
@@ -228,7 +228,7 @@ test('renders the bundled sample deck without errors or outside requests', async
 }) => {
   await page.goto('/');
   await page.getByRole('button', { name: /load sample/i }).click();
-  await page.getByRole('button', { name: /start slideshow/i }).click();
+  await page.getByRole('button', { name: /start presentation/i }).click();
   await page.getByRole('button', { name: /grid/i }).click();
   await waitForSlidesToSettle(page);
 
@@ -238,7 +238,7 @@ test('renders the bundled sample deck without errors or outside requests', async
   await expect(page.locator('.slide-svg > svg')).toHaveCount(5);
 
   // Portrait photo (673x1024) on Slide 3 must fit completely inside the desktop viewport.
-  await page.getByRole('button').filter({ hasText: /^Mix Markdown images alongside diagrams/ }).click();
+  await page.getByRole('button').filter({ hasText: /^Mix images alongside diagrams/ }).click();
   await expect(page.getByText('3 of 6')).toBeVisible();
   const sampleImage = page.getByAltText('Flowering plant growing in sand');
   await expect(sampleImage).toBeVisible();

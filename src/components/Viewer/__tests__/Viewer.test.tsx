@@ -72,7 +72,7 @@ describe('Viewer', () => {
 
     expect(screen.getByRole('heading', { name: 'First' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByTitle(/Next diagram/));
+    fireEvent.click(screen.getByTitle(/Next slide/));
     expect(screen.getByRole('heading', { name: 'Second' })).toBeInTheDocument();
     expect(
       await screen.findByText('Parse error on line 2')

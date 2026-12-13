@@ -24,20 +24,20 @@ describe('App', () => {
     const { unmount } = render(<App />);
 
     expect(screen.getByText('2 slides ready')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /start presentation/i })).toBeEnabled();
     unmount();
 
     window.history.replaceState({}, '', '/?preset=unknown');
     render(<App />);
     expect(screen.getByRole('textbox')).toHaveValue('');
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeDisabled();
+    expect(screen.getByRole('button', { name: /start presentation/i })).toBeDisabled();
   });
 
   it('renders editor by default', () => {
     render(<App />);
 
     expect(screen.getByText(/choose file/i)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /start presentation/i })).toBeInTheDocument();
   });
 
   it('starts in editor mode without viewer controls mounted', () => {
@@ -61,7 +61,7 @@ describe('App', () => {
     fireEvent.change(screen.getByRole('textbox'), {
       target: { value: deck },
     });
-    fireEvent.click(screen.getByRole('button', { name: /start slideshow/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start presentation/i }));
 
     expect(screen.getByRole('heading', { name: 'Architecture' })).toBeInTheDocument();
     await waitFor(() =>
@@ -72,12 +72,12 @@ describe('App', () => {
 
     const textbox = screen.getByRole('textbox');
     expect(textbox).toHaveValue(deck);
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /start presentation/i })).toBeEnabled();
 
     fireEvent.change(textbox, {
       target: { value: '# Revised\n\n```mermaid\ngraph TD\n  B --> C\n```\n' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /start slideshow/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start presentation/i }));
     expect(screen.getByRole('heading', { name: 'Revised' })).toBeInTheDocument();
     await waitFor(() =>
       expect(document.querySelector('.slide-svg svg')).not.toBeNull()
@@ -96,7 +96,7 @@ describe('App', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: 'One Markdown file becomes slides, PDF, and PowerPoint',
+        name: 'One Markdown file becomes a presentation, PDF, and PowerPoint',
       })
     ).toBeInTheDocument();
     await waitFor(() =>
@@ -107,6 +107,6 @@ describe('App', () => {
 
     expect(screen.getByRole('textbox')).not.toHaveValue('');
     expect(screen.getByText('6 slides ready')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
+    expect(screen.getByRole('button', { name: /start presentation/i })).toBeEnabled();
   });
 });

@@ -13,6 +13,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 ### Changed
 
 - Updated homepage `<title>`, `<meta name="description">`, hero `<h1>`/subtitle, Open Graph/X cards, `SoftwareApplication.alternateName`, and `/guides/` hub metadata to cover Mermaid presentations alongside PDF and PowerPoint export.
+- Refactored the landing page, built-in 6-slide live demo, `/guides/` hub intro, metadata, and regenerated preview/Open Graph images to use plain, benefit-first wording (free and open source, no login, no tracking, PDF/PowerPoint export, flexible offline/Docker/VS Code usage) without internal technical jargon on the homepage, while keeping exact technical specs inside the dedicated guides and repository docs.
+- Standardized deck-level labels on **presentation** and frame-level labels on **slide**, renaming **Start Slideshow** to **Start Presentation**, updating viewer navigation tooltips to refer to slides, renaming the PDF menu option to **Save as PDF (via Print)**, and removing duplicate offline/Docker coverage from the landing feature grid.
+
+### Fixed
+
+- Fixed a stale PDF menu label in the `/guides/mermaid-to-pdf/` guide so step instructions match the viewer export menu exactly.
 
 ## [1.9.2] - 2026-12-12
 

@@ -52,21 +52,21 @@ describe('Editor', () => {
     ).toBeLessThanOrEqual(1);
   });
 
-  it('starts the slideshow with the slides parsed from the current text', async () => {
+  it('starts the presentation with the slides parsed from the current text', async () => {
     const onViewDiagrams = vi.fn();
     renderControlledEditor(onViewDiagrams);
 
     fireEvent.change(screen.getByRole('textbox'), {
       target: { value: '# One\n\n```mermaid\ngraph TD\n  A --> B\n```\n' },
     });
-    fireEvent.click(screen.getByRole('button', { name: /start slideshow/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start presentation/i }));
 
     expect(onViewDiagrams).toHaveBeenCalledWith([
       expect.objectContaining({ title: 'One', type: 'flowchart' }),
     ]);
   });
 
-  it('explains why a slideshow cannot start when no slides were found', async () => {
+  it('explains why a presentation cannot start when no slides were found', async () => {
     const onViewDiagrams = vi.fn();
     renderControlledEditor(onViewDiagrams);
 
@@ -78,7 +78,7 @@ describe('Editor', () => {
       screen.getByText(/no mermaid diagrams or images found/i)
     ).toBeInTheDocument();
     expect(
-      screen.getByRole('button', { name: /start slideshow/i })
+      screen.getByRole('button', { name: /start presentation/i })
     ).toBeDisabled();
     expect(onViewDiagrams).not.toHaveBeenCalled();
   });
@@ -92,7 +92,7 @@ describe('Editor', () => {
 
     expect(screen.getByRole('textbox')).toHaveValue('');
     expect(
-      screen.getByRole('button', { name: /start slideshow/i })
+      screen.getByRole('button', { name: /start presentation/i })
     ).toBeDisabled();
   });
 
@@ -327,7 +327,7 @@ describe('Editor', () => {
 
     expect(
       screen.getByRole('heading', {
-        name: /open-source, private mermaid presentations without cloud lock-in/i,
+        name: /private mermaid presentations without cloud lock-in/i,
       })
     ).toBeInTheDocument();
     expect(
@@ -342,7 +342,7 @@ describe('Editor', () => {
       'previews/grid-light.png'
     );
     expect(
-      screen.getByRole('heading', { name: /three steps from markdown to slides/i })
+      screen.getByRole('heading', { name: /three steps from markdown to a presentation/i })
     ).toBeInTheDocument();
     expect(
       screen.getByRole('heading', { name: /frequently asked questions/i })
