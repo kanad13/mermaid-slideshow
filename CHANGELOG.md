@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.1] - 2026-12-13
+
 ### Changed
 
 - Simplified the landing page above the fold: trimmed navbar links to five items (`Features`, `Run offline`, `FAQ`, `Guides`, `GitHub`), removed duplicate hero CTA buttons (`Try Live Demo` and `Read Guides`), unified sample loading into one **Try Demo** button in the workspace toolbar, hid **Clear** when the editor is empty, dropped clunky "Markdown Mermaid" stacking, and consolidated `#why-mermaid-slides`, `#how-it-works`, and `#features` into one six-card **Features** section directly below the preview.
