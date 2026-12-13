@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.0] - 2026-12-13
+
 ### Added
 
 - Added a unified **Why Mermaid Slides** four-pillar summary section on the landing page (and mirrored in static fallback HTML, `README.md`, and `llms.txt`) highlighting MIT open source, local-first privacy, zero-setup Markdown workflows, and multi-channel deployment (web, offline zip, Docker, and companion VS Code extensions).
