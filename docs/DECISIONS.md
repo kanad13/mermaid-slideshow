@@ -170,7 +170,7 @@ The offline Node and Python launchers bind to `127.0.0.1` by default unless `--h
 
 ### Selected approach
 
-`scripts/build-guides.mjs` compiles Markdown files in [`content/guides/`](../content/guides/) into static HTML pages (`/guides/` and `/guides/<slug>/`) plus auto-generated `sitemap.xml` and `llms.txt` guide listings for both web (`--base /`) and offline/Docker (`--base ./`) builds.
+`scripts/build-guides.mjs` compiles Markdown files in [`content/guides/`](../content/guides/) into static HTML pages (`/guides/` and `/guides/<slug>/`) plus auto-generated `sitemap.xml` (with git-derived `<lastmod>` dates) and `llms.txt` guide listings for both web (`--base /`) and offline/Docker (`--base ./`) builds.
 
 - Each guide page reuses the compiled Tailwind stylesheet, ships zero JavaScript (`script-src 'none'` CSP), and embeds pre-rendered light/dark Mermaid 12 diagrams (`public/guides/diagrams/`) alongside collapsible Mermaid source blocks.
 - Each guide owns one distinct product workflow with unique mechanics and limits (no synonym-swapped doorway pages).

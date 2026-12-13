@@ -13,7 +13,7 @@ import { parseMermaidDiagrams } from '../mermaidParser';
 describe('resolvePresetFromSearch', () => {
   it('resolves every allowlisted preset to a valid multi-slide Markdown deck', () => {
     const ids = Object.keys(GUIDE_PRESETS) as GuidePresetId[];
-    expect(ids).toEqual(['export', 'docs', 'images', 'frontmatter']);
+    expect(ids).toEqual(['export', 'presentation', 'docs', 'images', 'frontmatter']);
 
     for (const id of ids) {
       const markdown = resolvePresetFromSearch(`?preset=${id}`);

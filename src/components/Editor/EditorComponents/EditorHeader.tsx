@@ -13,6 +13,7 @@ interface EditorHeaderProps {
 }
 
 const SECTION_LINKS = [
+  { href: '#why-mermaid-slides', label: 'Why' },
   { href: '#showcase', label: 'Preview' },
   { href: '#how-it-works', label: 'How it works' },
   { href: '#features', label: 'Features' },
@@ -86,12 +87,13 @@ export const EditorHeader = ({ onTryDemo }: EditorHeaderProps) => {
         </p>
 
         <h1 className="mx-auto mt-4 max-w-3xl text-3xl font-bold tracking-tight text-slate-900 [text-wrap:balance] sm:text-4xl dark:text-white">
-          Turn Markdown Mermaid diagrams into slides, PDF, and PowerPoint
+          Turn Markdown Mermaid diagrams into presentations, PDF, and PowerPoint
         </h1>
 
         <p className="mx-auto mt-3.5 max-w-2xl text-base leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
-          Load a Markdown file or paste Mermaid diagrams and images to present full-screen, then
-          export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally. Nothing is uploaded.
+          Load a Markdown file or paste Mermaid diagrams and images to run full-screen
+          presentations, then export 16:9 vector PDF or PowerPoint (.pptx / PPT) decks locally.
+          Nothing is uploaded.
         </p>
 
         <div className="mt-6 flex flex-wrap items-center justify-center gap-3">

@@ -1,6 +1,13 @@
 # Mermaid Slides
 
-> Mermaid Slides is a free, MIT-licensed browser app that turns Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks compatible with PowerPoint, Google Slides, and Keynote. Markdown stays on the user's device and is never uploaded.
+> Mermaid Slides is a free, MIT-licensed browser app that turns Mermaid diagrams and images in any Markdown file into full-screen Mermaid presentations, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks compatible with PowerPoint, Google Slides, and Keynote. Markdown stays on the user's device and is never uploaded.
+
+## Why Mermaid Slides
+
+- **Free & MIT open source:** All presentation and PDF/PowerPoint export features ship with no paywalls, accounts, or watermarks.
+- **Private by architecture:** No backend, accounts, analytics, tracking, cookies, or browser storage; Markdown stays on the user's device.
+- **Zero-setup workflow:** Extracts diagrams and images directly from engineering docs without slide delimiters or build toolchains.
+- **Multiple deployment options:** Hosted web app (`mermaid-slides.com`), self-contained offline zip (`127.0.0.1`), non-root Docker container (`ghcr.io/kanad13/mermaid-slideshow`), and companion VS Code extensions.
 
 ## How it works
 

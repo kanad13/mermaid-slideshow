@@ -4,7 +4,7 @@ title: "Markdown Images & Diagrams to Slides — Mermaid Slides"
 h1: "Combine Markdown images and Mermaid diagrams in one slideshow"
 description: "Mix screenshots, photos, and Mermaid diagrams from one Markdown file into a full-screen slide deck, 16:9 vector PDF, or PowerPoint (.pptx). Understand viewport fit and remote image privacy."
 category: "Authoring"
-order: 4
+order: 5
 preset: "images"
 summary: "Every Markdown image becomes a full-screen slide alongside your Mermaid diagrams in document order. Learn how viewport sizing, multiple images per line, remote image privacy, and PowerPoint CORS rules work."
 extension: "lightweight-markdown-preview"

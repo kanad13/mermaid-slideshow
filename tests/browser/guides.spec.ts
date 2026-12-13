@@ -1,21 +1,22 @@
 /**
- * Verifies the `/guides/` hub, all six static workflow guide pages, their SEO metadata, structured
- * data, strict `script-src 'none'` CSP, adaptive diagrams, link integrity, zero horizontal
- * overflow, auto-generated `sitemap.xml` / `llms.txt`, and allowlisted `?preset=<id>` handoff
- * across web, offline, and Docker channels.
+ * Verifies the `/guides/` hub, all seven static workflow guide pages, their SEO metadata,
+ * structured data, strict `script-src 'none'` CSP, adaptive diagrams, link integrity, zero
+ * horizontal overflow, auto-generated `sitemap.xml` (with `<lastmod>`) / `llms.txt`, and
+ * allowlisted `?preset=<id>` handoff across web, offline, and Docker channels.
  */
 import { expect, test } from './harness';
 
 const GUIDE_SLUGS = [
   'mermaid-to-powerpoint',
   'mermaid-to-pdf',
+  'mermaid-presentations',
   'markdown-to-slides',
   'markdown-images-to-slides',
   'mermaid-12-elk-and-frontmatter',
   'offline-and-docker',
 ] as const;
 
-test('serves the /guides/ hub with all six guides, strict CSP, and zero overflow', async ({
+test('serves the /guides/ hub with all seven guides, strict CSP, and zero overflow', async ({
   page,
   externalRequests,
 }) => {
@@ -59,7 +60,7 @@ test('serves the /guides/ hub with all six guides, strict CSP, and zero overflow
   expect(externalRequests).toEqual([]);
 });
 
-test('serves all six guides with unique SEO metadata, decoded diagrams, valid links, and no overflow', async ({
+test('serves all seven guides with unique SEO metadata, decoded diagrams, valid links, and no overflow', async ({
   page,
   request,
   externalRequests,
@@ -141,6 +142,10 @@ test('loads allowlisted guide presets into the editor and ignores unknown preset
   await expect(page.getByText('2 slides ready')).toBeVisible();
   await expect(page.getByRole('button', { name: /start slideshow/i })).toBeEnabled();
 
+  await page.goto('/guides/mermaid-presentations/');
+  await page.getByRole('link', { name: /try this example in mermaid slides/i }).click();
+  await expect(page.getByText('3 slides ready')).toBeVisible();
+
   await page.goto('/?preset=unknown-value');
   await expect(page.getByRole('textbox')).toHaveValue('');
   await expect(page.getByRole('button', { name: /start slideshow/i })).toBeDisabled();
@@ -154,6 +159,7 @@ test('includes /guides/ and every guide in sitemap.xml and llms.txt', async ({ r
 
   expect(sitemap).toContain('https://mermaid-slides.com/');
   expect(sitemap).toContain('https://mermaid-slides.com/guides/');
+  expect(sitemap).toMatch(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
   expect(llms).toContain('https://mermaid-slides.com/guides/');
 
   for (const slug of GUIDE_SLUGS) {

@@ -325,6 +325,14 @@ describe('Editor', () => {
   it('renders the visual showcase, workflow, capabilities, and FAQ sections', () => {
     renderControlledEditor();
 
+    expect(
+      screen.getByRole('heading', {
+        name: /open-source, private mermaid presentations without cloud lock-in/i,
+      })
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole('link', { name: /compare mermaid presentation tools/i })
+    ).toHaveAttribute('href', 'guides/mermaid-presentations/');
     expect(screen.getByAltText(/full-screen viewer/i)).toHaveAttribute(
       'src',
       'previews/viewer-light.png'

@@ -15,10 +15,11 @@ test('describes the tool to crawlers before and after JavaScript runs and keeps 
   expect(html).toContain('export 16:9 vector PDF or PowerPoint (.pptx / PPT)');
 
   await page.goto('/');
+  await expect(page).toHaveTitle(/Mermaid Presentations/i);
   await expect(page.locator('meta[name="keywords"]')).toHaveCount(0);
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
-    /PowerPoint/
+    /Mermaid presentations.*PowerPoint/i
   );
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute(
     'href',
@@ -46,6 +47,7 @@ test('describes the tool to crawlers before and after JavaScript runs and keeps 
     name: 'Mermaid Slides',
     isAccessibleForFree: true,
   });
+  expect(appNode.alternateName).toContain('Mermaid Presentations');
   expect(faqNode).toBeTruthy();
 
   // Keep FAQPage structured data in exact 1:1 parity with the rendered FAQ summaries.
@@ -160,6 +162,9 @@ test('resolves primary nav anchors, decodes light preview images, and toggles FA
   await firstFaq.locator('summary').click();
   await expect(firstFaq).toHaveAttribute('open', '');
   await expect(firstFaq.locator('p')).toBeVisible();
+
+  // Unified Why Mermaid Slides section presents all four differentiators in one place.
+  await expect(page.locator('#why-mermaid-slides article')).toHaveCount(4);
 
   // Offline channels omit clipped CLI snippets and stay separate from the three VS Code extensions.
   await expect(page.locator('#run-offline pre')).toHaveCount(0);

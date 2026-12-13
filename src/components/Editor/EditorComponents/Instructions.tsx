@@ -1,12 +1,15 @@
 /**
  * Landing-page product overview below the Markdown workspace.
  *
- * Uses local bundled preview images inside <picture> elements so light/dark previews adapt via
- * prefers-color-scheme without scripts or external requests across web, offline, and Docker builds.
- * Guide links open in a new tab so exploring docs never clears unsaved Markdown in memory.
- * Offline channels (#run-offline) stay separate from companion VS Code extensions (#vscode-extensions)
- * because the extensions live in separate repositories and do not export PDF or PowerPoint.
- * FAQ entries mirror the FAQPage JSON-LD in index.html.
+ * Opens with a unified four-pillar `#why-mermaid-slides` summary (MIT open source, local-first
+ * privacy, zero-setup Markdown workflow, and multi-channel deployment) before preview screenshots,
+ * workflow steps, detailed capability cards, offline channels, companion VS Code extensions, FAQ,
+ * and author attribution. Uses local bundled preview images inside `<picture>` elements so
+ * light/dark previews adapt via `prefers-color-scheme` without scripts or external requests across
+ * web, offline, and Docker builds. Guide links open in a new tab so exploring docs never clears
+ * unsaved Markdown in memory. Offline channels (`#run-offline`) stay separate from companion VS
+ * Code extensions (`#vscode-extensions`) because the extensions live in separate repositories and
+ * do not export PDF or PowerPoint. FAQ entries mirror the `FAQPage` JSON-LD in `index.html`.
  */
 import {
   BookOpen,
@@ -22,8 +25,41 @@ import {
   HardDrive,
   Image as ImageIcon,
   Layers,
+  Scale,
   ShieldCheck,
+  Zap,
 } from 'lucide-react';
+
+const CORE_PILLARS = [
+  {
+    icon: Scale,
+    tint: 'bg-blue-50 text-blue-600 dark:bg-blue-950/70 dark:text-blue-400',
+    title: 'Free & MIT open source',
+    description:
+      'Every presentation and export feature is free with no paywalls, seat limits, watermarks, or vendor lock-in.',
+  },
+  {
+    icon: ShieldCheck,
+    tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
+    title: 'Private by architecture',
+    description:
+      'No backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.',
+  },
+  {
+    icon: Zap,
+    tint: 'bg-amber-50 text-amber-600 dark:bg-amber-950/70 dark:text-amber-400',
+    title: 'Zero-setup workflow',
+    description:
+      'Load any Markdown file straight into a full-screen presentation or export 16:9 vector PDF and PowerPoint (.pptx) with no build step.',
+  },
+  {
+    icon: Globe,
+    tint: 'bg-violet-50 text-violet-600 dark:bg-violet-950/70 dark:text-violet-400',
+    title: 'Multiple ways to deploy',
+    description:
+      'Use the hosted web app, run the offline zip or non-root Docker image locally on 127.0.0.1, or pair with companion VS Code extensions.',
+  },
+];
 
 const WORKFLOW_STEPS = [
   {
@@ -77,11 +113,11 @@ const CAPABILITIES = [
   {
     icon: ShieldCheck,
     tint: 'bg-emerald-50 text-emerald-600 dark:bg-emerald-950/70 dark:text-emerald-400',
-    title: 'Private, local processing',
+    title: 'Offline zip & Docker mode',
     description:
-      'Runs without a backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.',
+      'Run the exact same static app on 127.0.0.1 behind a firewall with strict CSP and zero external requests when paired with local images.',
     guideHref: 'guides/offline-and-docker/',
-    guideLabel: 'Offline & privacy guide',
+    guideLabel: 'Offline & self-hosting guide',
   },
   {
     icon: ImageIcon,
@@ -164,12 +200,79 @@ const FAQ_ITEMS = [
     answer:
       'This app bundles Mermaid 12 with ELK layout support, covering flowcharts, sequence, architecture, C4, ER, class, state, Gantt, mindmap, pie, gitGraph, and other Mermaid 12 diagram types. Any theme or layout set in a diagram YAML frontmatter block takes precedence, and exports always use light colors even when your OS uses dark mode.',
   },
+  {
+    question:
+      'When should I use Mermaid Slides instead of Marp, Slidev, or Mermaid Chart for presentations?',
+    answer:
+      'Use this app when your diagrams already live in Markdown docs and you want an instant, private, zero-install presentation or PowerPoint and PDF export without writing slide delimiters. Use Marp, Slidev, or Reveal.js when you need prose-heavy bullet slides, custom layouts, or interactive components, and use Mermaid Chart when your team needs hosted collaboration or cloud link sharing.',
+  },
 ];
 
 export const Instructions = () => {
   return (
     <div className="mt-20 space-y-20">
-      <section id="showcase" aria-labelledby="showcase-heading" className="scroll-mt-20">
+      <section
+        id="why-mermaid-slides"
+        aria-labelledby="why-mermaid-slides-heading"
+        className="scroll-mt-20"
+      >
+        <div className="max-w-3xl">
+          <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
+            Why Mermaid Slides
+          </p>
+          <h2
+            id="why-mermaid-slides-heading"
+            className="mt-1.5 text-2xl font-bold tracking-tight text-slate-900 sm:text-3xl dark:text-white"
+          >
+            Open-source, private Mermaid presentations without cloud lock-in
+          </h2>
+          <p className="mt-2.5 text-sm leading-relaxed text-slate-600 dark:text-slate-400">
+            Unlike account-gated cloud slide editors or build-heavy presentation frameworks, this
+            app combines zero-install browser presenting, local PDF and PowerPoint export, and
+            self-hosted offline deployment in one MIT-licensed tool.{' '}
+            <a
+              href="guides/mermaid-presentations/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 font-medium text-blue-600 hover:underline dark:text-blue-400"
+            >
+              <span>Compare Mermaid presentation tools</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          </p>
+        </div>
+
+        <div className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {CORE_PILLARS.map((pillar) => {
+            const Icon = pillar.icon;
+            return (
+              <article
+                key={pillar.title}
+                className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900/70"
+              >
+                <div
+                  aria-hidden="true"
+                  className={`inline-flex h-9 w-9 items-center justify-center rounded-lg ${pillar.tint}`}
+                >
+                  <Icon size={18} />
+                </div>
+                <h3 className="mt-3.5 text-sm font-semibold text-slate-900 dark:text-slate-100">
+                  {pillar.title}
+                </h3>
+                <p className="mt-1.5 text-sm leading-relaxed text-slate-600 [text-wrap:pretty] dark:text-slate-400">
+                  {pillar.description}
+                </p>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section
+        id="showcase"
+        aria-labelledby="showcase-heading"
+        className="scroll-mt-20 border-t border-slate-200/90 pt-16 dark:border-slate-800"
+      >
         <div className="max-w-2xl">
           <p className="text-xs font-semibold tracking-wider text-blue-600 uppercase dark:text-blue-400">
             Preview

@@ -5,7 +5,7 @@
  * URLs (ADR-060). Guide readers still open a workflow-specific starter deck in one click.
  */
 
-export type GuidePresetId = 'export' | 'docs' | 'images' | 'frontmatter';
+export type GuidePresetId = 'export' | 'presentation' | 'docs' | 'images' | 'frontmatter';
 
 export const GUIDE_PRESETS: Record<GuidePresetId, string> = {
   export: `# Export one deck to vector PDF or PowerPoint
@@ -44,6 +44,56 @@ sequenceDiagram
     Deck->>Menu: Signal all slides ready
     Menu->>Output: Open print dialog or save .pptx
     Output->>Presenter: Deliver 16:9 deck
+\`\`\``,
+
+  presentation: `# System context: order ingestion
+
+This narrative stays in the repository for async readers and does not clutter the live presentation slide.
+
+\`\`\`mermaid
+flowchart LR
+    classDef default fill:#64748B1F,stroke:#64748B,stroke-width:1.5px;
+    classDef c1 fill:#2563EB24,stroke:#3B82F6,stroke-width:2px;
+    classDef c2 fill:#7C3AED24,stroke:#8B5CF6,stroke-width:1.5px;
+    classDef c3 fill:#05966924,stroke:#10B981,stroke-width:1.5px;
+    classDef c4 fill:#D9770624,stroke:#F59E0B,stroke-width:1.5px;
+    Client["Web & mobile clients"] -->|"HTTPS POST"| Gateway["API gateway"]
+    Gateway -->|"publish event"| Queue["Order queue"]
+    Queue -->|"consume batch"| Worker["Fulfillment worker"]
+    Worker -->|"write ledger"| DB["Orders database"]
+    class Client c1
+    class Gateway,Worker c2
+    class Queue c4
+    class DB c3
+\`\`\`
+
+## Checkout request sequence
+
+\`\`\`mermaid
+sequenceDiagram
+    participant Client
+    participant Gateway
+    participant Queue
+    participant Worker
+    Client->>Gateway: Submit order
+    Gateway->>Queue: Enqueue order event
+    Gateway-->>Client: 202 Accepted
+    Queue->>Worker: Deliver batch
+    Worker-->>Queue: Acknowledge commit
+\`\`\`
+
+## Order fulfillment lifecycle
+
+\`\`\`mermaid
+stateDiagram-v2
+    [*] --> Received
+    Received --> Validated: schema ok
+    Received --> Rejected: invalid payload
+    Validated --> Fulfilled: payment & stock reserved
+    Validated --> Failed: downstream timeout
+    Fulfilled --> [*]
+    Rejected --> [*]
+    Failed --> [*]
 \`\`\``,
 
   docs: `# Diagrams become slides and prose stays in the document

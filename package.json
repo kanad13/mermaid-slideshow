@@ -1,7 +1,7 @@
 {
 	"name": "mermaid-slides",
 	"version": "1.9.2",
-	"description": "Turn Markdown Mermaid diagrams and images into browser slides, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks",
+	"description": "Turn Markdown Mermaid diagrams and images into full-screen Mermaid presentations, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks",
 	"type": "module",
 	"scripts": {
 		"dev": "vite --config config/vite.config.js",

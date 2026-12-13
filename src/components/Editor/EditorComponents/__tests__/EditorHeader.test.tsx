@@ -21,6 +21,10 @@ describe('EditorHeader', () => {
     render(<EditorHeader />);
 
     const nav = screen.getByRole('navigation', { name: /primary/i });
+    expect(within(nav).getByRole('link', { name: 'Why' })).toHaveAttribute(
+      'href',
+      '#why-mermaid-slides'
+    );
     expect(within(nav).getByRole('link', { name: 'Preview' })).toHaveAttribute('href', '#showcase');
     expect(within(nav).getByRole('link', { name: 'How it works' })).toHaveAttribute(
       'href',

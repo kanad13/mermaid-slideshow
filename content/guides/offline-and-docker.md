@@ -4,7 +4,7 @@ title: "Run Mermaid Slides Offline or in Docker — Mermaid Slides"
 h1: "Run Mermaid Slides offline with the zip package or Docker"
 description: "Deploy Mermaid Slides behind a firewall or on an air-gapped laptop using the self-contained offline zip release or non-root GHCR Docker container bound to 127.0.0.1."
 category: "Self-hosting"
-order: 6
+order: 7
 preset: ""
 summary: "Run the exact same static Mermaid Slides app on 127.0.0.1 with zero external hosting requests. Choose the self-contained offline zip release or the non-root Docker container from GitHub Packages."
 extension: "lightweight-markdown-preview"

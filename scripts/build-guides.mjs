@@ -9,6 +9,7 @@
  * light/dark `<picture>` images paired with collapsible Mermaid source blocks.
  */
 
+import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -483,14 +484,14 @@ function renderFooter(depth, isRelativeBase) {
 <footer class="mt-20 border-t border-slate-200 pt-8 text-sm text-slate-500 dark:border-slate-800 dark:text-slate-400">
   <div class="flex flex-col items-center justify-between gap-4 sm:flex-row">
     <p class="text-xs text-slate-500 dark:text-slate-400">
-      Mermaid Slides by <a href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 transition-colors hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-100">Kunal Pathak</a> · Free &amp; open-source under the MIT License
+      Mermaid Slides by <a href="${AUTHOR_URL}" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-700 transition-colors hover:text-slate-900 hover:underline dark:text-slate-300 dark:hover:text-slate-100">Kunal Pathak</a> · MIT License
     </p>
-    <div class="flex flex-wrap items-center justify-center gap-6 text-xs font-medium">
-      <a href="${escapeHtml(homeHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Open App</a>
-      <a href="${escapeHtml(guidesHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">All Guides</a>
-      <a href="${escapeHtml(legalHref)}" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Privacy &amp; Legal</a>
-      <a href="${REPOSITORY_URL}" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">GitHub Repository</a>
-      <a href="${REPOSITORY_URL}/releases/latest" target="_blank" rel="noopener noreferrer" class="transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Releases</a>
+    <div class="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-medium">
+      <a href="${escapeHtml(homeHref)}" class="whitespace-nowrap transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Open App</a>
+      <a href="${escapeHtml(guidesHref)}" class="whitespace-nowrap transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">All Guides</a>
+      <a href="${escapeHtml(legalHref)}" class="whitespace-nowrap transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Privacy &amp; Legal</a>
+      <a href="${REPOSITORY_URL}" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">GitHub</a>
+      <a href="${REPOSITORY_URL}/releases/latest" target="_blank" rel="noopener noreferrer" class="whitespace-nowrap transition-colors hover:text-slate-900 hover:underline dark:hover:text-slate-200">Releases</a>
     </div>
   </div>
 </footer>`;
@@ -552,13 +553,43 @@ function renderDocumentShell({
 function renderGuidesIndex(guides, cssSitePath, isRelativeBase) {
   const depth = 1;
   const canonicalUrl = `${SITE_ORIGIN}/guides/`;
-  const title = 'Mermaid Slides Guides — Export, Authoring & Offline Workflows';
+  const title = 'Mermaid Slides Guides — Presentations, Export & Offline Workflows';
   const description =
-    'Practical guides for exporting Mermaid diagrams to PowerPoint (.pptx) and 16:9 vector PDFs, turning Markdown docs and images into slides, and running offline.';
+    'Practical guides for building Mermaid presentations from Markdown, exporting to PowerPoint (.pptx) and 16:9 vector PDFs, and running completely offline.';
+
+  const featuredGuide = guides.find((g) => g.meta.slug === 'mermaid-presentations');
+  const remainingGuides = featuredGuide
+    ? guides.filter((g) => g.meta.slug !== featuredGuide.meta.slug)
+    : guides;
+
+  const featuredHtml = featuredGuide
+    ? (() => {
+        const href = resolveSiteUrl(
+          `/guides/${featuredGuide.meta.slug}/`,
+          depth,
+          isRelativeBase
+        );
+        return `
+<section class="mt-12">
+  <article class="flex flex-col justify-between gap-6 rounded-2xl border border-blue-200/80 bg-white p-6 shadow-sm transition-colors hover:border-blue-300 sm:flex-row sm:items-center dark:border-blue-900/70 dark:bg-slate-900/80 dark:hover:border-blue-800">
+    <div class="max-w-2xl">
+      <p class="text-xs font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">Start here</p>
+      <h2 class="mt-1.5 text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+        <a href="${escapeHtml(href)}" class="hover:text-blue-600 hover:underline dark:hover:text-blue-400">${escapeHtml(featuredGuide.meta.h1)}</a>
+      </h2>
+      <p class="mt-2 text-sm leading-relaxed text-slate-600 dark:text-slate-400">${escapeHtml(featuredGuide.meta.summary)}</p>
+    </div>
+    <div class="shrink-0">
+      <a href="${escapeHtml(href)}" class="inline-flex items-center rounded-lg border border-blue-200 bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700 transition-colors hover:bg-blue-100 dark:border-blue-900 dark:bg-blue-950/70 dark:text-blue-300 dark:hover:bg-blue-950">Read guide &rarr;</a>
+    </div>
+  </article>
+</section>`;
+      })()
+    : '';
 
   const grouped = CATEGORY_GROUPS.map((group) => ({
     category: group.label,
-    items: guides.filter((g) => group.categories.includes(g.meta.category)),
+    items: remainingGuides.filter((g) => group.categories.includes(g.meta.category)),
   })).filter((group) => group.items.length > 0);
 
   const sectionsHtml = grouped
@@ -627,7 +658,7 @@ ${renderNavbar(depth, isRelativeBase, true)}
         Mermaid Slides workflow guides
       </h1>
       <p class="mt-4 text-base leading-relaxed text-slate-600 dark:text-slate-400">
-        Step-by-step documentation for exporting Mermaid diagrams to PowerPoint and 16:9 vector PDFs, turning Markdown files and images into slide decks, configuring Mermaid 12 frontmatter, and running completely offline.
+        Step-by-step documentation for building Mermaid presentations from Markdown, comparing presentation tools, exporting to PowerPoint and 16:9 vector PDFs, configuring Mermaid 12 frontmatter, and running completely offline.
       </p>
       <div class="mt-6">
         <a href="${escapeHtml(appHref)}" class="inline-flex items-center rounded-lg bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700 dark:hover:bg-blue-500">
@@ -635,6 +666,7 @@ ${renderNavbar(depth, isRelativeBase, true)}
         </a>
       </div>
     </header>
+    ${featuredHtml}
     ${sectionsHtml}
   </main>
   ${renderFooter(depth, isRelativeBase)}
@@ -794,16 +826,86 @@ ${renderNavbar(depth, isRelativeBase, true)}
   });
 }
 
+/**
+ * Resolves the latest YYYY-MM-DD modification date across repo-relative paths.
+ * Uses git commit dates for clean tracked files (deterministic in CI) and falls back to file mtime
+ * for newly created, locally edited, or non-git builds.
+ *
+ * @param {string[]} repoRelativePaths Repo-relative source files that determine a page's freshness.
+ * @returns {string} Latest ISO calendar date (`YYYY-MM-DD`), or empty string when none exist.
+ */
+function resolveLastMod(repoRelativePaths) {
+  let latest = '';
+  const update = (dateStr) => {
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr) && dateStr > latest) {
+      latest = dateStr;
+    }
+  };
+
+  for (const relPath of repoRelativePaths) {
+    const absPath = path.join(REPO_ROOT, relPath);
+    if (!fs.existsSync(absPath)) {
+      continue;
+    }
+    let resolved = '';
+    try {
+      const status = execFileSync('git', ['status', '--porcelain', '--', relPath], {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'ignore'],
+      }).trim();
+      if (!status) {
+        resolved = execFileSync('git', ['log', '-1', '--format=%cs', '--', relPath], {
+          cwd: REPO_ROOT,
+          encoding: 'utf8',
+          stdio: ['ignore', 'pipe', 'ignore'],
+        }).trim();
+      }
+    } catch {
+      // Fall back to filesystem mtime when git is unavailable (for example, source tarballs).
+    }
+    if (!resolved) {
+      resolved = fs.statSync(absPath).mtime.toISOString().slice(0, 10);
+    }
+    update(resolved);
+  }
+  return latest;
+}
+
 function buildSitemapXml(guides) {
-  const urls = [
-    `${SITE_ORIGIN}/`,
-    `${SITE_ORIGIN}/guides/`,
-    ...guides.map((guide) => `${SITE_ORIGIN}/guides/${guide.meta.slug}/`),
+  const homeLastMod = resolveLastMod([
+    'index.html',
+    'src/components/Editor/EditorComponents/EditorHeader.tsx',
+    'src/components/Editor/EditorComponents/Instructions.tsx',
+  ]);
+  const guideEntries = guides.map((guide) => ({
+    loc: `${SITE_ORIGIN}/guides/${guide.meta.slug}/`,
+    lastmod: resolveLastMod([
+      `content/guides/${guide.meta.slug}.md`,
+      `public/guides/diagrams/${guide.meta.slug}-light.png`,
+    ]),
+  }));
+  const guidesHubLastMod = [
+    resolveLastMod(['scripts/build-guides.mjs']),
+    ...guideEntries.map((entry) => entry.lastmod),
+  ]
+    .filter(Boolean)
+    .sort()
+    .at(-1);
+
+  const entries = [
+    { loc: `${SITE_ORIGIN}/`, lastmod: homeLastMod },
+    { loc: `${SITE_ORIGIN}/guides/`, lastmod: guidesHubLastMod },
+    ...guideEntries,
   ];
   return [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
-    ...urls.map((url) => `  <url>\n    <loc>${url}</loc>\n  </url>`),
+    ...entries.map((entry) =>
+      entry.lastmod
+        ? `  <url>\n    <loc>${entry.loc}</loc>\n    <lastmod>${entry.lastmod}</lastmod>\n  </url>`
+        : `  <url>\n    <loc>${entry.loc}</loc>\n  </url>`
+    ),
     '</urlset>',
     '',
   ].join('\n');

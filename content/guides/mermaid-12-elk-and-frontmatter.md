@@ -4,7 +4,7 @@ title: "Mermaid 12, ELK Layout & Frontmatter — Mermaid Slides"
 h1: "Configure Mermaid 12, ELK layout, themes, and YAML frontmatter"
 description: "Control diagram layout, look, and theme per slide in Mermaid Slides using Mermaid 12 YAML frontmatter, native OS light/dark adaptation, and strict security mode."
 category: "Rendering"
-order: 5
+order: 6
 preset: "frontmatter"
 summary: "Mermaid Slides bundles Mermaid 12 with lazy-loaded ELK layout and native OS light/dark themes. Override any slide's layout, look, or palette using standard per-diagram YAML frontmatter."
 extension: "lightweight-markdown-preview"

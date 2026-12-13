@@ -1,6 +1,6 @@
 # Mermaid Slides
 
-Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks in your browser. Opens in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads.
+Turn Mermaid diagrams and images in any Markdown file into full-screen Mermaid presentations, 16:9 vector PDFs, and PowerPoint (`.pptx` / PPT) decks in your browser. Opens in Microsoft PowerPoint, Google Slides, and Apple Keynote with zero uploads.
 
 [Live app](https://mermaid-slides.com/) · [Workflow guides](https://mermaid-slides.com/guides/) · [Offline releases](https://github.com/kanad13/mermaid-slideshow/releases/latest) · [Docker image (GHCR)](https://github.com/kanad13/mermaid-slideshow/pkgs/container/mermaid-slideshow) · [Report an issue](https://github.com/kanad13/mermaid-slideshow/issues)
 
@@ -12,6 +12,15 @@ Turn Mermaid diagrams and images in any Markdown file into full-screen slides, 1
     src="public/previews/viewer-light.png"
   />
 </picture>
+
+## Why Mermaid Slides
+
+Unlike account-gated cloud diagram editors or build-heavy slide frameworks, Mermaid Slides combines four guarantees in one tool:
+
+- **Free and MIT open source:** Full presentation and export features with no paywalls, seat limits, or watermarks.
+- **Private by architecture:** No backend, accounts, analytics, tracking, cookies, or browser storage. Your Markdown stays on your device.
+- **Zero-setup workflow:** Present Mermaid diagrams and images straight from design docs and READMEs or export 16:9 vector PDF and PowerPoint (`.pptx`) with no build step.
+- **Multiple ways to deploy and access:** Open the web app at [mermaid-slides.com](https://mermaid-slides.com/), run the self-contained offline zip or non-root Docker container on `127.0.0.1`, or pair with companion VS Code extensions.
 
 ## Present Mermaid diagrams from Markdown
 
