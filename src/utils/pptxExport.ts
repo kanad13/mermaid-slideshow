@@ -39,6 +39,8 @@ const loadImage = (
 ): Promise<HTMLImageElement> =>
   new Promise((resolve, reject) => {
     const image = new Image();
+    // Set before `src` so remote Markdown image hosts never receive a Referer header.
+    image.referrerPolicy = 'no-referrer';
     if (crossOrigin) {
       image.crossOrigin = 'anonymous';
     }

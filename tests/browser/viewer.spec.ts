@@ -176,6 +176,13 @@ test('blocks a remote image and reports it as a broken slide', async ({
   page,
   externalRequests,
 }) => {
+  const remoteReferers: Array<string | undefined> = [];
+  page.on('request', (request) => {
+    if (request.url() === 'https://example.invalid/remote.png') {
+      remoteReferers.push(request.headers()['referer']);
+    }
+  });
+
   await loadMarkdownText(
     page,
     '# Remote\n\n![Remote](https://example.invalid/remote.png)\n'
@@ -183,6 +190,53 @@ test('blocks a remote image and reports it as a broken slide', async ({
 
   await expect(page.getByText('Error loading image')).toBeVisible();
   expect(externalRequests).toEqual(['https://example.invalid/remote.png']);
+  expect(remoteReferers).toEqual([undefined]);
+});
+
+test('sets referrerPolicy="no-referrer" on rendered image slides and omits the Referer header', async ({
+  page,
+  externalRequests,
+}) => {
+  const imageReferers: Array<{ url: string; referer: string | undefined }> = [];
+  page.on('request', (request) => {
+    const url = request.url();
+    if (
+      url.endsWith('/test-fixtures/fixture-image.svg') ||
+      url === 'https://example.invalid/export-check.png'
+    ) {
+      imageReferers.push({ url, referer: request.headers()['referer'] });
+    }
+  });
+
+  await loadMarkdownText(
+    page,
+    [
+      '# Bundled',
+      '',
+      '![Bundled image](/test-fixtures/fixture-image.svg)',
+      '',
+      '# Remote export check',
+      '',
+      '![Remote export image](https://example.invalid/export-check.png)',
+    ].join('\n')
+  );
+
+  const slideImage = page.getByAltText('Bundled image');
+  await expect(slideImage).toBeVisible();
+  await expect(slideImage).toHaveAttribute('referrerpolicy', 'no-referrer');
+  await expect
+    .poll(() => slideImage.evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
+
+  // Trigger PowerPoint export so `pptxExport.ts` also fetches the remote image URL.
+  const download = page.waitForEvent('download', { timeout: 60_000 });
+  await page.getByRole('button', { name: 'Export PDF / PPTX' }).click();
+  await page.getByRole('menuitem', { name: /PowerPoint/ }).click();
+  await download;
+
+  expect(externalRequests).toContain('https://example.invalid/export-check.png');
+  expect(imageReferers.length).toBeGreaterThanOrEqual(2);
+  expect(imageReferers.every((entry) => entry.referer === undefined)).toBe(true);
 });
 
 test('keeps a quote in an image destination inside the src attribute', async ({ page }) => {

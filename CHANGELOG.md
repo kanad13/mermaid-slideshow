@@ -4,6 +4,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Security
+
+- Added `<meta name="referrer" content="no-referrer" />` to the app shell and static `/guides/` pages, plus `referrerPolicy="no-referrer"` on rendered slide images and PowerPoint export image fetches, so external links and remote Markdown image hosts never receive a `Referer` header across web, offline zip, and Docker channels.
+
 ## [1.10.1] - 2026-12-13
 
 ### Changed

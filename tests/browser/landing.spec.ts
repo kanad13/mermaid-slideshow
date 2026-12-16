@@ -281,6 +281,10 @@ test('enforces a strict Content Security Policy that blocks inline script execut
   expect(csp).toContain("base-uri 'none'");
   expect(csp).toContain("form-action 'none'");
 
+  const referrerMeta = page.locator('meta[name="referrer"]');
+  await expect(referrerMeta).toHaveCount(1);
+  await expect(referrerMeta).toHaveAttribute('content', 'no-referrer');
+
   // Prove the browser actually enforces the policy rather than only checking meta text.
   const result = await page.evaluate(
     () =>

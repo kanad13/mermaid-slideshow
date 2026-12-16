@@ -149,6 +149,7 @@ const ImageSlide = ({ diagram, variant, onSettled }: SlideContentProps) => {
         ref={image}
         src={diagram.src}
         alt={diagram.alt || 'Slide image'}
+        referrerPolicy="no-referrer"
         className="block max-h-full max-w-full object-contain"
         onLoad={() => {
           const element = image.current;

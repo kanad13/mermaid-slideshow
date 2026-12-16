@@ -31,6 +31,11 @@ test('serves the /guides/ hub with all seven guides, strict CSP, and zero overfl
     'content',
     /script-src 'none'/
   );
+  await expect(page.locator('meta[name="referrer"]')).toHaveCount(1);
+  await expect(page.locator('meta[name="referrer"]')).toHaveAttribute(
+    'content',
+    'no-referrer'
+  );
 
   for (const slug of GUIDE_SLUGS) {
     await expect(page.locator(`a[href*="${slug}/"]`).first()).toBeVisible();
@@ -92,6 +97,11 @@ test('serves all seven guides with unique SEO metadata, decoded diagrams, valid 
     await expect(page.locator('meta[http-equiv="Content-Security-Policy"]')).toHaveAttribute(
       'content',
       /script-src 'none'/
+    );
+    await expect(page.locator('meta[name="referrer"]')).toHaveCount(1);
+    await expect(page.locator('meta[name="referrer"]')).toHaveAttribute(
+      'content',
+      'no-referrer'
     );
 
     const structuredData = JSON.parse(

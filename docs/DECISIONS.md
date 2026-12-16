@@ -116,6 +116,7 @@ A build-only Vite plugin in [`config/vite.config.js`](../config/vite.config.js) 
 - Scripts stay restricted to `'self'`, and frames, plugins, base overrides, and form posts are disabled (`frame-src 'none'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`).
 - `style-src 'self' 'unsafe-inline'` remains allowed for Mermaid's inline SVG `<style>` tags.
 - `img-src 'self' data: blob: https: http:` and `connect-src 'self' blob: data:` permit PowerPoint blob rasterization and user-linked remote images.
+- `index.html` and the static guide shell in `scripts/build-guides.mjs` declare `<meta name="referrer" content="no-referrer" />`, and rendered slide images (`src/components/Slide/SlideContent.tsx`) plus PowerPoint image fetches (`src/utils/pptxExport.ts`) set `referrerPolicy = 'no-referrer'` so external links and remote Markdown image hosts never receive a `Referer` header on any channel.
 
 ### Rejected approaches
 
@@ -172,7 +173,7 @@ The offline Node and Python launchers bind to `127.0.0.1` by default unless `--h
 
 `scripts/build-guides.mjs` compiles Markdown files in [`content/guides/`](../content/guides/) into static HTML pages (`/guides/` and `/guides/<slug>/`) plus auto-generated `sitemap.xml` (with git-derived `<lastmod>` dates) and `llms.txt` guide listings for both web (`--base /`) and offline/Docker (`--base ./`) builds.
 
-- Each guide page reuses the compiled Tailwind stylesheet, ships zero JavaScript (`script-src 'none'` CSP), and embeds pre-rendered light/dark Mermaid 12 diagrams (`public/guides/diagrams/`) alongside collapsible Mermaid source blocks.
+- Each guide page reuses the compiled Tailwind stylesheet, ships zero JavaScript (`script-src 'none'` CSP) with `<meta name="referrer" content="no-referrer" />`, and embeds pre-rendered light/dark Mermaid 12 diagrams (`public/guides/diagrams/`) alongside collapsible Mermaid source blocks.
 - Each guide owns one distinct product workflow with unique mechanics and limits (no synonym-swapped doorway pages).
 - Interactive handoff links (`/?preset=<id>`) resolve strictly against allowlisted static strings in `src/utils/guidePresets.ts`; arbitrary Markdown is never read from URL parameters, preserving ADR-060 and ADR-070.
 - The Node offline launcher resolves directory URLs to `index.html` when present (matching Python and GitHub Pages) and still answers `404` for directories without `index.html`.

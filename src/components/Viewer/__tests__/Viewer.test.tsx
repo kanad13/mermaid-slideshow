@@ -187,4 +187,32 @@ describe('Viewer', () => {
     });
     expect(document.querySelector('.print-deck')).toBeNull();
   });
+
+  it('sets referrerPolicy="no-referrer" on rendered image slides in viewer, grid, and print views', async () => {
+    const print = vi.spyOn(window, 'print').mockImplementation(() => undefined);
+    await renderViewer();
+
+    fireEvent.keyDown(window, { key: 'End' });
+    expect(screen.getByAltText('Missing')).toHaveAttribute(
+      'referrerpolicy',
+      'no-referrer'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: /grid/i }));
+    await waitFor(() =>
+      expect(document.querySelectorAll('.slide-diagram[data-slide-state="loading"]')).toHaveLength(0)
+    );
+    expect(screen.getByAltText('Missing')).toHaveAttribute(
+      'referrerpolicy',
+      'no-referrer'
+    );
+
+    fireEvent.click(screen.getByRole('button', { name: 'Export PDF / PPTX' }));
+    fireEvent.click(screen.getByRole('menuitem', { name: /PDF/ }));
+    const printImage = document.querySelector('.print-deck img');
+    expect(printImage).not.toBeNull();
+    expect(printImage).toHaveAttribute('referrerpolicy', 'no-referrer');
+    fireEvent.error(printImage as HTMLImageElement);
+    await waitFor(() => expect(print).toHaveBeenCalledTimes(1));
+  });
 });
