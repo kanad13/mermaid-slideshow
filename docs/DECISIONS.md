@@ -117,10 +117,11 @@ A build-only Vite plugin in [`config/vite.config.js`](../config/vite.config.js) 
 - `style-src 'self' 'unsafe-inline'` remains allowed for Mermaid's inline SVG `<style>` tags.
 - `img-src 'self' data: blob: https: http:` and `connect-src 'self' blob: data:` permit PowerPoint blob rasterization and user-linked remote images.
 - `index.html` and the static guide shell in `scripts/build-guides.mjs` declare `<meta name="referrer" content="no-referrer" />`, and rendered slide images (`src/components/Slide/SlideContent.tsx`) plus PowerPoint image fetches (`src/utils/pptxExport.ts`) set `referrerPolicy = 'no-referrer'` so external links and remote Markdown image hosts never receive a `Referer` header on any channel.
+- On the hosted web channel (`mermaid-slides.com`), `public/_headers` adds HTTP-only headers that `<meta>` tags cannot enforce (`frame-ancestors 'none'`, `Strict-Transport-Security: max-age=31536000`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `Link`, and `Content-Signal`) plus `Cache-Control: public, max-age=31536000, immutable` on content-hashed `/assets/*` bundles. `scripts/prepare-offline-package.cjs` strips `_headers` and `.assetsignore` from `offline-package/`. Cloudflare `email_obfuscation` and `rocket_loader` stay `off` so no edge script violates `script-src 'self'` or `'none'`. See [Static Assets Headers](https://developers.cloudflare.com/workers/static-assets/headers/).
 
 ### Rejected approaches
 
-- `Per-channel HTTP headers`: duplicates policy across Cloudflare, Node, Python, and Docker and drifts easily.
+- `Per-channel CSP drift`: keeps the core CSP in build-time `<meta>` tags across all channels so web, offline, and Docker share one baseline policy.
 - `Hard-coding the meta tag in source index.html`: breaks Vite dev HMR inline scripts.
 
 ### Revisit when
@@ -136,13 +137,13 @@ A build-only Vite plugin in [`config/vite.config.js`](../config/vite.config.js) 
 The maintainer lives in Germany and the hosted web app is public, so the app renders concise Privacy Notice and Legal Notice dialogs in React (`LegalDialogs.tsx`) that match what the code and hosting enforce:
 
 - **Legal notice:** Names the maintainer, states the free non-commercial MIT open-source purpose, and provides GitHub Issues as the public contact channel. By explicit maintainer decision, no private home postal address or personal email is published; § 5 DDG (commercial services) does not apply while the site has no revenue, ads, donations, or affiliate links, and the maintainer accepts the low administrative risk under § 18(1) MStV rather than exposing a home address.
-- **Privacy notice:** States that the app holds no user data and uses no backend, accounts, analytics, cookies, or browser storage; discloses that Cloudflare (CDN) and GitHub Pages receive visitor IP addresses on `mermaid-slides.com`; and notes that remote image URLs in Markdown are fetched directly by the user's browser.
+- **Privacy notice:** States that the app holds no user data and uses no backend, accounts, analytics, cookies, or browser storage; discloses that Cloudflare, Inc. (hosting and CDN) receives visitor IP addresses on `mermaid-slides.com`; and notes that remote image URLs in Markdown are fetched directly by the user's browser.
 - **Public copy boundary:** Claim "nothing is uploaded" and "no analytics or tracking", never unqualified "no data collection" or "never leaves your browser" without qualifying "your Markdown".
 
 ### Rejected approaches
 
 - `Publishing a home address or personal email`: disproportionate personal-privacy exposure for a non-commercial open-source tool.
-- `Omitting the privacy notice`: inaccurate for the hosted web channel because Cloudflare and GitHub Pages log visitor IP addresses.
+- `Omitting the privacy notice`: inaccurate for the hosted web channel because Cloudflare logs visitor IP addresses.
 
 ### Revisit when
 
@@ -176,7 +177,7 @@ The offline Node and Python launchers bind to `127.0.0.1` by default unless `--h
 - Each guide page reuses the compiled Tailwind stylesheet, ships zero JavaScript (`script-src 'none'` CSP) with `<meta name="referrer" content="no-referrer" />`, and embeds pre-rendered light/dark Mermaid 12 diagrams (`public/guides/diagrams/`) alongside collapsible Mermaid source blocks.
 - Each guide owns one distinct product workflow with unique mechanics and limits (no synonym-swapped doorway pages).
 - Interactive handoff links (`/?preset=<id>`) resolve strictly against allowlisted static strings in `src/utils/guidePresets.ts`; arbitrary Markdown is never read from URL parameters, preserving ADR-060 and ADR-070.
-- The Node offline launcher resolves directory URLs to `index.html` when present (matching Python and GitHub Pages) and still answers `404` for directories without `index.html`.
+- The Node offline launcher resolves directory URLs to `index.html` when present (matching Python and Cloudflare Workers `html_handling: "auto-trailing-slash"`) and still answers `404` for directories without `index.html`. On Cloudflare Workers, `not_found_handling: "404-page"` serves the generated `404.html` with HTTP `404`. See [HTML Handling](https://developers.cloudflare.com/workers/static-assets/routing/advanced/html-handling/) and [Static Site Generation](https://developers.cloudflare.com/workers/static-assets/routing/static-site-generation/).
 
 ### Rejected approaches
 

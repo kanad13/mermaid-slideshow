@@ -4,6 +4,13 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.3] - 2026-12-26
+
+### Changed
+
+- Migrated `mermaid-slides.com` hosting from GitHub Pages to Cloudflare Workers Static Assets with `wrangler.jsonc`, edge security and caching headers (`public/_headers`), immutable caching on hashed `/assets/*` bundles, generated `404.html`, and Cloudflare-only privacy/hosting disclosures across the app, guides, `index.html`, `README.md`, and `public/llms.txt`.
+- Replaced the `deploy-pages` job in `.github/workflows/deploy.yml` with SHA-pinned `deploy-cloudflare` (`cloudflare/wrangler-action@v4.1.3`), and stripped Cloudflare-only files (`_headers`, `.assetsignore`) from the offline zip and Docker image.
+
 ## [1.10.2] - 2026-12-16
 
 ### Security

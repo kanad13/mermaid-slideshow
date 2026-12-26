@@ -928,6 +928,41 @@ function buildLlmsTxt(guides) {
   return `${base}\n${guideLines.join('\n')}`;
 }
 
+function renderNotFoundPage(cssSitePath, isRelativeBase) {
+  const homeHref = resolveSiteUrl('/', 0, isRelativeBase);
+  const guidesHref = resolveSiteUrl('/guides/', 0, isRelativeBase);
+  const cssHref = resolveSiteUrl(cssSitePath, 0, isRelativeBase);
+  const faviconIco = resolveSiteUrl('/favicon.ico', 0, isRelativeBase);
+  const faviconSvg = resolveSiteUrl('/favicon.svg', 0, isRelativeBase);
+  return `<!doctype html>
+<html lang="en">
+  <head>
+    <meta http-equiv="Content-Security-Policy" content="${escapeHtml(GUIDE_CSP)}" />
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Page not found — Mermaid Slides</title>
+    <link rel="icon" href="${escapeHtml(faviconIco)}" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="${escapeHtml(faviconSvg)}" type="image/svg+xml" />
+    <link rel="stylesheet" href="${escapeHtml(cssHref)}" />
+  </head>
+  <body class="flex min-h-screen flex-col items-center justify-center bg-slate-50 px-6 text-center text-slate-900 antialiased dark:bg-slate-950 dark:text-slate-100">
+    <main class="max-w-md space-y-4">
+      <p class="text-sm font-semibold uppercase tracking-wider text-blue-600 dark:text-blue-400">404</p>
+      <h1 class="text-3xl font-bold tracking-tight">Page not found</h1>
+      <p class="text-sm text-slate-600 dark:text-slate-400">This page does not exist on Mermaid Slides.</p>
+      <div class="flex flex-wrap items-center justify-center gap-3 pt-2 text-sm font-medium">
+        <a href="${escapeHtml(homeHref)}" class="rounded-lg bg-blue-600 px-4 py-2 text-white hover:bg-blue-700">Open Mermaid Slides</a>
+        <a href="${escapeHtml(guidesHref)}" class="rounded-lg border border-slate-300 px-4 py-2 hover:bg-slate-100 dark:border-slate-700 dark:hover:bg-slate-900">Browse guides</a>
+      </div>
+    </main>
+  </body>
+</html>
+`;
+}
+
 function main() {
   const { outDir, isRelativeBase } = parseCliArgs(process.argv.slice(2));
   const cssSitePath = findBuiltCssAsset(outDir);
@@ -959,6 +994,10 @@ function main() {
     );
   }
 
+  fs.writeFileSync(
+    path.join(outDir, '404.html'),
+    renderNotFoundPage(cssSitePath, isRelativeBase)
+  );
   fs.writeFileSync(path.join(outDir, 'sitemap.xml'), buildSitemapXml(guides));
   fs.writeFileSync(path.join(outDir, 'llms.txt'), buildLlmsTxt(guides));
 }

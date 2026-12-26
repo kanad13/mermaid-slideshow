@@ -19,6 +19,8 @@ playwright-report/
 .env
 .env.*
 .claude/
+.wrangler/
+.dev.vars
 
 # Editor and OS files
 .idea/

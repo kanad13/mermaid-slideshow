@@ -175,7 +175,7 @@ flowchart LR
   - Your browser builds and saves PDF and PowerPoint exports without uploading files.
   - The app writes nothing to `localStorage`, `sessionStorage`, or cookies.
 - **Leaves your device:**
-  - Opening the hosted web app sends a standard page request to Cloudflare (CDN) and GitHub Pages (static host), which receive your IP address.
+  - Opening the hosted web app sends a standard page request to Cloudflare (hosting and CDN), which receives your IP address.
   - Each remote image URL in your Markdown causes your browser to request that image from its host during viewing and again during PowerPoint export.
 - **Zero external requests:**
   - Run the offline zip package or the Docker image and reference only local or bundled images.

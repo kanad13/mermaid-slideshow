@@ -130,7 +130,7 @@ const FAQ_ITEMS = [
   {
     question: 'Does this app upload or store my Markdown?',
     answer:
-      'No. Reading your Markdown, rendering diagrams, and creating PDF or PowerPoint files all happen locally in your browser. This app has no login, backend, analytics, tracking, cookies, or browser storage. On the hosted website, Cloudflare and GitHub Pages receive basic connection details (including your IP address) to deliver the page, and external image links in your Markdown are loaded directly by your browser.',
+      'No. Reading your Markdown, rendering diagrams, and creating PDF or PowerPoint files all happen locally in your browser. This app has no login, backend, analytics, tracking, cookies, or browser storage. On the hosted website, Cloudflare receives basic connection details (including your IP address) to deliver the page, and external image links in your Markdown are loaded directly by your browser.',
   },
   {
     question: 'What parts of my Markdown file become slides?',

@@ -37,7 +37,7 @@ flowchart LR
 
 | Channel | How static assets load | Network requests during use | Best fit |
 | :--- | :--- | :--- | :--- |
-| **Hosted web app** | Delivered by Cloudflare (CDN) and GitHub Pages (`mermaid-slides.com`). | Initial page load sends visitor IP to Cloudflare and GitHub Pages. Remote Markdown images fetch directly from their hosts. | Fast daily access with zero installation. |
+| **Hosted web app** | Delivered by Cloudflare (`mermaid-slides.com`). | Initial page load sends visitor IP to Cloudflare. Remote Markdown images fetch directly from their hosts. | Fast daily access with zero installation. |
 | **Offline zip package** | Served from an extracted folder by bundled Python, Node.js, shell, or Windows launchers. | Zero external requests when Markdown uses only local or bundled images. | Air-gapped laptops, flights, and restricted corporate workstations. |
 | **Docker container** | Served from the non-root `ghcr.io/kanad13/mermaid-slideshow` image. | Zero external requests after pulling the image when using local or bundled images. | Reproducible local containers and internal engineering environments. |
 

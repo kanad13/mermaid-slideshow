@@ -252,6 +252,7 @@ test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape'
   await expect(privacyDialog).toBeVisible();
   await expect(privacyDialog).toContainText('We hold no user data');
   await expect(privacyDialog).toContainText('Cloudflare');
+  await expect(privacyDialog).not.toContainText('GitHub Pages');
   await expect(privacyDialog).toContainText('remote image');
   await page.keyboard.press('Escape');
   await expect(privacyDialog).toHaveCount(0);

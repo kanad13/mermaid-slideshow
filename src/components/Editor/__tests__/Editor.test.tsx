@@ -165,7 +165,7 @@ describe('Editor', () => {
     expect(dialog).not.toHaveTextContent('## Privacy Policy');
     expect(dialog).toHaveTextContent(/We hold no user data/i);
     expect(dialog).toHaveTextContent(/Cloudflare/i);
-    expect(dialog).toHaveTextContent(/GitHub Pages/i);
+    expect(dialog).not.toHaveTextContent(/GitHub Pages/i);
     expect(dialog).toHaveTextContent(/remote image/i);
     expect(dialog).toHaveTextContent(/we never see them/i);
     expect(dialog).toHaveTextContent(/PDF and PowerPoint/i);

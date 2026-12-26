@@ -87,7 +87,7 @@ Mermaid Slides builds one static bundle and ships it through three channels:
 
 | Channel | Local build | Published target |
 | :--- | :--- | :--- |
-| Web | `npm run build` → `dist/` | GitHub Pages at [mermaid-slides.com](https://mermaid-slides.com/) |
+| Web | `npm run build` → `dist/` | Cloudflare Workers Static Assets at [mermaid-slides.com](https://mermaid-slides.com/) |
 | Offline | `npm run build:offline` → `offline-package/` | Versioned zip + `.sha256` in GitHub Releases |
 | Docker | `npm run build:offline && docker build -t mermaid-slides:local .` | `ghcr.io/kanad13/mermaid-slideshow` on GitHub Packages |
 
@@ -96,6 +96,14 @@ Run the local Docker image bound to loopback only:
 ```bash
 docker run --rm -p 127.0.0.1:3000:3000 mermaid-slides:local
 ```
+
+### Cloudflare hosting and configuration
+
+- **Worker configuration (`wrangler.jsonc`):** Declares a static-only Worker (`no main`), `workers_dev: false`, `preview_urls: false`, `assets.directory: "./dist"`, `html_handling: "auto-trailing-slash"`, `not_found_handling: "404-page"`, and custom domain `mermaid-slides.com`. See [Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/), [Wrangler Configuration](https://developers.cloudflare.com/workers/wrangler/configuration/), and [Custom Domains](https://developers.cloudflare.com/workers/configuration/routing/custom-domains/).
+- **Edge headers (`public/_headers`):** Vite copies `_headers` into `dist/_headers` for Cloudflare and `scripts/prepare-offline-package.cjs` strips `_headers` and `.assetsignore` from `offline-package/` so offline zips and Docker never serve them. `/*` sets `Strict-Transport-Security`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff`, `Referrer-Policy: no-referrer`, `Permissions-Policy`, `Link`, `Content-Signal`, and `Content-Security-Policy` (including `frame-ancestors 'none'`). `/assets/*` uses `Cache-Control: public, max-age=31536000, immutable` because Vite content-hashes every bundle in `dist/assets/`. See [Static Assets Headers](https://developers.cloudflare.com/workers/static-assets/headers/).
+- **Zone posture:** `always_use_https` is `on`, `email_obfuscation` is `off`, and `rocket_loader` is `off` so Cloudflare injects no scripts that violate `script-src 'self'` or `'none'`. `www.mermaid-slides.com` uses a proxied `AAAA 100::` record and a `301` Redirect Rule (`http.host eq "www.mermaid-slides.com"`) to the apex. Anti-spoofing `TXT` records (`v=spf1 -all`, `*._domainkey`, `_dmarc`) and `google-site-verification` stay untouched.
+- **CI/CD credentials:** The `deploy-cloudflare` job in [`.github/workflows/deploy.yml`](../.github/workflows/deploy.yml) deploys via SHA-pinned `cloudflare/wrangler-action` (`v4.1.3`) using repository secrets `CLOUDFLARE_API_TOKEN` (scoped to `Workers Scripts Write`, `Account Settings Read`, and `Workers Routes Write` on `mermaid-slides.com`) and `CLOUDFLARE_ACCOUNT_ID`. This keeps release verification blocking and avoids granting the Cloudflare GitHub App write access to the repository. See [Workers Authorization](https://developers.cloudflare.com/workers/authorization/workers/) and [GitHub Actions Concurrency](https://docs.github.com/en/actions/writing-workflows/choosing-what-your-workflow-does/control-the-concurrency-of-workflows-and-jobs).
+- **Verification:** `npm run test:hosting` checks `wrangler.jsonc`, `public/_headers`, `dist/404.html`, and offline non-leakage inside `npm run validate:all`. Run `npm run smoke:site` after each release to verify live edge headers, `/_headers` non-exposure (`404`), `/nonexistent` (`404`), and `www` `301` redirects.
 
 ### Release process
 

@@ -11,7 +11,7 @@ type NoticeKind = 'privacy' | 'legal';
 const REPOSITORY_URL = 'https://github.com/kanad13/mermaid-slideshow';
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 const AUTHOR_URL = 'https://www.kunal-pathak.com/';
-const LAST_UPDATED = 'December 12, 2026';
+const LAST_UPDATED = 'December 26, 2026';
 
 export const LegalDialogs = () => {
   const [activeNotice, setActiveNotice] = useState<NoticeKind | null>(null);
@@ -159,10 +159,9 @@ export const LegalDialogs = () => {
                       Web hosting (mermaid-slides.com)
                     </h3>
                     <p>
-                      When you open the hosted web app, Cloudflare (CDN) and GitHub Pages (static
-                      host) receive your IP address and standard request metadata to deliver the
-                      page. Running the offline package or Docker image avoids these hosting
-                      requests.
+                      When you open the hosted web app, Cloudflare, Inc. (hosting and CDN) receives
+                      your IP address and standard request metadata to deliver the page. Running the
+                      offline package or Docker image avoids these hosting requests.
                     </p>
                   </section>
 

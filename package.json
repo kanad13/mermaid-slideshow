@@ -1,6 +1,6 @@
 {
 	"name": "mermaid-slides",
-	"version": "1.10.2",
+	"version": "1.10.3",
 	"description": "Turn Mermaid diagrams and images from Markdown into full-screen presentations, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks",
 	"type": "module",
 	"scripts": {
@@ -19,7 +19,9 @@
 		"test:server": "node --test tests/offline-server.mjs",
 		"test:dead-code": "knip --config config/knip.json",
 		"test:workflows": "node --test tests/workflow-invariants.mjs && actionlint",
-		"validate:all": "npm run typecheck && npm run lint && npm run test:coverage && npm run test:server && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run test:browser"
+		"test:hosting": "node --test tests/hosting-invariants.mjs",
+		"smoke:site": "node tests/live-smoke.mjs",
+		"validate:all": "npm run typecheck && npm run lint && npm run test:coverage && npm run test:server && npm run test:dead-code && npm run test:workflows && npm run build:all && npm run test:hosting && npm run test:browser"
 	},
 	"keywords": [
 		"mermaid",

@@ -32,7 +32,7 @@
   - Markdown parsing, diagram rendering, and PDF or PowerPoint creation run inside the browser.
   - The app has no backend, account system, analytics, telemetry, cookies, or browser storage.
 - **External requests:**
-  - Opening `https://mermaid-slides.com/` sends a standard page request to Cloudflare (CDN) and GitHub Pages (static host), which receive visitor IP addresses.
+  - Opening `https://mermaid-slides.com/` sends a standard page request to Cloudflare (hosting and CDN), which receives visitor IP addresses.
   - Remote image URLs in user Markdown are requested directly by the browser during viewing and again during PowerPoint export.
   - Running the offline zip package or Docker image with local images avoids all external network requests.
 

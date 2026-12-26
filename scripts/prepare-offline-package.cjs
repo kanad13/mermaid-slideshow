@@ -30,6 +30,11 @@ for (const file of filesToCopy) {
   fs.copyFileSync(srcPath, destPath);
 }
 
+// Strip Cloudflare-only static hosting files so offline zip and Docker never serve them.
+for (const cloudflareFile of ['_headers', '.assetsignore']) {
+  fs.rmSync(path.join(offlineDir, cloudflareFile), { force: true });
+}
+
 // The Node launcher is CommonJS. Without this marker, Node treats it as an ES module whenever the
 // package is extracted below a folder whose package.json declares "type": "module".
 fs.writeFileSync(
