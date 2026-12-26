@@ -68,13 +68,22 @@ test('public/_headers defines valid security headers and scopes immutable cache 
   assert.equal(rootRule.headers.get('x-content-type-options'), 'nosniff');
   assert.equal(rootRule.headers.get('x-frame-options'), 'DENY');
   assert.equal(rootRule.headers.get('referrer-policy'), 'no-referrer');
-  assert.ok((rootRule.headers.get('strict-transport-security') || '').includes('max-age=31536000'));
+  assert.equal(rootRule.headers.get('content-signal'), 'search=yes, ai-input=yes, ai-train=yes');
+  assert.equal(rootRule.headers.get('strict-transport-security'), 'max-age=31536000; includeSubDomains');
   assert.ok((rootRule.headers.get('content-security-policy') || '').includes("frame-ancestors 'none'"));
   assert.ok(!(rootRule.headers.get('cache-control') || '').includes('immutable'));
 
   const assetsRule = rules.find((r) => r.pattern === '/assets/*');
   assert.ok(assetsRule, 'public/_headers must include /assets/* rule');
   assert.equal(assetsRule.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+});
+
+test('public/robots.txt declares Content-Signal matching HTTP headers', () => {
+  const robots = fs.readFileSync(path.join(root, 'public/robots.txt'), 'utf8');
+  assert.ok(
+    robots.includes('Content-Signal: search=yes, ai-input=yes, ai-train=yes'),
+    'public/robots.txt must declare Content-Signal: search=yes, ai-input=yes, ai-train=yes'
+  );
 });
 
 test('dist includes Cloudflare artifacts and offline-package strips them', () => {

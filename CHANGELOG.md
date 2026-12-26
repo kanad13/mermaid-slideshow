@@ -4,6 +4,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Added `includeSubDomains` to the `Strict-Transport-Security` header in `public/_headers` (`max-age=31536000; includeSubDomains`) and added `Content-Signal: search=yes, ai-input=yes, ai-train=yes` to `public/robots.txt` to match the HTTP header policy.
+
 ## [1.10.3] - 2026-12-26
 
 ### Changed
