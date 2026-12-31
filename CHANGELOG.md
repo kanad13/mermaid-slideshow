@@ -4,6 +4,11 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Switched guide starter-deck handoff links from `/?preset=<id>` query parameters to `/#preset=<id>` URL fragments (keeping `?preset=<id>` as a fallback) so search crawlers treat them as the canonical root URL.
+- Checked out full Git history (`fetch-depth: 0`) in the CI `build-and-test` job so deployed `sitemap.xml` entries retain accurate per-page `<lastmod>` dates.
+
 ## [1.10.4] - 2026-12-26
 
 ### Changed

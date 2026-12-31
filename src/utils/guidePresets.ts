@@ -1,5 +1,6 @@
 /**
- * Allowlisted starter decks linked from workflow guides via `?preset=<id>`.
+ * Allowlisted starter decks linked from workflow guides via `/#preset=<id>` (with `?preset=<id>`
+ * fallback for existing links).
  *
  * Resolving query parameters only against static bundled strings keeps untrusted Markdown out of
  * URLs (ADR-060). Guide readers still open a workflow-specific starter deck in one click without
@@ -178,16 +179,24 @@ const isGuidePresetId = (value: string): value is GuidePresetId =>
   Object.prototype.hasOwnProperty.call(GUIDE_PRESETS, value);
 
 /**
- * Resolves a bundled Markdown deck when `?preset=<id>` names an allowlisted preset.
+ * Resolves a bundled Markdown deck when the URL hash (`#preset=<id>`) or query string
+ * (`?preset=<id>`) names an allowlisted preset. Guide links emit fragments so search crawlers do
+ * not discover separate parameter URLs, while query fallback preserves existing shared links.
  *
- * @param search - URL query string (for example, `window.location.search`).
+ * @param locationLike - URL location slice (for example, `window.location`).
  * @returns Bundled Markdown string for known presets, or `null` for missing or unknown keys.
  */
-export const resolvePresetFromSearch = (search: string): string | null => {
-  const params = new URLSearchParams(search);
-  const preset = params.get('preset');
-  if (!preset || !isGuidePresetId(preset)) {
+export const resolvePresetFromLocation = (locationLike: {
+  hash?: string;
+  search?: string;
+}): string | null => {
+  const rawHash = locationLike.hash?.startsWith('#')
+    ? locationLike.hash.slice(1)
+    : (locationLike.hash ?? '');
+  const hashPreset = new URLSearchParams(rawHash).get('preset');
+  const candidate = hashPreset ?? new URLSearchParams(locationLike.search ?? '').get('preset');
+  if (!candidate || !isGuidePresetId(candidate)) {
     return null;
   }
-  return GUIDE_PRESETS[preset];
+  return GUIDE_PRESETS[candidate];
 };

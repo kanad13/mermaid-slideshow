@@ -19,15 +19,20 @@ describe('App', () => {
     vi.restoreAllMocks();
   });
 
-  it('pre-loads an allowlisted guide preset from the query string and ignores unknown values', () => {
-    window.history.replaceState({}, '', '/?preset=export');
+  it('pre-loads an allowlisted guide preset from hash or query fallback and ignores unknown values', () => {
+    window.history.replaceState({}, '', '/#preset=export');
     const { unmount } = render(<App />);
 
     expect(screen.getByText('2 slides ready')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /start presentation/i })).toBeEnabled();
     unmount();
 
-    window.history.replaceState({}, '', '/?preset=unknown');
+    window.history.replaceState({}, '', '/?preset=export');
+    const fallback = render(<App />);
+    expect(screen.getByText('2 slides ready')).toBeInTheDocument();
+    fallback.unmount();
+
+    window.history.replaceState({}, '', '/#preset=unknown');
     render(<App />);
     expect(screen.getByRole('textbox')).toHaveValue('');
     expect(screen.getByRole('button', { name: /start presentation/i })).toBeDisabled();

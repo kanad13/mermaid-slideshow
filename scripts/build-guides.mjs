@@ -691,7 +691,7 @@ function renderGuidePage(guide, guidesBySlug, cssSitePath, isRelativeBase) {
   const homeHref = resolveSiteUrl('/', depth, isRelativeBase);
   const guidesHref = resolveSiteUrl('/guides/', depth, isRelativeBase);
   const presetHref = guide.meta.preset
-    ? resolveSiteUrl(`/?preset=${guide.meta.preset}`, depth, isRelativeBase)
+    ? resolveSiteUrl(`/#preset=${guide.meta.preset}`, depth, isRelativeBase)
     : homeHref;
   const ctaLabel = guide.meta.preset
     ? 'Try this example in Mermaid Slides'

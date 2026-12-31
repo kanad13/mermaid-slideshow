@@ -2,7 +2,7 @@
  * Verifies the `/guides/` hub, all seven static workflow guide pages, their SEO metadata,
  * structured data, strict `script-src 'none'` CSP, adaptive diagrams, link integrity, zero
  * horizontal overflow, auto-generated `sitemap.xml` (with `<lastmod>`) / `llms.txt`, and
- * allowlisted `?preset=<id>` handoff across web, offline, and Docker channels.
+ * allowlisted `/#preset=<id>` handoff across web, offline, and Docker channels.
  */
 import { expect, test } from './harness';
 
@@ -147,7 +147,9 @@ test('loads allowlisted guide presets into the editor and ignores unknown preset
   externalRequests,
 }) => {
   await page.goto('/guides/mermaid-to-powerpoint/');
-  await page.getByRole('link', { name: /try this example in mermaid slides/i }).click();
+  const ctaLink = page.getByRole('link', { name: /try this example in mermaid slides/i });
+  await expect(ctaLink).toHaveAttribute('href', /#preset=export$/);
+  await ctaLink.click();
 
   await expect(page.getByText('2 slides ready')).toBeVisible();
   await expect(page.getByRole('button', { name: /start presentation/i })).toBeEnabled();
@@ -156,7 +158,9 @@ test('loads allowlisted guide presets into the editor and ignores unknown preset
   await page.getByRole('link', { name: /try this example in mermaid slides/i }).click();
   await expect(page.getByText('3 slides ready')).toBeVisible();
 
-  await page.goto('/?preset=unknown-value');
+  // Leave the root document before visiting an unknown hash so the app performs a fresh mount.
+  await page.goto('/guides/');
+  await page.goto('/#preset=unknown-value');
   await expect(page.getByRole('textbox')).toHaveValue('');
   await expect(page.getByRole('button', { name: /start presentation/i })).toBeDisabled();
 
