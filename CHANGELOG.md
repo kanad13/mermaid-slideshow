@@ -4,6 +4,8 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.5] - 2026-12-31
+
 ### Changed
 
 - Switched guide starter-deck handoff links from `/?preset=<id>` query parameters to `/#preset=<id>` URL fragments (keeping `?preset=<id>` as a fallback) so search crawlers treat them as the canonical root URL.
