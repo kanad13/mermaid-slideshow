@@ -126,6 +126,10 @@ for (const launcher of LAUNCHERS) {
           join(packageRoot, 'assets', 'app.js'),
           'console.log("app");'
         );
+        writeFileSync(
+          join(packageRoot, 'THIRD-PARTY-LICENSES.txt'),
+          'Mermaid Slides — Third-Party Open-Source Licenses\n'
+        );
         writeFileSync(join(workspace, 'secret.txt'), SECRET);
 
         port = await freePort();
@@ -161,6 +165,10 @@ for (const launcher of LAUNCHERS) {
         const script = await get(port, '/assets/app.js');
         assert.equal(script.status, 200);
         assert.match(script.type, /^text\/javascript/);
+        const licenses = await get(port, '/THIRD-PARTY-LICENSES.txt');
+        assert.equal(licenses.status, 200);
+        assert.equal(licenses.type, 'text/plain; charset=utf-8');
+        assert.match(licenses.body, /Third-Party Open-Source Licenses/);
       });
 
       test('ignores query strings when locating files', async () => {

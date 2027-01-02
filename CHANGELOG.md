@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.8] - 2027-01-02
+
+### Fixed
+
+- Served `THIRD-PARTY-LICENSES.txt` and `.txt` files with `Content-Type: text/plain; charset=utf-8` across Cloudflare Workers (`public/_headers`), the Node and Python offline launchers, and Docker so UTF-8 punctuation renders cleanly in browsers.
+
 ## [1.10.7] - 2027-01-02
 
 ### Added
