@@ -218,6 +218,26 @@ export const LegalDialogs = () => {
 
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">
+                      Open-source licenses
+                    </h3>
+                    <p>
+                      Mermaid Slides bundles third-party open-source libraries, including Mermaid,
+                      React, PptxGenJS, and Lucide. View the full list of bundled packages,
+                      licenses, copyright notices, and upstream source links in{' '}
+                      <a
+                        href="THIRD-PARTY-LICENSES.txt"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-blue-600 underline hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300"
+                      >
+                        THIRD-PARTY-LICENSES.txt
+                      </a>
+                      .
+                    </p>
+                  </section>
+
+                  <section className="space-y-1">
+                    <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       Contact and source code
                     </h3>
                     <p>

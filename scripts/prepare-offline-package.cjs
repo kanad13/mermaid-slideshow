@@ -30,6 +30,9 @@ for (const file of filesToCopy) {
   fs.copyFileSync(srcPath, destPath);
 }
 
+// Ship the repository MIT license alongside the build-generated THIRD-PARTY-LICENSES.txt.
+fs.copyFileSync(path.join(sourceDir, 'LICENSE'), path.join(offlineDir, 'LICENSE'));
+
 // Strip Cloudflare-only static hosting files so offline zip and Docker never serve them.
 for (const cloudflareFile of ['_headers', '.assetsignore']) {
   fs.rmSync(path.join(offlineDir, cloudflareFile), { force: true });

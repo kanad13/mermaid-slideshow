@@ -95,3 +95,51 @@ test('dist includes Cloudflare artifacts and offline-package strips them', () =>
   assert.ok(!fs.existsSync(path.join(root, 'offline-package/_headers')), 'offline-package/_headers must be stripped');
   assert.ok(!fs.existsSync(path.join(root, 'offline-package/.assetsignore')), 'offline-package/.assetsignore must be stripped');
 });
+
+test('dist and offline-package ship complete third-party and MIT license notices', () => {
+  const distLicensesPath = path.join(root, 'dist/THIRD-PARTY-LICENSES.txt');
+  const offlineLicensesPath = path.join(root, 'offline-package/THIRD-PARTY-LICENSES.txt');
+  assert.ok(fs.existsSync(distLicensesPath), 'dist/THIRD-PARTY-LICENSES.txt must exist');
+  assert.ok(fs.existsSync(offlineLicensesPath), 'offline-package/THIRD-PARTY-LICENSES.txt must exist');
+
+  const distLicenses = fs.readFileSync(distLicensesPath, 'utf8');
+  const offlineLicenses = fs.readFileSync(offlineLicensesPath, 'utf8');
+  assert.equal(offlineLicenses, distLicenses, 'web and offline license notices must match');
+
+  for (const pkg of [
+    'react@',
+    'mermaid@',
+    'pptxgenjs@',
+    'lucide-react@',
+    'elkjs@',
+    'dompurify@',
+    'chevrotain@',
+    'khroma@',
+    'es-toolkit@',
+    'jszip@',
+  ]) {
+    assert.ok(distLicenses.includes(`Package: ${pkg}`), `THIRD-PARTY-LICENSES.txt must include ${pkg}`);
+  }
+
+  assert.ok(
+    distLicenses.includes('Source:  https://github.com/kieler/elkjs'),
+    'THIRD-PARTY-LICENSES.txt must include upstream source URL for elkjs (EPL-2.0)'
+  );
+  assert.ok(
+    distLicenses.includes('Eclipse Public License - v 2.0'),
+    'THIRD-PARTY-LICENSES.txt must include EPL-2.0 license text for elkjs'
+  );
+  assert.ok(
+    distLicenses.includes('--- NOTICE ---'),
+    'THIRD-PARTY-LICENSES.txt must preserve bundled NOTICE files'
+  );
+  assert.ok(
+    !distLicenses.includes('Package: image-size@'),
+    'THIRD-PARTY-LICENSES.txt must exclude Node-only packages not bundled for browsers'
+  );
+
+  const rootLicense = fs.readFileSync(path.join(root, 'LICENSE'), 'utf8');
+  const offlineLicensePath = path.join(root, 'offline-package/LICENSE');
+  assert.ok(fs.existsSync(offlineLicensePath), 'offline-package/LICENSE must exist');
+  assert.equal(fs.readFileSync(offlineLicensePath, 'utf8'), rootLicense, 'offline-package/LICENSE must match root LICENSE');
+});

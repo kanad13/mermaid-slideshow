@@ -262,6 +262,18 @@ test('opens Privacy Notice and Legal Notice dialogs and closes them with Escape'
   await expect(legalDialog).toBeVisible();
   await expect(legalDialog).toContainText('Kunal Pathak');
   await expect(legalDialog).toContainText('GitHub Issues');
+  const licensesLink = legalDialog.getByRole('link', { name: 'THIRD-PARTY-LICENSES.txt' });
+  await expect(licensesLink).toBeVisible();
+  const licensesHref = await licensesLink.getAttribute('href');
+  expect(licensesHref).toBe('THIRD-PARTY-LICENSES.txt');
+
+  const licensesResponse = await page.request.get(new URL(licensesHref!, page.url()).toString());
+  expect(licensesResponse.status()).toBe(200);
+  const licensesBody = await licensesResponse.text();
+  expect(licensesBody).toContain('Mermaid Slides — Third-Party Open-Source Licenses');
+  expect(licensesBody).toContain('Package: mermaid@');
+  expect(licensesBody).toContain('Package: elkjs@');
+
   await page.keyboard.press('Escape');
   await expect(legalDialog).toHaveCount(0);
 });

@@ -4,6 +4,12 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+## [1.10.7] - 2027-01-02
+
+### Added
+
+- Generated `THIRD-PARTY-LICENSES.txt` at build time from the Rollup bundle graph across web, offline zip, and Docker builds, linked it from the Legal Notice dialog, and included `LICENSE` in the offline package.
+
 ## [1.10.6] - 2027-01-02
 
 ### Changed

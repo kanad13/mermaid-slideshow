@@ -8,6 +8,7 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react-swc'
 import { fileURLToPath, URL } from 'node:url'
+import { generateThirdPartyLicenses } from '../scripts/third-party-licenses.mjs'
 
 // Mermaid injects inline SVG <style> rules, PowerPoint export rasterizes SVG blobs and data URLs,
 // and user Markdown may reference remote images; scripts stay restricted to bundled origin files.
@@ -42,7 +43,7 @@ const injectBuildCsp = () => ({
 })
 
 export default defineConfig(({ mode }) => ({
-  plugins: [react(), injectBuildCsp()],
+  plugins: [react(), injectBuildCsp(), generateThirdPartyLicenses()],
   base: mode === 'offline' ? './' : '/',
   root: fileURLToPath(new URL('..', import.meta.url)),
   css: {
