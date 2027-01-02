@@ -11,7 +11,6 @@ type NoticeKind = 'privacy' | 'legal';
 const REPOSITORY_URL = 'https://github.com/kanad13/mermaid-slideshow';
 const ISSUES_URL = `${REPOSITORY_URL}/issues`;
 const AUTHOR_URL = 'https://www.kunal-pathak.com/';
-const LAST_UPDATED = 'December 26, 2026';
 
 export const LegalDialogs = () => {
   const [activeNotice, setActiveNotice] = useState<NoticeKind | null>(null);
@@ -138,10 +137,6 @@ export const LegalDialogs = () => {
             <div className="space-y-4 px-6 py-5 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
               {activeNotice === 'privacy' ? (
                 <>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Last updated: {LAST_UPDATED}
-                  </p>
-
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">
                       We hold no user data
@@ -197,10 +192,6 @@ export const LegalDialogs = () => {
                 </>
               ) : (
                 <>
-                  <p className="text-xs text-slate-500 dark:text-slate-400">
-                    Last updated: {LAST_UPDATED}
-                  </p>
-
                   <section className="space-y-1">
                     <h3 className="font-semibold text-slate-900 dark:text-slate-100">Maintainer</h3>
                     <p>

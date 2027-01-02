@@ -1,6 +1,6 @@
 {
 	"name": "mermaid-slides",
-	"version": "1.10.5",
+	"version": "1.10.6",
 	"description": "Turn Mermaid diagrams and images from Markdown into full-screen presentations, 16:9 vector PDFs, and editable PowerPoint (.pptx) decks",
 	"type": "module",
 	"scripts": {

@@ -170,7 +170,7 @@ describe('Editor', () => {
     expect(dialog).toHaveTextContent(/we never see them/i);
     expect(dialog).toHaveTextContent(/PDF and PowerPoint/i);
     expect(dialog).toHaveTextContent(/GitHub Issues/i);
-    expect(dialog).toHaveTextContent(/Last updated:/i);
+    expect(dialog).not.toHaveTextContent(/Last updated/i);
     expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
 
     fireEvent.keyDown(window, { key: 'Escape' });
@@ -187,6 +187,7 @@ describe('Editor', () => {
     expect(dialog).toHaveAttribute('aria-modal', 'true');
     expect(dialog).toHaveTextContent(/Kunal Pathak/i);
     expect(dialog).toHaveTextContent(/non-commercial, open-source/i);
+    expect(dialog).not.toHaveTextContent(/Last updated/i);
     expect(dialog).toHaveTextContent(/GitHub Issues/i);
     expect(dialog).not.toHaveTextContent(/kunal\.pathak13@gmail\.com/i);
 

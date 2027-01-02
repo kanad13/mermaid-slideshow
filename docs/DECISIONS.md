@@ -134,7 +134,7 @@ A build-only Vite plugin in [`config/vite.config.js`](../config/vite.config.js) 
 
 ### Selected approach
 
-The maintainer lives in Germany and the hosted web app is public, so the app renders concise Privacy Notice and Legal Notice dialogs in React (`LegalDialogs.tsx`) that match what the code and hosting enforce:
+The maintainer lives in Germany and the hosted web app is public, so the app renders concise Privacy Notice and Legal Notice dialogs in React (`LegalDialogs.tsx`) that match what the code and hosting enforce and carry no revision date:
 
 - **Legal notice:** Names the maintainer, states the free non-commercial MIT open-source purpose, and provides GitHub Issues as the public contact channel. By explicit maintainer decision, no private home postal address or personal email is published; § 5 DDG (commercial services) does not apply while the site has no revenue, ads, donations, or affiliate links, and the maintainer accepts the low administrative risk under § 18(1) MStV rather than exposing a home address.
 - **Privacy notice:** States that the app holds no user data and uses no backend, accounts, analytics, cookies, or browser storage; discloses that Cloudflare, Inc. (hosting and CDN) receives visitor IP addresses on `mermaid-slides.com`; and notes that remote image URLs in Markdown are fetched directly by the user's browser.
