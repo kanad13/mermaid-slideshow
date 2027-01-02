@@ -4,6 +4,10 @@ This file lists user-visible changes for each release. Release notes on GitHub a
 
 ## [Unreleased]
 
+### Changed
+
+- Updated the copyright years in `LICENSE` to 2025-2027.
+
 ## [1.10.5] - 2026-12-31
 
 ### Changed
