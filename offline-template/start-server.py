@@ -28,6 +28,7 @@ class Handler(http.server.SimpleHTTPRequestHandler):
         '.js': 'text/javascript',
         '.mjs': 'text/javascript',
         '.css': 'text/css',
+        '.txt': 'text/plain; charset=utf-8',
         '.svg': 'image/svg+xml',
         '.wasm': 'application/wasm',
     }

@@ -76,6 +76,10 @@ test('public/_headers defines valid security headers and scopes immutable cache 
   const assetsRule = rules.find((r) => r.pattern === '/assets/*');
   assert.ok(assetsRule, 'public/_headers must include /assets/* rule');
   assert.equal(assetsRule.headers.get('cache-control'), 'public, max-age=31536000, immutable');
+
+  const licensesRule = rules.find((r) => r.pattern === '/THIRD-PARTY-LICENSES.txt');
+  assert.ok(licensesRule, 'public/_headers must include /THIRD-PARTY-LICENSES.txt rule');
+  assert.equal(licensesRule.headers.get('content-type'), 'text/plain; charset=utf-8');
 });
 
 test('public/robots.txt declares Content-Signal matching HTTP headers', () => {
