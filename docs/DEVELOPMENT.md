@@ -47,7 +47,7 @@ flowchart LR
 | `public/` | Static assets copied into both `dist/` and `offline-package/` (including light/dark preview and guide diagram PNGs). |
 | `content/guides/` | Source Markdown workflow guides compiled into static zero-JS HTML pages by `scripts/build-guides.mjs`. |
 | `offline-template/` | Standalone launchers (`start-server.*`) and offline README copied only into `offline-package/`. |
-| `scripts/` | Static guide generator (`build-guides.mjs`), offline package finalizer (`prepare-offline-package.cjs`), and tag validator (`validate-release-tag.cjs`). |
+| `scripts/` | Static guide generator (`build-guides.mjs`), bundled license generator (`third-party-licenses.mjs`), offline package finalizer (`prepare-offline-package.cjs`), and tag validator (`validate-release-tag.cjs`). |
 | `config/` | Vite, TypeScript, ESLint, Tailwind, PostCSS, Playwright, and Knip configuration. |
 | `tests/` | Playwright browser suite (`tests/browser/`), offline launcher HTTP tests, and CI workflow tests. |
 

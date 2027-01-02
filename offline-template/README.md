@@ -50,6 +50,11 @@ convenience servers and are not intended for public hosting.
 `--host 0.0.0.0` makes a launcher reachable from other machines on the network. Use it only on a
 trusted network; anyone who can reach the port can read the files in this folder.
 
+## Licenses
+
+- **Mermaid Slides:** Licensed under the MIT License (see `LICENSE`).
+- **Third-party libraries:** Bundled open-source packages, licenses, copyright notices, and upstream source links are listed in `THIRD-PARTY-LICENSES.txt`.
+
 ## Troubleshooting
 
 - **Port busy:** pass `--port 8080` or another available port.

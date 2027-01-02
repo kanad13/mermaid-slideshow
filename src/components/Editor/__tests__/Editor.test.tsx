@@ -199,6 +199,11 @@ describe('Editor', () => {
     expect(issuesLink).toHaveAttribute('target', '_blank');
     expect(issuesLink).toHaveAttribute('rel', 'noopener noreferrer');
 
+    const licensesLink = screen.getByRole('link', { name: 'THIRD-PARTY-LICENSES.txt' });
+    expect(licensesLink).toHaveAttribute('href', 'THIRD-PARTY-LICENSES.txt');
+    expect(licensesLink).toHaveAttribute('target', '_blank');
+    expect(licensesLink).toHaveAttribute('rel', 'noopener noreferrer');
+
     const maintainerLinks = screen.getAllByRole('link', { name: 'Kunal Pathak' });
     expect(maintainerLinks.length).toBeGreaterThanOrEqual(1);
     for (const link of maintainerLinks) {
